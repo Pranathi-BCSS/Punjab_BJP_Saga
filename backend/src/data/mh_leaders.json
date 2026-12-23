@@ -1,0 +1,9 @@
+{
+  "_meta": {
+    "purpose": "DORMANT. The reference build carried a second client vertical (Maharashtra, key 'mh'). Punjab Political Watch serves Punjab only, so the 'mh' vertical is removed from config/verticals.js and these files are intentionally empty skeletons that keep the shared modules loadable. Do not add another state's data here."
+  },
+  "leaders": [],
+  "districts": [],
+  "state_aliases": [],
+  "state_native": ""
+}

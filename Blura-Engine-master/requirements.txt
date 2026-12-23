@@ -1,0 +1,18 @@
+# Punjab Political News Engine (political_main.py / political_rss.py)
+feedparser==6.0.11
+requests==2.31.0
+beautifulsoup4==4.12.3
+pymongo==4.6.2
+schedule==1.2.1
+python-dotenv==1.0.1
+cohere>=5.11,<6  # ClientV2 (used by political_rss) needs >= 5.9; optional at runtime (COHERE_API_KEY)
+
+# Optional — only for DB/mongo_similarity.check_duplicate, which nothing calls
+# (see that module's docstring). Heavy: torch alone is >1 GB — remove these
+# two lines on a box that only runs the scraper.
+sentence-transformers
+torch
+
+# The original Punjab engine's requirements also listed lxml, boto3, spacy,
+# selenium, playwright, transformers, nltk, PyMySQL, twilio … — none of them is
+# imported by this engine any more, so they are not installed.

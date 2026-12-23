@@ -1,0 +1,950 @@
+{
+  "_meta": {
+    "description": "AC-wise total electors for the 117 Punjab assembly constituencies on the final electoral roll for the 2022 general election (poll 20 Feb 2022), as published by the Chief Electoral Officer, Punjab and tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly'. Only the total is sourced: electors_male / electors_female / electors_other are null. state_totals.total is the sum of the 117 AC figures. These are 2022 figures, not the latest roll; the 2024-25 by-election rolls are not used.",
+    "source": "https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Punjab_Legislative_Assembly (citing https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), fetched 2026-12-22",
+    "as_of": "2022-02-20",
+    "state_totals": {
+      "male": null,
+      "female": null,
+      "third_gender": null,
+      "total": 21499804,
+      "service_voters": null
+    }
+  },
+  "1": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 167230,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "2": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 182915,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "3": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 152519,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "4": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 169628,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "5": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 192562,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "6": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 181907,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "7": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 188862,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "8": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 178734,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "9": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 175730,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "10": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 194613,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "11": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 157161,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "12": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 177713,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "13": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 166136,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "14": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 180674,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "15": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 202095,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "16": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 214073,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "17": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 147058,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "18": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 168013,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "19": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 177605,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "20": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 189475,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "21": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 196866,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "22": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 216090,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "23": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 202155,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "24": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 201328,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "25": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 199929,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "26": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 136413,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "27": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 149885,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "28": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 148094,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "29": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 192867,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "30": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 207149,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "31": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 194824,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "32": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 181946,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "33": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 184515,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "34": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 171632,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "35": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 174003,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "36": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 192058,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "37": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 193666,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "38": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 167424,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "39": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 202924,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "40": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 197021,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "41": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 181007,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "42": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 177269,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "43": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 192794,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "44": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 161535,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "45": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 175287,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "46": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 165283,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "47": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 177231,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "48": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 155145,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "49": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 191727,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "50": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 183115,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "51": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 197330,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "52": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 266514,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "53": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 238998,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "54": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 149248,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "55": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 161754,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "56": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 144482,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "57": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 171622,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "58": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 175822,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "59": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 265097,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "60": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 217728,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "61": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 178167,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "62": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 170654,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "63": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 158931,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "64": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 182455,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "65": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 205063,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "66": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 273104,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "67": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 165608,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "68": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 187760,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "69": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 156301,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "70": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 184819,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "71": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 197869,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "72": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 172120,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "73": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 203541,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "74": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 181612,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "75": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 187300,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "76": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 172957,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "77": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 195975,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "78": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 172641,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "79": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 213416,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "80": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 177520,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "81": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 178416,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "82": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 183929,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "83": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 165263,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "84": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 167228,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "85": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 176573,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "86": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 188889,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "87": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 169823,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "88": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 159646,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "89": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 151056,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "90": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 169859,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "91": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 184785,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "92": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 229525,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "93": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 158082,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "94": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 156336,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "95": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 167547,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "96": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 218339,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "97": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 181679,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "98": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 195170,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "99": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 172109,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "100": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 182695,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "101": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 196136,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "102": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 157809,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "103": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 182502,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "104": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 160348,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "105": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 159900,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "106": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 165909,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "107": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 165053,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "108": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 189838,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "109": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 184623,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "110": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 225639,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "111": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 182228,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "112": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 287622,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "113": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 164546,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "114": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 222969,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "115": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 161399,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "116": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 192473,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  },
+  "117": {
+    "electors_male": null,
+    "electors_female": null,
+    "electors_other": null,
+    "electors_total": 181568,
+    "source": "Chief Electoral Officer, Punjab, 'Vidhan Sabha 2022 Electoral Detail' (final roll used for the 20 Feb 2022 poll, https://www.ceopunjab.gov.in/electoraldetailfinalroll?year=16), AC-wise total electors as tabulated in Wikipedia 'List of constituencies of the Punjab Legislative Assembly' (column 'Electorate (2022)'). Male/female/third-gender split not sourced. Later by-election rolls (2024-25) not used.",
+    "as_of": "2022-02-20"
+  }
+}

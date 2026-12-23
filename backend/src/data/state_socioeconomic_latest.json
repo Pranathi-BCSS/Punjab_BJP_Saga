@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "description": "Punjab statewide labour-market indicators from the Periodic Labour Force Survey (PLFS) Annual Report July 2023 - June 2024, Appendix-A state tables. All rates are in per cent, usual status (ps+ss), age 15 years and above, rural+urban, unless a field name says otherwise.",
+    "source": "NSO/MoSPI, Annual Report PLFS 2023-24 (July 2023 - June 2024), Punjab rows: Table 16 (LFPR, 15+) PDF p.125; Table 16 (LFPR 15-29) PDF p.123; Table 17 (WPR, 15+) PDF p.130; Table 17 (WPR 15-29) PDF p.128; Table 18 (UR 15+) PDF p.135; Table 18 (UR 15-29) PDF p.133; Table 27 (industry by NIC-2008 section, rural+urban persons) PDF p.237; Table 35 (non-agricultural workers by enterprise type); Table 32 (UR, current weekly status, 15+) PDF p.260. Extracted from the PDF text on 2026-12-22; another state's row on the same pages was checked against an independently extracted copy of the same table, as a check on page and column alignment.",
+    "source_url": "https://www.mospi.gov.in/sites/default/files/publication_reports/AnnualReport_PLFS2023-24L2.pdf",
+    "vintage": "2023-24",
+    "definition": "Usual status (principal status + subsidiary status, ps+ss), persons aged 15 years and above. Youth = age 15-29, same definition.",
+    "granularity": "statewide",
+    "granularity_note": "The PLFS annual report publishes state-level estimates only. Punjab's sample is reasonably large (Table 35 lists 4,025 sampled non-agricultural workers: 1,645 rural, 2,380 urban), but the sub-group rates (female, youth, urban female) still carry sampling error. MoSPI has also released a district-level PLFS press note (Sep 2026); it has not been read or used here. Use the Census 2011 file for district contrasts.",
+    "why_not_newer": "PLFS moved to a calendar-year design in 2025, and no July 2024 - June 2025 annual report exists. The Annual Report PLFS 2025 (Jan-Dec 2025, released March 2026) is the newest annual release, but its state tables were not retrieved; the MoSPI press note (https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf) has no state figures. MoSPI says 2025 estimates are not strictly comparable with the earlier annual reports. See latest_headline_2025.",
+    "cross_check": "Press figures of 18.8% youth unemployment in Punjab for 2023-24 match the usual-status 15-29 rate here (Table 18: 18.8). The current-weekly-status rate (15+) for the same year is 7.4 (Table 32), against 5.5 usual status. Punjab is unusual in that its usual-status unemployment is higher for women (6.9) than men (4.9), most of all in towns (8.6)."
+  },
+  "statewide": {
+    "labour_force_participation_rate": 55.7,
+    "lfpr_male": 79.8,
+    "lfpr_female": 31.1,
+    "work_participation_rate": 52.7,
+    "wpr_male": 75.9,
+    "wpr_female": 28.9,
+    "lfpr_rural": 57.4,
+    "lfpr_urban": 52.9,
+    "sector_employment": {
+      "agriculture": 27.22,
+      "manufacturing_and_industry": 19.19,
+      "construction": 12.78,
+      "services": 40.8,
+      "_note": "% of usually working persons (ps+ss), all ages, rural+urban (Table 27). agriculture = NIC section A; manufacturing_and_industry = B mining 0.10 + C manufacturing 17.84 + D electricity 0.71 + E water/waste 0.54; construction = F; services = sections G-T summed (13.45 trade + 4.50 transport + 1.93 accommodation & food + 0.68 information & communication + 1.39 finance + 0.30 real estate + 1.35 professional + 0.78 administrative + 1.77 public admin + 4.46 education + 2.28 health + 0.50 arts + 4.03 other services + 3.38 households). The published sections add to 99.99 because of rounding."
+    },
+    "unemployment_rate": 5.5,
+    "unemployment_rural": 5.4,
+    "unemployment_urban": 5.6,
+    "unemployment_youth_15_29": 18.8,
+    "unemployment_female": 6.9,
+    "unemployment_male": 4.9,
+    "unemployment_female_urban": 8.6,
+    "informal_sector_rural": 73.9,
+    "informal_sector_urban": 72.0,
+    "_informal_note": "Share of non-agricultural workers (NIC divisions 05-99, ps+ss) in proprietary and partnership enterprises (Table 35). If employer's households (Table 35 column 8) are also counted as informal, rural becomes 79.0 (73.9 + 5.1) and urban 76.2 (72.0 + 4.2); rural+urban is 73.0, or 77.6 with employer's households. This measures the informal SECTOR, not informal employment.",
+    "extra": {
+      "unemployment_female_rural": 6.2,
+      "unemployment_male_rural": 5.1,
+      "unemployment_male_urban": 4.7,
+      "lfpr_male_rural": 80.1,
+      "lfpr_female_rural": 34.9,
+      "lfpr_male_urban": 79.4,
+      "lfpr_female_urban": 24.6,
+      "wpr_rural": 54.3,
+      "wpr_urban": 49.9,
+      "youth_15_29": {
+        "unemployment_rate": 18.8,
+        "unemployment_male": 16.7,
+        "unemployment_female": 24.5,
+        "unemployment_rural": 20.5,
+        "unemployment_urban": 16.4,
+        "unemployment_female_urban": 24.7,
+        "lfpr": 46.6,
+        "wpr": 37.8,
+        "_note": "Table 18, Table 16 and Table 17 (age 15-29, ps+ss). All-India youth UR for comparison: 10.2."
+      },
+      "unemployment_rate_cws_15plus": 7.4,
+      "unemployment_rate_cws_rural": 7.7,
+      "unemployment_rate_cws_urban": 6.9,
+      "all_india_unemployment_rate_15plus": 3.2,
+      "all_india_youth_unemployment_15_29": 10.2,
+      "sample_non_agri_workers": {
+        "rural": 1645,
+        "urban": 2380,
+        "total": 4025
+      }
+    }
+  },
+  "latest_headline_2025": {
+    "vintage": "Calendar year 2025 (PLFS Annual Report 2025, Jan-Dec 2025)",
+    "unemployment_rate": null,
+    "unemployment_rural": null,
+    "unemployment_urban": null,
+    "unemployment_youth_15_29": null,
+    "all_india_unemployment_rate_15plus": 3.1,
+    "all_india_youth_unemployment_15_29": 9.9,
+    "note": "Punjab's calendar-2025 figures were not found: the report's state tables were not retrieved and no reliable secondary source with a stated definition was found, so the Punjab fields are null rather than guessed. The all-India 3.1% (15+, usual status) and 9.9% (youth 15-29; 10.3% in the 2024 comparison) come from the MoSPI press note on the Annual Report PLFS 2025 (rural 2.4%, urban 4.8%)."
+  }
+}

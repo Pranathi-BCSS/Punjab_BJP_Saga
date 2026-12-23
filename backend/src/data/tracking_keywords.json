@@ -1,0 +1,2322 @@
+{
+  "_meta": {
+    "purpose": "Grievance tracking keywords (Grievances → Tracking Keywords) for the Punjab BJP deployment. Re-pointed 2026-12-23 from the earlier AAP-government build: the CLIENT is now the BJP (Punjab unit). Researched from 23 Oct – 23 Dec 2026 Punjab news to surface AAP-government failures, corruption allegations, governance issues and public perception the BJP can campaign on, and to watch attacks on the BJP / Centre. See each row's evidence. This is the RESERVE list: only src/data/active_keywords.json is seeded; move a term there (or add it in the UI) to switch it on.",
+    "fields": "direction: anti_aap | pro_aap | anti_bjp | pro_bjp | anti_inc | issue. Client = BJP Punjab (state president Kewal Singh Dhillon since 28 May 2026; Sunil Jakhar heads the chargesheet committee; Ravneet Bittu, Ashwani Sharma, Capt Amarinder Singh; ex-AAP MLAs and Rajya Sabha MPs who joined in 2026) with NDA ally SAD (re-allied 24 Nov 2026; Sukhbir Singh Badal, Bikram Singh Majithia). Main opposition monitored = AAP / the Mann government (targets bhagwant-mann / aap / state_government / sanjeev-arora / scheme-*). Rival = inc (Pargat Singh PPCC chief, LoP Partap Singh Bajwa, Raja Warring, Charanjit Singh Channi). anti_aap = attacks on Mann / AAP / the state government (useful for the client); pro_aap = AAP's own claims and schemes (to measure and counter); anti_bjp = attacks on the BJP, the Centre or the SAD-BJP alliance (risk for the client); pro_bjp = BJP / NDA campaign lines and leaders; anti_inc = attacks on Congress; issue = neutral public issue or name. Stance is still decided per post by the pipeline — direction documents why the term is tracked. language: pa (Gurmukhi), pa-roman (romanised Punjabi), hi (Devanagari), en, ur (Shahmukhi).",
+    "targets": "Targets used: aap, bhagwant-mann, state_government, sanjeev-arora, bjp, kewal-singh-dhillon, sunil-jakhar, ravneet-singh-bittu, ashwani-kumar-sharma, amarinder-singh, mp-anandpur-sahib, inc, sad, union_government, issue, scheme-aam-aadmi-clinic, scheme-free-electricity, scheme-mawan-dheeyan-satkar, scheme-sehat-yojana, scheme-sikhya-kranti, scheme-yudh-nashian-virudh. Leader ids are from state_leaders.json; the scheme-* ids must exist in config/politicalEntities.js; union_government must exist there too or rows fall back to bjp; \"issue\" is untargeted. Ministers are filed under state_government (or aap for the party president).",
+    "unverified": "Rows whose evidence says \"spelling assumed\" or \"phrase assumed\" were not seen in a source in that exact form — check hits first. Most 23 Oct – 23 Dec 2026 evidence is partisan (BJP / Congress chargesheets, IANS statements); allegations are recorded as allegations. Hashtag volumes were not measured; no troll hashtags were added. Kewal Singh Dhillon and the 2026 defector MLAs have no verified X handle (see state_leader_handles.json not_found).",
+    "review": "Check per-keyword hit counts after the first runs; deactivate low-yield terms from the UI. The BJP chargesheet comes in parts (first part 22 Dec 2026) — add each new part's headline charges. The 2027 Assembly campaign (term ends Mar 2027) moves fast — re-rank weekly.",
+    "updated": "2026-12-23"
+  },
+  "keywords": [
+    {
+      "keyword": "Bhagwant Mann",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Chief Minister of Punjab since Mar 2022; @BhagwantMann bio 'Chief Minister of Punjab' (fxtwitter, 22 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਭਗਵੰਤ ਮਾਨ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "भगवंत मान",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Bhagwant Maan",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py) (alternate spelling)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "CM Mann",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Standard headline form (Tribune, ThePrint, Outlook 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "CM Bhagwant Mann",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Standard headline form (Outlook, India TV, Oneindia 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Chief Minister of Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Existing Punjab keyword (backend/data_export/keywords.json)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਮੁੱਖ ਮੰਤਰੀ ਭਗਵੰਤ ਮਾਨ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Punjabi headline form of 'CM Bhagwant Mann'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "بھگونت مان",
+      "kind": "keyword",
+      "language": "ur",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "CM Bhagwant Mann",
+      "evidence": "Shahmukhi form for Pakistani-Punjab / Urdu posts — spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mann government",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "Punjab government",
+      "evidence": "Standard headline form (Tribune 2026: 'Bajwa slams Mann govt')",
+      "priority": "high"
+    },
+    {
+      "keyword": "Mann sarkar",
+      "kind": "keyword",
+      "language": "pa-roman",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "Punjab government",
+      "evidence": "Romanised Punjabi/Hindi form of 'Mann government' used in posts",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਮਾਨ ਸਰਕਾਰ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "Punjab government",
+      "evidence": "Punjabi form of 'Mann government'",
+      "priority": "high"
+    },
+    {
+      "keyword": "मान सरकार",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "Punjab government",
+      "evidence": "Hindi form of 'Mann government' (Dainik Bhaskar / Jagran usage)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab government",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "Punjab government",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਪੰਜਾਬ ਸਰਕਾਰ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "Punjab government",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "पंजाब सरकार",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "Punjab government",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "AAP Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "AAP Punjab",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਆਮ ਆਦਮੀ ਪਾਰਟੀ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "AAP Punjab",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "आम आदमी पार्टी",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "AAP Punjab",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Arvind Kejriwal Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "AAP Punjab",
+      "evidence": "Kejriwal leads AAP's Punjab 2027 campaign (Punjab Kushhaal Rally, Moga, 26 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Harpal Cheema",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "ministers",
+      "evidence": "Finance Minister; @HarpalCheemaMLA bio 'Finance, Excise And Taxation & Planning Minister of Punjab | MLA for Dirba' (fxtwitter, 22 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Aman Arora",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "ministers",
+      "evidence": "@AroraAmanSunam bio 'President, Aam Aadmi Party Punjab and Cabinet Minister' (fxtwitter, 22 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Harjot Bains",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "ministers",
+      "evidence": "Education and I&PR Minister; @harjotbains (fxtwitter, 22 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Baltej Pannu",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "AAP Punjab",
+      "evidence": "@BaltejPannu: General Secretary and State Media Head, AAP Punjab (fxtwitter, 22 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Guru Dokhi",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "Akal Takht edict",
+      "evidence": "Akal Takht, 15 Jun 2026 (Aaj Tak, The Wire, Outlook, Pioneer): five Sikh high priests declared Mann 'Guru Dokhi' and 'Khalsa Panth Virodhi' over a viral video; Mann says forensic tests show it is not him; SGPC and Congress said he was defying the Takht",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਗੁਰੂ ਦੋਖੀ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "Akal Takht edict",
+      "evidence": "Akal Takht, 15 Jun 2026 (Aaj Tak, The Wire, Outlook, Pioneer): five Sikh high priests declared Mann 'Guru Dokhi' and 'Khalsa Panth Virodhi' over a viral video; Mann says forensic tests show it is not him; SGPC and Congress said he was defying the Takht — spelling assumed, check hits",
+      "priority": "high"
+    },
+    {
+      "keyword": "Panth Virodhi",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "Akal Takht edict",
+      "evidence": "Akal Takht, 15 Jun 2026 (Aaj Tak, The Wire, Outlook, Pioneer): five Sikh high priests declared Mann 'Guru Dokhi' and 'Khalsa Panth Virodhi' over a viral video; Mann says forensic tests show it is not him; SGPC and Congress said he was defying the Takht",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Akal Takht Mann",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "Akal Takht edict",
+      "evidence": "Akal Takht, 15 Jun 2026 (Aaj Tak, The Wire, Outlook, Pioneer): five Sikh high priests declared Mann 'Guru Dokhi' and 'Khalsa Panth Virodhi' over a viral video; Mann says forensic tests show it is not him; SGPC and Congress said he was defying the Takht",
+      "priority": "high"
+    },
+    {
+      "keyword": "Bhagwant Mann video",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "Akal Takht edict",
+      "evidence": "Akal Takht, 15 Jun 2026 (Aaj Tak, The Wire, Outlook, Pioneer): five Sikh high priests declared Mann 'Guru Dokhi' and 'Khalsa Panth Virodhi' over a viral video; Mann says forensic tests show it is not him; SGPC and Congress said he was defying the Takht (the viral-video row)",
+      "priority": "high"
+    },
+    {
+      "keyword": "CBI raid Mann",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "CBI / corruption",
+      "evidence": "India TV / Tribune / Republic, 6 Oct 2026: CBI searched CM Mann's Chandigarh camp office and 8 locations in a cash-for-posting and tender corruption probe centred on his OSD Rajbir Singh Ghuman (on a Punjab & Haryana HC order after an ED petition); Mann called it BJP vendetta",
+      "priority": "high"
+    },
+    {
+      "keyword": "Rajbir Ghuman",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "CBI / corruption",
+      "evidence": "India TV / Tribune / Republic, 6 Oct 2026: CBI searched CM Mann's Chandigarh camp office and 8 locations in a cash-for-posting and tender corruption probe centred on his OSD Rajbir Singh Ghuman (on a Punjab & Haryana HC order after an ED petition); Mann called it BJP vendetta",
+      "priority": "high"
+    },
+    {
+      "keyword": "cash for posting Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "CBI / corruption",
+      "evidence": "India TV / Tribune / Republic, 6 Oct 2026: CBI searched CM Mann's Chandigarh camp office and 8 locations in a cash-for-posting and tender corruption probe centred on his OSD Rajbir Singh Ghuman (on a Punjab & Haryana HC order after an ED petition); Mann called it BJP vendetta",
+      "priority": "high"
+    },
+    {
+      "keyword": "cash for transfer Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "CBI / corruption",
+      "evidence": "Daily Pioneer / ThePrint 2026: BJP (Gaurav Bhatia) alleges a 'cash-for-transfer' scam in Punjab and demands Mann's resignation",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mann resign",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "CBI / corruption",
+      "evidence": "Daily Pioneer / ThePrint 2026: BJP (Gaurav Bhatia) alleges a 'cash-for-transfer' scam in Punjab and demands Mann's resignation; ThePrint, Nov 2026: BJP state chief Kewal Singh Dhillon says law and order 'completely collapsed' under AAP; Sunil Jakhar: 'uniformed extortionists' / 'gangsters in uniform' (Tribune); Bajwa asked Mann to resign as Home Minister after the Abohar businessman's murder (Tribune)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "VB-G RAM G Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "VB-G RAM G U-turn",
+      "evidence": "Tribune / Outlook / Pioneer, 26-27 Jun 2026: after an Assembly resolution against VB-G RAM G (Dec 2025) the AAP govt notified the scheme from 1 Jul 2026 ('In a u-turn'); Majithia: govt 'betrayed' the poor and Dalits; LoP Bajwa: 'blatant political hypocrisy'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AAP U-turn",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "VB-G RAM G U-turn",
+      "evidence": "Tribune / Outlook / Pioneer, 26-27 Jun 2026: after an Assembly resolution against VB-G RAM G (Dec 2025) the AAP govt notified the scheme from 1 Jul 2026 ('In a u-turn'); Majithia: govt 'betrayed' the poor and Dalits; LoP Bajwa: 'blatant political hypocrisy'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "selling Rajya Sabha seats",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "defections",
+      "evidence": "Outlook, Jul 2026 / Business Standard 24 Apr 2026: Raghav Chadha, Sandeep Pathak, Ashok Mittal and four more AAP Rajya Sabha MPs merged with the BJP; Harbhajan Singh accused AAP of 'selling Rajya Sabha seats'; AAP lost its ninth MLA in six weeks (Dalbir Singh Tong to SAD)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AAP MLA joins",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "defections",
+      "evidence": "Outlook, Jul 2026 / Business Standard 24 Apr 2026: Raghav Chadha, Sandeep Pathak, Ashok Mittal and four more AAP Rajya Sabha MPs merged with the BJP; Harbhajan Singh accused AAP of 'selling Rajya Sabha seats'; AAP lost its ninth MLA in six weeks (Dalbir Singh Tong to SAD) — catches 'AAP MLA joins SAD/BJP/Congress' headlines",
+      "priority": "medium"
+    },
+    {
+      "keyword": "law and order collapsed Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "ThePrint, Nov 2026: BJP state chief Kewal Singh Dhillon says law and order 'completely collapsed' under AAP; Sunil Jakhar: 'uniformed extortionists' / 'gangsters in uniform' (Tribune); Bajwa asked Mann to resign as Home Minister after the Abohar businessman's murder (Tribune)",
+      "priority": "high"
+    },
+    {
+      "keyword": "gangsters in uniform",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "ThePrint, Nov 2026: BJP state chief Kewal Singh Dhillon says law and order 'completely collapsed' under AAP; Sunil Jakhar: 'uniformed extortionists' / 'gangsters in uniform' (Tribune); Bajwa asked Mann to resign as Home Minister after the Abohar businessman's murder (Tribune)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab extortion calls",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "ThePrint, Nov 2026: BJP state chief Kewal Singh Dhillon says law and order 'completely collapsed' under AAP; Sunil Jakhar: 'uniformed extortionists' / 'gangsters in uniform' (Tribune); Bajwa asked Mann to resign as Home Minister after the Abohar businessman's murder (Tribune); extortion threats against businessmen shape the debate (Oct 2026 analysis)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab debt",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "finances",
+      "evidence": "Hardeep Puri cites Punjab's ~46% debt-to-GSDP (Outlook, Jun 2026, on the VB-G RAM G U-turn)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਕਰਜ਼ਾ ਪੰਜਾਬ ਸਰਕਾਰ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "finances",
+      "evidence": "Punjabi form of the state-debt attack line — spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Sikhya Kranti propaganda",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "scheme-sikhya-kranti",
+      "topic": "education campaign",
+      "evidence": "Tribune, 2026: 'Congress terms AAP's Punjab Sikhya Kranti a propaganda campaign' — teachers told to open X accounts and post with the hashtag and the CM's photo (Pargat Singh)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kejriwal remote control",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "Delhi control of Punjab",
+      "evidence": "Long-running opposition line since Apr 2022 (Scroll, ThePrint: Bajwa — Punjab not voted to be 'remote-controlled from Delhi'); revived whenever Kejriwal leads Punjab events (Moga rally, 26 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Delhi da remote",
+      "kind": "keyword",
+      "language": "pa-roman",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "Delhi control of Punjab",
+      "evidence": "Romanised Punjabi form of the remote-control jibe — spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "payments not received Mawan Dheeyan",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "Punjab Budget 8 Mar 2026 (Deccan Herald, IANS): Rs 1,000/month for women, Rs 1,500 for SC women, Rs 9,300 cr; launched 14 Apr 2026 at Adampur (Tribune, Statesman); names vary: Mukh Mantri Mawan Dheeyan Satkar Yojana / Mavan Dhiyan Satkar Yojana; Punjabi name ਮਾਵਾਂ ਧੀਆਂ ਸਤਿਕਾਰ ਯੋਜਨਾ (govtschemes.in listing, whose comments ask when payments arrive)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "small fish drug crackdown",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "anti-drug campaign",
+      "evidence": "Yudh Nashian Virudh anti-drug campaign: 3 Dec 2026 report, 90,091 arrested and 4,464 kg heroin seized (webindia123); Phase II launched by Kejriwal and Mann with Village Defence Committees (editorji); Bajwa: only 'small fish' targeted (Tribune)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AAP copyright notices",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "press freedom",
+      "evidence": "2026 reporting (search summary of Organiser / others): AAP's official Facebook page and affiliated handles issued copyright notices against posts critical of the Mann government",
+      "priority": "medium"
+    },
+    {
+      "keyword": "lies deceit administrative failure",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "opposition attack lines",
+      "evidence": "Business Standard / Tribune, Nov 2026: Sukhbir Badal accuses AAP of betraying Punjab through 'lies, deceit and administrative failure'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mawan Dheeyan Satkar Yojana",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "Punjab Budget 8 Mar 2026 (Deccan Herald, IANS): Rs 1,000/month for women, Rs 1,500 for SC women, Rs 9,300 cr; launched 14 Apr 2026 at Adampur (Tribune, Statesman); names vary: Mukh Mantri Mawan Dheeyan Satkar Yojana / Mavan Dhiyan Satkar Yojana; Punjabi name ਮਾਵਾਂ ਧੀਆਂ ਸਤਿਕਾਰ ਯੋਜਨਾ (govtschemes.in listing, whose comments ask when payments arrive)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Mavan Dhiyan Satkar",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "Punjab Budget 8 Mar 2026 (Deccan Herald, IANS): Rs 1,000/month for women, Rs 1,500 for SC women, Rs 9,300 cr; launched 14 Apr 2026 at Adampur (Tribune, Statesman); names vary: Mukh Mantri Mawan Dheeyan Satkar Yojana / Mavan Dhiyan Satkar Yojana; Punjabi name ਮਾਵਾਂ ਧੀਆਂ ਸਤਿਕਾਰ ਯੋਜਨਾ (govtschemes.in listing, whose comments ask when payments arrive) (variant spelling)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Mawan Dhiyan Satkar",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "Siasat/PTI, 26 Nov 2026: AAP launched its 2027 campaign at the 'Punjab Kushhaal Rally' in Moga; Kejriwal: 'Kejriwal ki guarantee' fulfilled, cites Mawan Dhiyan Satkar Yojna, free electricity, Tirth Yatra, Mohalla Clinics, and says Modi called them 'free revdis' (spelling used by PTI)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਮਾਵਾਂ ਧੀਆਂ ਸਤਿਕਾਰ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "Punjab Budget 8 Mar 2026 (Deccan Herald, IANS): Rs 1,000/month for women, Rs 1,500 for SC women, Rs 9,300 cr; launched 14 Apr 2026 at Adampur (Tribune, Statesman); names vary: Mukh Mantri Mawan Dheeyan Satkar Yojana / Mavan Dhiyan Satkar Yojana; Punjabi name ਮਾਵਾਂ ਧੀਆਂ ਸਤਿਕਾਰ ਯੋਜਨਾ (govtschemes.in listing, whose comments ask when payments arrive)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Rs 1000 women Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "Punjab Budget 8 Mar 2026 (Deccan Herald, IANS): Rs 1,000/month for women, Rs 1,500 for SC women, Rs 9,300 cr; launched 14 Apr 2026 at Adampur (Tribune, Statesman); names vary: Mukh Mantri Mawan Dheeyan Satkar Yojana / Mavan Dhiyan Satkar Yojana; Punjabi name ਮਾਵਾਂ ਧੀਆਂ ਸਤਿਕਾਰ ਯੋਜਨਾ (govtschemes.in listing, whose comments ask when payments arrive)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mukh Mantri Sehat Yojana",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-sehat-yojana",
+      "topic": "health cover",
+      "evidence": "Mukh Mantri Sehat Yojana: Rs 10 lakh cashless cover per family, launched Jan 2026 (Tribune, GKToday, PTC News 11 Feb 2026); United India Insurance",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਮੁੱਖ ਮੰਤਰੀ ਸਿਹਤ ਯੋਜਨਾ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_aap",
+      "target": "scheme-sehat-yojana",
+      "topic": "health cover",
+      "evidence": "Mukh Mantri Sehat Yojana: Rs 10 lakh cashless cover per family, launched Jan 2026 (Tribune, GKToday, PTC News 11 Feb 2026); United India Insurance — spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Yudh Nashian Virudh",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "anti-drug campaign",
+      "evidence": "Yudh Nashian Virudh anti-drug campaign: 3 Dec 2026 report, 90,091 arrested and 4,464 kg heroin seized (webindia123); Phase II launched by Kejriwal and Mann with Village Defence Committees (editorji); Bajwa: only 'small fish' targeted (Tribune)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Yudh Nasheyan Virudh",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "anti-drug campaign",
+      "evidence": "Yudh Nashian Virudh anti-drug campaign: 3 Dec 2026 report, 90,091 arrested and 4,464 kg heroin seized (webindia123); Phase II launched by Kejriwal and Mann with Village Defence Committees (editorji); Bajwa: only 'small fish' targeted (Tribune) (spelling used by Rozana Spokesman / editorji)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਯੁੱਧ ਨਸ਼ਿਆਂ ਵਿਰੁੱਧ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "anti-drug campaign",
+      "evidence": "Yudh Nashian Virudh anti-drug campaign: 3 Dec 2026 report, 90,091 arrested and 4,464 kg heroin seized (webindia123); Phase II launched by Kejriwal and Mann with Village Defence Committees (editorji); Bajwa: only 'small fish' targeted (Tribune)",
+      "priority": "high"
+    },
+    {
+      "keyword": "युद्ध नशों विरुद्ध",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "anti-drug campaign",
+      "evidence": "Yudh Nashian Virudh anti-drug campaign: 3 Dec 2026 report, 90,091 arrested and 4,464 kg heroin seized (webindia123); Phase II launched by Kejriwal and Mann with Village Defence Committees (editorji); Bajwa: only 'small fish' targeted (Tribune) — spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Drug Free Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "anti-drug campaign",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਨਸ਼ਾ ਮੁਕਤ ਪੰਜਾਬ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "anti-drug campaign",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Gangstran Te Vaar",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "ThePrint headline 'Gangstran te vaar: under fire, Mann govt detains 1,300 aides of foreign gangsters'; Mann: 1,777 gangsters arrested, 18 brought back by extradition (Oneindia, 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Aam Aadmi Clinic",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-aam-aadmi-clinic",
+      "topic": "health",
+      "evidence": "3 Dec 2026 (Indian Masterminds): Mann dedicated 267 Aam Aadmi (Pind) Clinics, 322 more due in January; also an existing Punjab term (Blura punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਆਮ ਆਦਮੀ ਕਲੀਨਿਕ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_aap",
+      "target": "scheme-aam-aadmi-clinic",
+      "topic": "health",
+      "evidence": "3 Dec 2026 (Indian Masterminds): Mann dedicated 267 Aam Aadmi (Pind) Clinics, 322 more due in January; also an existing Punjab term (Blura punjab_config.py)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Mohalla Clinic Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-aam-aadmi-clinic",
+      "topic": "health",
+      "evidence": "Siasat/PTI, 26 Nov 2026: AAP launched its 2027 campaign at the 'Punjab Kushhaal Rally' in Moga; Kejriwal: 'Kejriwal ki guarantee' fulfilled, cites Mawan Dhiyan Satkar Yojna, free electricity, Tirth Yatra, Mohalla Clinics, and says Modi called them 'free revdis'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab Sikhya Kranti",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-sikhya-kranti",
+      "topic": "education campaign",
+      "evidence": "Tribune, 2026: 'Congress terms AAP's Punjab Sikhya Kranti a propaganda campaign' — teachers told to open X accounts and post with the hashtag and the CM's photo (Pargat Singh)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "School of Eminence",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-sikhya-kranti",
+      "topic": "education campaign",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py); cited by Mann (Outlook, 24 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "free electricity Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-free-electricity",
+      "topic": "power",
+      "evidence": "Siasat/PTI, 26 Nov 2026: AAP launched its 2027 campaign at the 'Punjab Kushhaal Rally' in Moga; Kejriwal: 'Kejriwal ki guarantee' fulfilled, cites Mawan Dhiyan Satkar Yojna, free electricity, Tirth Yatra, Mohalla Clinics, and says Modi called them 'free revdis'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kejriwal ki guarantee",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "aap",
+      "topic": "AAP 2027 campaign",
+      "evidence": "Siasat/PTI, 26 Nov 2026: AAP launched its 2027 campaign at the 'Punjab Kushhaal Rally' in Moga; Kejriwal: 'Kejriwal ki guarantee' fulfilled, cites Mawan Dhiyan Satkar Yojna, free electricity, Tirth Yatra, Mohalla Clinics, and says Modi called them 'free revdis'",
+      "priority": "high"
+    },
+    {
+      "keyword": "Punjab Kushhaal Rally",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "aap",
+      "topic": "AAP 2027 campaign",
+      "evidence": "Siasat/PTI, 26 Nov 2026: AAP launched its 2027 campaign at the 'Punjab Kushhaal Rally' in Moga; Kejriwal: 'Kejriwal ki guarantee' fulfilled, cites Mawan Dhiyan Satkar Yojna, free electricity, Tirth Yatra, Mohalla Clinics, and says Modi called them 'free revdis'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "jobs on merit Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "state_government",
+      "topic": "government jobs",
+      "evidence": "ThePrint/PTI, 12 Dec 2026: Mann says youth get government jobs on merit 'for the first time', without recommendation or bribe",
+      "priority": "medium"
+    },
+    {
+      "keyword": "kaam ki rajneeti",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "bhagwant-mann",
+      "topic": "AAP 2027 campaign",
+      "evidence": "ThePrint 2026 headline: Mann — Punjab witnessing 'kaam ki rajneeti' instead of family-centric politics of Congress and Akalis",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mukh Mantri Tirth Yatra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "state_government",
+      "topic": "welfare",
+      "evidence": "Siasat/PTI, 26 Nov 2026: AAP launched its 2027 campaign at the 'Punjab Kushhaal Rally' in Moga; Kejriwal: 'Kejriwal ki guarantee' fulfilled, cites Mawan Dhiyan Satkar Yojna, free electricity, Tirth Yatra, Mohalla Clinics, and says Modi called them 'free revdis'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Satkar Act",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "anti-sacrilege law",
+      "evidence": "Jaagat Jot Sri Guru Granth Sahib Satkar (Amendment) Act 2026: passed unanimously 13 Apr 2026, Governor's assent 19 Apr (AIR); Akal Takht found 11 problems and gave a one-month ultimatum (Outlook, ThePrint); Mann on 18 Dec 2026 says the govt respects every religion (ThePrint/PTI)",
+      "priority": "high"
+    },
+    {
+      "keyword": "anti-sacrilege law Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "anti-sacrilege law",
+      "evidence": "Jaagat Jot Sri Guru Granth Sahib Satkar (Amendment) Act 2026: passed unanimously 13 Apr 2026, Governor's assent 19 Apr (AIR); Akal Takht found 11 problems and gave a one-month ultimatum (Outlook, ThePrint); Mann on 18 Dec 2026 says the govt respects every religion (ThePrint/PTI)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਬੇਅਦਬੀ ਕਾਨੂੰਨ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "anti-sacrilege law",
+      "evidence": "Jaagat Jot Sri Guru Granth Sahib Satkar (Amendment) Act 2026: passed unanimously 13 Apr 2026, Governor's assent 19 Apr (AIR); Akal Takht found 11 problems and gave a one-month ultimatum (Outlook, ThePrint); Mann on 18 Dec 2026 says the govt respects every religion (ThePrint/PTI) — spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "thug pact",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "sad",
+      "topic": "SAD-BJP alliance",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਠੱਗ ਜੋੜ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_bjp",
+      "target": "sad",
+      "topic": "SAD-BJP alliance",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal",
+      "priority": "high"
+    },
+    {
+      "keyword": "thag jod",
+      "kind": "keyword",
+      "language": "pa-roman",
+      "direction": "anti_bjp",
+      "target": "sad",
+      "topic": "SAD-BJP alliance",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal (romanised)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਨੂਰਾ ਕੁਸ਼ਤੀ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_bjp",
+      "target": "sad",
+      "topic": "SAD-BJP alliance",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal",
+      "priority": "medium"
+    },
+    {
+      "keyword": "nura kushti",
+      "kind": "keyword",
+      "language": "pa-roman",
+      "direction": "anti_bjp",
+      "target": "sad",
+      "topic": "SAD-BJP alliance",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal (romanised)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Congress in deathbed",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_inc",
+      "target": "inc",
+      "topic": "AAP vs Congress",
+      "evidence": "ThePrint, Nov 2026 headline: Mann — 'Congress in deathbed; if SAD-BJP form alliance people will reject both'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "500 crore CM post",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_inc",
+      "target": "inc",
+      "topic": "AAP vs Congress",
+      "evidence": "The Statesman 2026: ''₹500-crore for CM post': Bhagwant Mann slams Congress, targets Majithia and opposition over welfare schemes'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Badal family drugs",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "sad",
+      "topic": "AAP attacks on SAD (BJP ally)",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal — Mann recalls the 2007-17 Akali-BJP drug and sacrilege record",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BJP agency misuse Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "bjp",
+      "topic": "AAP attacks on BJP / Centre",
+      "evidence": "India TV / Tribune / Republic, 6 Oct 2026: CBI searched CM Mann's Chandigarh camp office and 8 locations in a cash-for-posting and tender corruption probe centred on his OSD Rajbir Singh Ghuman (on a Punjab & Haryana HC order after an ED petition); Mann called it BJP vendetta",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Modi empty-handed Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "bjp",
+      "topic": "AAP attacks on BJP / Centre",
+      "evidence": "Oneindia 2026: Mann — 'PM Modi came to Punjab empty-handed, left after giving only a speech'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "SAD BJP alliance",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "sad",
+      "topic": "SAD-BJP alliance",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal; ThePrint, Dec 2026 headline: Tarun Chugh — 'People of Punjab want change, BJP-Akali Dal alliance emerging as strong alternative'",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਅਕਾਲੀ ਭਾਜਪਾ ਗੱਠਜੋੜ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_bjp",
+      "target": "sad",
+      "topic": "SAD-BJP alliance",
+      "evidence": "Outlook, 24 Nov 2026 ('Thug Pact': Bhagwant Mann Slams Revived SAD-BJP Alliance): Mann's X post calls the SAD-BJP revival \"ਠੱਗ ਜੋੜ\" / thug pact and their past rivalry \"ਨੂਰਾ ਕੁਸ਼ਤੀ\" (staged fight); alliance announced 24 Nov 2026 with Amit Shah, Nitin Nabin and Sukhbir Badal — spelling assumed, check hits",
+      "priority": "high"
+    },
+    {
+      "keyword": "Punjab wants change",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "SAD-BJP alliance",
+      "evidence": "ThePrint, Dec 2026 headline: Tarun Chugh — 'People of Punjab want change, BJP-Akali Dal alliance emerging as strong alternative'",
+      "priority": "high"
+    },
+    {
+      "keyword": "Sukhbir Badal",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "sad",
+      "topic": "SAD leaders (NDA ally)",
+      "evidence": "Business Standard / Tribune, Nov 2026: Sukhbir Badal accuses AAP of betraying Punjab through 'lies, deceit and administrative failure'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਸੁਖਬੀਰ ਬਾਦਲ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "sad",
+      "topic": "SAD leaders (NDA ally)",
+      "evidence": "Business Standard / Tribune, Nov 2026: Sukhbir Badal accuses AAP of betraying Punjab through 'lies, deceit and administrative failure'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Bikram Majithia",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "sad",
+      "topic": "SAD leaders (NDA ally)",
+      "evidence": "Tribune / Outlook / Pioneer, 26-27 Jun 2026: after an Assembly resolution against VB-G RAM G (Dec 2025) the AAP govt notified the scheme from 1 Jul 2026 ('In a u-turn'); Majithia: govt 'betrayed' the poor and Dalits; LoP Bajwa: 'blatant political hypocrisy'; Rs 540-cr DA case arrest (Tribune, Jun 2025)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Partap Bajwa",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "Congress leaders (rival)",
+      "evidence": "Leader of Opposition; Tribune / Outlook / Pioneer, 26-27 Jun 2026: after an Assembly resolution against VB-G RAM G (Dec 2025) the AAP govt notified the scheme from 1 Jul 2026 ('In a u-turn'); Majithia: govt 'betrayed' the poor and Dalits; LoP Bajwa: 'blatant political hypocrisy'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਪ੍ਰਤਾਪ ਬਾਜਵਾ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "Congress leaders (rival)",
+      "evidence": "Leader of Opposition (Punjabi)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Raja Warring",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "Congress leaders (rival)",
+      "evidence": "Tribune, Nov 2026: PPCC chief Amarinder Singh Raja Warring says the AAP regime is 'ruining' the state",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Charanjit Channi",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "Congress leaders (rival)",
+      "evidence": "Former CM, Congress MP; strong local-poll showing in his areas (Outlook, Jul 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kewal Dhillon",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "BJP Punjab president (Outlook, Jul 2026); ThePrint, Nov 2026: BJP state chief Kewal Singh Dhillon says law and order 'completely collapsed' under AAP; Sunil Jakhar: 'uniformed extortionists' / 'gangsters in uniform' (Tribune); Bajwa asked Mann to resign as Home Minister after the Abohar businessman's murder (Tribune)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Sunil Jakhar",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "ThePrint, Nov 2026: BJP state chief Kewal Singh Dhillon says law and order 'completely collapsed' under AAP; Sunil Jakhar: 'uniformed extortionists' / 'gangsters in uniform' (Tribune); Bajwa asked Mann to resign as Home Minister after the Abohar businessman's murder (Tribune)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Raghav Chadha BJP",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "defections",
+      "evidence": "Outlook, Jul 2026 / Business Standard 24 Apr 2026: Raghav Chadha, Sandeep Pathak, Ashok Mittal and four more AAP Rajya Sabha MPs merged with the BJP; Harbhajan Singh accused AAP of 'selling Rajya Sabha seats'; AAP lost its ninth MLA in six weeks (Dalbir Singh Tong to SAD)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "paddy lifting Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "agriculture",
+      "evidence": "Recurring every Oct-Nov: farmers block roads over slow paddy lifting, BJP blames AAP (Tribune, Business Standard 2024-25); stubble-burning FIRs protested by farm unions",
+      "priority": "medium"
+    },
+    {
+      "keyword": "stubble burning Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "agriculture",
+      "evidence": "Recurring every Oct-Nov: farmers block roads over slow paddy lifting, BJP blames AAP (Tribune, Business Standard 2024-25); stubble-burning FIRs protested by farm unions",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਪਰਾਲੀ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "agriculture",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py) (stubble)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "MSP Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "agriculture",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab farmers protest",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "agriculture",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "SKM Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "agriculture",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab drug overdose",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "drugs",
+      "evidence": "Drug deaths are the standing counter-story to Yudh Nashian Virudh; Yudh Nashian Virudh anti-drug campaign: 3 Dec 2026 report, 90,091 arrested and 4,464 kg heroin seized (webindia123); Phase II launched by Kejriwal and Mann with Village Defence Committees (editorji); Bajwa: only 'small fish' targeted (Tribune)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਨਸ਼ਾ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "drugs",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab gangster",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "law and order",
+      "evidence": "Existing Punjab term (Blura-Engine-master/punjab_config.py) (Google News query: Punjab gangster Lawrence Bishnoi)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab sacrilege",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "anti-sacrilege law",
+      "evidence": "Jaagat Jot Sri Guru Granth Sahib Satkar (Amendment) Act 2026: passed unanimously 13 Apr 2026, Governor's assent 19 Apr (AIR); Akal Takht found 11 problems and gave a one-month ultimatum (Outlook, ThePrint); Mann on 18 Dec 2026 says the govt respects every religion (ThePrint/PTI)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab civic poll",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "elections",
+      "evidence": "Outlook, Jul 2026: civic poll results — AAP 958 of 1,977 wards, Congress 397, SAD 192, BJP 172",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab election 2027",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "elections",
+      "evidence": "Assembly term ends Feb 2027; parties in campaign mode (Outlook, Jul 2026; Moga rally 26 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Dhuri",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "Mann's seat",
+      "evidence": "India TV topic page, 2026: AAP named Mann its Dhuri candidate for the 2027 Assembly polls",
+      "priority": "medium"
+    },
+    {
+      "keyword": "MGNREGA Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "rural jobs",
+      "evidence": "Tribune / Outlook / Pioneer, 26-27 Jun 2026: after an Assembly resolution against VB-G RAM G (Dec 2025) the AAP govt notified the scheme from 1 Jul 2026 ('In a u-turn'); Majithia: govt 'betrayed' the poor and Dalits; LoP Bajwa: 'blatant political hypocrisy'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab Budget",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "finances",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#BhagwantMann",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "hashtags",
+      "evidence": "Name tag for the CM; existing Punjab handle keyword @BhagwantMann (data_export/keywords.json)",
+      "priority": "high"
+    },
+    {
+      "keyword": "#AAPPunjab",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "hashtags",
+      "evidence": "Existing Punjab keyword 'AAPPunjab' (data_export/keywords.json)",
+      "priority": "high"
+    },
+    {
+      "keyword": "#1000Gift4PunjabWomen",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "hashtags",
+      "evidence": "Existing Punjab keyword (backend/data_export/keywords.json, added 8 Mar 2026, the day the women's scheme was announced)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#PunjabSikhyaKranti",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-sikhya-kranti",
+      "topic": "hashtags",
+      "evidence": "Tribune, 2026: 'Congress terms AAP's Punjab Sikhya Kranti a propaganda campaign' — teachers told to open X accounts and post with the hashtag and the CM's photo (Pargat Singh)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#YudhNashianVirudh",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "hashtags",
+      "evidence": "Yudh Nashian Virudh anti-drug campaign: 3 Dec 2026 report, 90,091 arrested and 4,464 kg heroin seized (webindia123); Phase II launched by Kejriwal and Mann with Village Defence Committees (editorji); Bajwa: only 'small fish' targeted (Tribune) — campaign-name tag; volume not checked on X, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#DrugFreePunjab",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "pro_aap",
+      "target": "scheme-yudh-nashian-virudh",
+      "topic": "hashtags",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#KisanAndolan",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "hashtags",
+      "evidence": "Existing Punjab event keyword (backend/scripts/seed_punjab_events.js)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@BhagwantMann",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bhagwant-mann",
+      "topic": "handles",
+      "evidence": "Verified via api.fxtwitter.com 22 Dec 2026: 'Chief Minister of Punjab', 1.59M followers",
+      "priority": "high"
+    },
+    {
+      "keyword": "@AAPPunjab",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: 'Official account of Aam Aadmi Party - Punjab.', 483K",
+      "priority": "high"
+    },
+    {
+      "keyword": "@PbGovtIndia",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: 'Official handle of Government of Punjab, India' (linked from ipr.punjab.gov.in), 5.8K",
+      "priority": "high"
+    },
+    {
+      "keyword": "@ArvindKejriwal",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: 'National Convenor, AAP', 26.5M",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@HarpalCheemaMLA",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: Finance Minister, MLA Dirba, 55K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@AroraAmanSunam",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: President AAP Punjab and Cabinet Minister, 43K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@harjotbains",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: Education / I&PR Minister, MLA Anandpur Sahib, 150K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@PunjabPoliceInd",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: Official X account of Punjab Police (government badge), 265K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@DGPPunjabPolice",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: DGP Punjab Gaurav Yadav (government badge), 279K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@TarunpreetSond",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: 'Cabinet Minister Punjab. MLA from Khanna.', 1.9K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@BaltejPannu",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: General Secretary and State Media Head, AAP Punjab, 28K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@Partap_Sbajwa",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: 'Leader of Opposition, Punjab Legislative Assembly | MLA Qadian', 79K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@RajaBrar_INC",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: Amarinder Singh Raja Warring, 'Former PPCC President | MP Ludhiana', 338K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@INCPunjab",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: official Punjab Congress handle, 191K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@officeofssbadal",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "sad",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: Sukhbir Singh Badal, 'President - Shiromani Akali Dal', 427K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@Akali_Dal_",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "sad",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: Shiromani Akali Dal, 98K",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@BJP4Punjab",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "handles",
+      "evidence": "Verified 22 Dec 2026: Punjab BJP, 104K",
+      "priority": "high"
+    },
+    {
+      "keyword": "BJP chargesheet Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP chargesheet",
+      "evidence": "Punjab BJP 'first chargesheet' against the AAP govt, released 22 Dec 2026 outside the CM's Chandigarh residence by state president Kewal Singh Dhillon and chargesheet-committee head Sunil Jakhar: drugs, gangsters, extortion, a Rs 250-crore 'drug census' scam, 95,000+ NDPS cases, VIP security for Mann vs Sidhu Moosewala's withdrawn security, state debt over Rs 3.82 lakh crore (ThePrint / The Hawk / NationPress / Tribune Jalandhar, 22 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "chargesheet against AAP",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "BJP chargesheet",
+      "evidence": "Punjab BJP 'first chargesheet' against the AAP govt, released 22 Dec 2026 outside the CM's Chandigarh residence by state president Kewal Singh Dhillon and chargesheet-committee head Sunil Jakhar: drugs, gangsters, extortion, a Rs 250-crore 'drug census' scam, 95,000+ NDPS cases, VIP security for Mann vs Sidhu Moosewala's withdrawn security, state debt over Rs 3.82 lakh crore (ThePrint / The Hawk / NationPress / Tribune Jalandhar, 22 Dec 2026); Congress released its own chargesheet on 5 Dec 2026 (Tribune)",
+      "priority": "high"
+    },
+    {
+      "keyword": "AAP da paap",
+      "kind": "keyword",
+      "language": "pa-roman",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "BJP chargesheet",
+      "evidence": "Khabargaon (Hindi), Dec 2026 headline on the BJP chargesheet: 'AAP द पाप...' — romanised form spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AAP द पाप",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "BJP chargesheet",
+      "evidence": "Khabargaon (Hindi), Dec 2026 headline on the Punjab BJP chargesheet: 'AAP द पाप...', पंजाब चुनाव से पहले BJP ने तैयार की चुनावी 'चार्जशीट'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "drug census scam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "drug census scam",
+      "evidence": "Tribune, Dec 2026: 'Where is AAP govt's Rs 250-crore drug survey report, asks Sunil Jakhar' — survey of ~65 lakh families by 28,000 staff with no public report (The Statesman, Dec 2026); made the headline charge of the BJP chargesheet, 22 Dec 2026 (TheReader / Particle)",
+      "priority": "high"
+    },
+    {
+      "keyword": "drug census Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "drug census scam",
+      "evidence": "Tribune, Dec 2026: 'Where is AAP govt's Rs 250-crore drug survey report, asks Sunil Jakhar' — survey of ~65 lakh families by 28,000 staff with no public report (The Statesman, Dec 2026); made the headline charge of the BJP chargesheet, 22 Dec 2026 (TheReader / Particle)",
+      "priority": "high"
+    },
+    {
+      "keyword": "drug survey report",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "drug census scam",
+      "evidence": "Tribune, Dec 2026: 'Where is AAP govt's Rs 250-crore drug survey report, asks Sunil Jakhar' — survey of ~65 lakh families by 28,000 staff with no public report (The Statesman, Dec 2026); made the headline charge of the BJP chargesheet, 22 Dec 2026 (TheReader / Particle)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Rs 250 crore scam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "drug census scam",
+      "evidence": "Tribune, Dec 2026: 'Where is AAP govt's Rs 250-crore drug survey report, asks Sunil Jakhar' — survey of ~65 lakh families by 28,000 staff with no public report (The Statesman, Dec 2026); made the headline charge of the BJP chargesheet, 22 Dec 2026 (TheReader / Particle)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਡਰੱਗ ਸਰਵੇ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "drug census scam",
+      "evidence": "Tribune, Dec 2026: 'Where is AAP govt's Rs 250-crore drug survey report, asks Sunil Jakhar' — survey of ~65 lakh families by 28,000 staff with no public report (The Statesman, Dec 2026); made the headline charge of the BJP chargesheet, 22 Dec 2026 (TheReader / Particle) — Gurmukhi spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "mafia raj Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "IANS, 18 Dec 2026 (ianslive / The Hawk / NationPress): Delhi minister Manjinder Singh Sirsa alleges 'mafia raj' in Punjab — extortion, firing at singer Guru Randhawa's Gurdaspur home, a reported blast in Amritsar; says Mann handed the government to Kejriwal; asks how 94,746 arrests fit prisons with ~26,000 capacity",
+      "priority": "high"
+    },
+    {
+      "keyword": "Mann handed Punjab to Kejriwal",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "Delhi control of Punjab",
+      "evidence": "IANS, 18 Dec 2026 (ianslive / The Hawk / NationPress): Delhi minister Manjinder Singh Sirsa alleges 'mafia raj' in Punjab — extortion, firing at singer Guru Randhawa's Gurdaspur home, a reported blast in Amritsar; says Mann handed the government to Kejriwal; asks how 94,746 arrests fit prisons with ~26,000 capacity — exact phrase assumed; the remote-control rows carry the same line",
+      "priority": "medium"
+    },
+    {
+      "keyword": "surrendered to gangsters",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "IANS, 18 Dec 2026 (Hans India / Punjab Kesari / Ommcom): BJP MP Anurag Thakur — 'Punjab govt has surrendered to gangsters, drug traffickers'; 'sometimes a singer is murdered, sometimes a businessman is killed, sometimes extortion demands are made from a sportsperson'; debt up from Rs 2.83 lakh crore to Rs 4.23 lakh crore",
+      "priority": "high"
+    },
+    {
+      "keyword": "uniformed extortionists",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "Tribune / Punjab Newsline: Sunil Jakhar — 'only BJP can restore law and order, rein in uniformed extortionists in Punjab'; FBI accused a Punjab Police SHO (Gurinderjit Singh) of a $400,000 extortion bid on a US family (Indian Panorama, mid-2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Guru Randhawa firing",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "Business Today / Republic / Hans India, 18 Dec 2026: six rounds fired at singer Guru Randhawa's house in Dharowali village (Dera Baba Nanak, Gurdaspur) on the night of 17 Dec 2026; no injuries; Congress's Udayveer Randhawa blamed the state government; gang claim unverified",
+      "priority": "high"
+    },
+    {
+      "keyword": "extortion tax Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "Tribune, 5 Dec 2026: Congress chargesheet — PPCC chief Pargat Singh says an 'extortion tax' has become routine, traders and NRIs forced to pay ransom; alleges 25% cut on contracts, liquor-licence irregularities, illegal mining",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab NRI extortion",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "law and order",
+      "evidence": "Tribune, 5 Dec 2026: Congress chargesheet says businesses and NRIs are being forced to pay ransom; Som Parkash cites traders getting extortion demands from networks abroad (Punjab News Express, Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mauka Ditta Dhokha Mileya",
+      "kind": "keyword",
+      "language": "pa-roman",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "opposition attack lines",
+      "evidence": "PTC News / Khanlist, 5 Dec 2026: Punjab Congress chargesheet titled 'Mauka Ditta, Dhokha Mileya' ('gave a chance, got betrayal') and 'Mann — corrupt to the core'; door-to-door in all 117 seats",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਮੌਕਾ ਦਿੱਤਾ ਧੋਖਾ ਮਿਲਿਆ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "opposition attack lines",
+      "evidence": "PTC News, 5 Dec 2026: Congress chargesheet 'Mauka Ditta, Dhokha Mileya' — Gurmukhi spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "VIP security Mann",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "law and order",
+      "evidence": "Punjab BJP 'first chargesheet' against the AAP govt, released 22 Dec 2026 outside the CM's Chandigarh residence by state president Kewal Singh Dhillon and chargesheet-committee head Sunil Jakhar: drugs, gangsters, extortion, a Rs 250-crore 'drug census' scam, 95,000+ NDPS cases, VIP security for Mann vs Sidhu Moosewala's withdrawn security, state debt over Rs 3.82 lakh crore (ThePrint / The Hawk / NationPress / Tribune Jalandhar, 22 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Moosewala security withdrawn",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "law and order",
+      "evidence": "Punjab BJP 'first chargesheet' against the AAP govt, released 22 Dec 2026 outside the CM's Chandigarh residence by state president Kewal Singh Dhillon and chargesheet-committee head Sunil Jakhar: drugs, gangsters, extortion, a Rs 250-crore 'drug census' scam, 95,000+ NDPS cases, VIP security for Mann vs Sidhu Moosewala's withdrawn security, state debt over Rs 3.82 lakh crore (ThePrint / The Hawk / NationPress / Tribune Jalandhar, 22 Dec 2026); Sidhu Moosewala was shot dead on 29 May 2022 a day after his security was cut (Outlook / The Quint)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Deepak Bali",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "ED / CBI cases",
+      "evidence": "ANI, 20 Dec 2026 / IANS 17-18 Dec 2026 (The Hawk, NewsGram): ED (FEMA) searched premises of AAP Punjab general secretary and media in-charge Deepak Bali (adviser, Tourism & Cultural Affairs), music producer Parminder 'Bunty' Bains and Jalandhar businessman Nitin Kohli; officials allege DIPR funds were routed and kickbacks reached the CM — unproven; Harpal Cheema called the ED the BJP's 'advance squad'",
+      "priority": "high"
+    },
+    {
+      "keyword": "ED raid AAP Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "ED / CBI cases",
+      "evidence": "ANI, 20 Dec 2026 / IANS 17-18 Dec 2026 (The Hawk, NewsGram): ED (FEMA) searched premises of AAP Punjab general secretary and media in-charge Deepak Bali (adviser, Tourism & Cultural Affairs), music producer Parminder 'Bunty' Bains and Jalandhar businessman Nitin Kohli; officials allege DIPR funds were routed and kickbacks reached the CM — unproven; Harpal Cheema called the ED the BJP's 'advance squad'",
+      "priority": "high"
+    },
+    {
+      "keyword": "DIPR kickbacks",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "ED / CBI cases",
+      "evidence": "ANI, 20 Dec 2026 / IANS 17-18 Dec 2026 (The Hawk, NewsGram): ED (FEMA) searched premises of AAP Punjab general secretary and media in-charge Deepak Bali (adviser, Tourism & Cultural Affairs), music producer Parminder 'Bunty' Bains and Jalandhar businessman Nitin Kohli; officials allege DIPR funds were routed and kickbacks reached the CM — unproven; Harpal Cheema called the ED the BJP's 'advance squad'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Bunty Bains ED",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "ED / CBI cases",
+      "evidence": "ANI, 20 Dec 2026 / IANS 17-18 Dec 2026 (The Hawk, NewsGram): ED (FEMA) searched premises of AAP Punjab general secretary and media in-charge Deepak Bali (adviser, Tourism & Cultural Affairs), music producer Parminder 'Bunty' Bains and Jalandhar businessman Nitin Kohli; officials allege DIPR funds were routed and kickbacks reached the CM — unproven; Harpal Cheema called the ED the BJP's 'advance squad'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ED advance squad",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "union_government",
+      "topic": "AAP attacks on BJP / Centre",
+      "evidence": "ANI, 20 Dec 2026 / IANS 17-18 Dec 2026 (The Hawk, NewsGram): ED (FEMA) searched premises of AAP Punjab general secretary and media in-charge Deepak Bali (adviser, Tourism & Cultural Affairs), music producer Parminder 'Bunty' Bains and Jalandhar businessman Nitin Kohli; officials allege DIPR funds were routed and kickbacks reached the CM — unproven; Harpal Cheema called the ED the BJP's 'advance squad' — AAP line against the Centre",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Sanjeev Arora ED",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "sanjeev-arora",
+      "topic": "ED / CBI cases",
+      "evidence": "ANI / LiveLaw, 16 Oct 2026: Punjab & Haryana HC rejected minister Sanjeev Arora's bail in the ED PMLA case (~Rs 102.5 crore trade-based laundering via mobile-phone exports); arrested 9 May 2026, in Bhondsi jail; still a minister without portfolio (state_leaders.json)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Sanjeev Arora bail",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "sanjeev-arora",
+      "topic": "ED / CBI cases",
+      "evidence": "ANI / LiveLaw, 16 Oct 2026: Punjab & Haryana HC rejected minister Sanjeev Arora's bail in the ED PMLA case (~Rs 102.5 crore trade-based laundering via mobile-phone exports); arrested 9 May 2026, in Bhondsi jail; still a minister without portfolio (state_leaders.json)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "minister in jail Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "ED / CBI cases",
+      "evidence": "ANI / LiveLaw, 16 Oct 2026: Punjab & Haryana HC rejected minister Sanjeev Arora's bail in the ED PMLA case (~Rs 102.5 crore trade-based laundering via mobile-phone exports); arrested 9 May 2026, in Bhondsi jail; still a minister without portfolio (state_leaders.json) — phrase assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "CBI camp office",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "ED / CBI cases",
+      "evidence": "ETV Bharat / WION / PTC News, 6-7 Oct 2026: on Punjab & Haryana HC orders CBI booked six incl. CM's OSD Rajbir Singh Ghuman and searched the CM's Sector-2 Chandigarh camp office (postings, tenders, licences for money); Ghuman skipped the 7 Oct summons; state moved the Supreme Court; Mann called it vendetta",
+      "priority": "high"
+    },
+    {
+      "keyword": "Mann OSD CBI",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "bhagwant-mann",
+      "topic": "ED / CBI cases",
+      "evidence": "ETV Bharat / PTC News, Oct 2026: CBI FIR names CM's OSD Rajbir Singh Ghuman; raids on the CM camp office and Ghuman's Gharachon home",
+      "priority": "medium"
+    },
+    {
+      "keyword": "political vendetta CBI",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "union_government",
+      "topic": "AAP attacks on BJP / Centre",
+      "evidence": "Hans India, Oct 2026: 'CBI raids Bhagwant Mann's camp office: CM accuses BJP of political vendetta ahead of Punjab polls'; BJP replied the probe was ordered by the High Court",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AAP MLAs join BJP",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "defections",
+      "evidence": "The Statesman / NationPress / Daijiworld, 21 Dec 2026: AAP lost 10 MLAs in under two months — six to the BJP (Pathanmajra, Jauramajra, Kunwar Vijay Pratap 2 Nov; Jagroop Gill, Kulwant Bazigar 2 Dec; Jasbir Sandhu), three to SAD, Tarn Taran MLA Harmeet Sandhu to Congress (21 Dec) despite renomination; plus 7 of its Rajya Sabha MPs merged with BJP (Apr 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "AAP exodus Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "defections",
+      "evidence": "The Statesman / NationPress / Daijiworld, 21 Dec 2026: AAP lost 10 MLAs in under two months — six to the BJP (Pathanmajra, Jauramajra, Kunwar Vijay Pratap 2 Nov; Jagroop Gill, Kulwant Bazigar 2 Dec; Jasbir Sandhu), three to SAD, Tarn Taran MLA Harmeet Sandhu to Congress (21 Dec) despite renomination; plus 7 of its Rajya Sabha MPs merged with BJP (Apr 2026) ('AAP's Punjab exodus' — NationPress headline)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Harmeet Sandhu Congress",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "defections",
+      "evidence": "The Statesman / NationPress / Daijiworld, 21 Dec 2026: AAP lost 10 MLAs in under two months — six to the BJP (Pathanmajra, Jauramajra, Kunwar Vijay Pratap 2 Nov; Jagroop Gill, Kulwant Bazigar 2 Dec; Jasbir Sandhu), three to SAD, Tarn Taran MLA Harmeet Sandhu to Congress (21 Dec) despite renomination; plus 7 of its Rajya Sabha MPs merged with BJP (Apr 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "anti-defection Punjab Speaker",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "defections",
+      "evidence": "AIR News, 15 Dec 2026: Speaker Kultar Singh Sandhwan disqualified two AAP MLAs (Jasbir Singh Sandhu -> BJP, Dalbir Singh Tong -> SAD per state_leaders.json) under the anti-defection law",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab debt trap",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "finances",
+      "evidence": "Tribune, late 2026: 'BJP alleges Punjab economy slipping into dangerous debt trap under Mann govt' — debt could reach ~Rs 4.5 lakh crore by 2027, salary/pension delays; The Hawk: CAG shows debt up ~Rs 1.39 lakh crore under AAP",
+      "priority": "high"
+    },
+    {
+      "keyword": "Rs 40,000 crore shortfall",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "finances",
+      "evidence": "The News Mill, Dec 2026: LoP Partap Bajwa flags a Rs 40,000 crore funding gap with ~Rs 10,000 crore available (Rs 13,000 cr debt service, Rs 12,500 cr salaries, Rs 6,500 cr pensions) — opposition figures",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਪੰਜਾਬ ਸਿਰ ਕਰਜ਼ਾ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "finances",
+      "evidence": "Debt line used by BJP/Congress (Tribune, The Hawk, Dec 2026) — Gurmukhi phrase spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "pending DA Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "employees and DA",
+      "evidence": "ANI / Devdiscourse / MENAFN, 3 Dec 2026: Punjab employees protested at the Civil Secretariat over pending DA arrears and symbolically performed the 'last rites' of CM Mann; HC (3 Aug 2026) ordered DA dues cleared; Mann announced DA hikes (8% Sep, 3% Diwali) and a phased plan for Rs 14,191 cr arrears (Statesman, Patiala Politics)",
+      "priority": "high"
+    },
+    {
+      "keyword": "DA arrears Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "employees and DA",
+      "evidence": "ANI / Devdiscourse / MENAFN, 3 Dec 2026: Punjab employees protested at the Civil Secretariat over pending DA arrears and symbolically performed the 'last rites' of CM Mann; HC (3 Aug 2026) ordered DA dues cleared; Mann announced DA hikes (8% Sep, 3% Diwali) and a phased plan for Rs 14,191 cr arrears (Statesman, Patiala Politics)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Punjab employees protest",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "employees and DA",
+      "evidence": "ANI / Devdiscourse / MENAFN, 3 Dec 2026: Punjab employees protested at the Civil Secretariat over pending DA arrears and symbolically performed the 'last rites' of CM Mann; HC (3 Aug 2026) ordered DA dues cleared; Mann announced DA hikes (8% Sep, 3% Diwali) and a phased plan for Rs 14,191 cr arrears (Statesman, Patiala Politics)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Old Pension Scheme Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "employees and DA",
+      "evidence": "The Statesman / The People's Board, 2026: unions demand pending DA and restoration of OPS (Sangrur rally 10 Oct 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "contract employees regularisation Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "employees and DA",
+      "evidence": "The Financial World, Nov 2026: BJP chief Kewal Singh Dhillon says Mann govt broke its promise to regularise contract staff; teachers 'regularised' got only security of tenure (Statesman); ~2.5 lakh contractual staff (Tribune)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "honorarium workers Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "employees and DA",
+      "evidence": "UpdatePunjab, 21 Nov 2026: Kewal Singh Dhillon — Mann govt breached promises to thousands of honorarium workers (doubling honorarium never delivered)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "DA BJP government 2027",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "employees and DA",
+      "evidence": "Asianet Newsable, late 2026: Punjab BJP says Mann govt 'copies Mamata's failed DA strategy, insults staff'; Dhillon promises pending DA when BJP forms government in 2027 — phrase assumed",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Rs 48,000 arrears women",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "ThePrint opinion, Dec 2026 ('Punjab's treasury is not a bottomless well'): opposition says the Rs 1,000 scheme came four years late and women are owed Rs 48,000 arrears; BJP Mahila Morcha protested the unkept promise (Tribune, Nov 2025)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Rs 1000 promise women Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "scheme-mawan-dheeyan-satkar",
+      "topic": "women's Rs 1,000 scheme",
+      "evidence": "Tribune: BJP Mahila Morcha protests against AAP over the Rs 1,000 poll promise; scheme only started mid-2026 with a 3-month lump sum (Tribune / Oneindia 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Rs 2500 pension promise",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "unfulfilled promises",
+      "evidence": "Tribune, 5 Dec 2026: Congress chargesheet says AAP failed to pay Rs 2,500/month pension to the elderly and widows and Rs 51,000 to women",
+      "priority": "medium"
+    },
+    {
+      "keyword": "crop residue funds audit",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "agriculture",
+      "evidence": "The Hawk / Punjab Kesari, 10 Nov 2026: Kewal Singh Dhillon demands an independent audit of CRM machinery funds, rollback of red entries against farmers and per-acre support",
+      "priority": "medium"
+    },
+    {
+      "keyword": "red entry farmers",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "agriculture",
+      "evidence": "The Hawk, 10 Nov 2026: BJP demands rollback of punitive red entries for stubble burning; Tribune: 'Farmer-govt faceoff on cards over red entries'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਰੈੱਡ ਐਂਟਰੀ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "agriculture",
+      "evidence": "Red-entry stubble penalty (The Hawk 10 Nov 2026; Tribune) — Gurmukhi spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "unsold paddy Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "agriculture",
+      "evidence": "Tribune Bathinda, Nov 2026: govt halted buying after its target; 8,525 MT of unsold PR paddy piled at Abohar; after a 10-day BKU (Khosa) protest agencies bought for one day (17 Nov); storage shortage flagged at the 1 Oct start (Punjab Khabarnama)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "flood relief diverted Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "flood relief",
+      "evidence": "ThePrint, Nov 2026: Haryana CM Nayab Saini says AAP spent the Centre's Rs 1,600 cr Punjab flood corpus elsewhere and ministers took cheques back after photo-ops (unverified); AAP says the Centre never released it",
+      "priority": "medium"
+    },
+    {
+      "keyword": "1600 crore flood package",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "flood relief",
+      "evidence": "ThePrint / Devdiscourse 2026: BJP says Rs 1,600 cr was given and diverted; AAP says the Centre has not released it — tracks both sides",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Bargari sacrilege",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "sacrilege",
+      "evidence": "Tribune / NationPress, 15 Dec 2026: Sunil Jakhar's four-point 'chargesheet' asks Mann govt to answer in the 16 Dec special session on 2015 Bargari sacrilege cases and convictions, and on Atishi's 5 Jan 2026 remarks",
+      "priority": "high"
+    },
+    {
+      "keyword": "sacrilege convictions Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "state_government",
+      "topic": "sacrilege",
+      "evidence": "Tribune, Dec 2026: 'Reveal convictions in sacrilege cases, Jakhar to AAP govt'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Atishi remarks Guru Tegh Bahadur",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_aap",
+      "target": "aap",
+      "topic": "sacrilege",
+      "evidence": "Tribune, 15 Dec 2026: Jakhar questions Punjab govt's silence on Atishi's allegedly objectionable remarks in the Delhi Assembly session on Guru Tegh Bahadur (5 Jan 2026) — phrase assumed",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Gujarat gurdwara demolition",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "bjp",
+      "topic": "Gujarat gurdwara row",
+      "evidence": "Tribune / ThePrint / ANI, 8-22 Dec 2026: a gurdwara in Visnagar (Mehsana, Gujarat) demolished on 8 Dec in an anti-encroachment drive; AAP alleges the saroop was inside; Punjab govt called a special Assembly session on 16 Dec; AAP protested outside BJP offices across Punjab and burnt Modi effigies (22 Dec); Atishi: 'BJP is anti-Sikh'; BJP says the drive was lawful and the saroop was handed over before demolition",
+      "priority": "high"
+    },
+    {
+      "keyword": "Visnagar gurdwara",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "bjp",
+      "topic": "Gujarat gurdwara row",
+      "evidence": "Tribune / ThePrint / ANI, 8-22 Dec 2026: a gurdwara in Visnagar (Mehsana, Gujarat) demolished on 8 Dec in an anti-encroachment drive; AAP alleges the saroop was inside; Punjab govt called a special Assembly session on 16 Dec; AAP protested outside BJP offices across Punjab and burnt Modi effigies (22 Dec); Atishi: 'BJP is anti-Sikh'; BJP says the drive was lawful and the saroop was handed over before demolition",
+      "priority": "high"
+    },
+    {
+      "keyword": "BJP anti-Sikh",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "bjp",
+      "topic": "Gujarat gurdwara row",
+      "evidence": "Tribune / ThePrint / ANI, 8-22 Dec 2026: a gurdwara in Visnagar (Mehsana, Gujarat) demolished on 8 Dec in an anti-encroachment drive; AAP alleges the saroop was inside; Punjab govt called a special Assembly session on 16 Dec; AAP protested outside BJP offices across Punjab and burnt Modi effigies (22 Dec); Atishi: 'BJP is anti-Sikh'; BJP says the drive was lawful and the saroop was handed over before demolition",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ਗੁਜਰਾਤ ਗੁਰਦੁਆਰਾ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "anti_bjp",
+      "target": "bjp",
+      "topic": "Gujarat gurdwara row",
+      "evidence": "Tribune / ThePrint / ANI, 8-22 Dec 2026: a gurdwara in Visnagar (Mehsana, Gujarat) demolished on 8 Dec in an anti-encroachment drive; AAP alleges the saroop was inside; Punjab govt called a special Assembly session on 16 Dec; AAP protested outside BJP offices across Punjab and burnt Modi effigies (22 Dec); Atishi: 'BJP is anti-Sikh'; BJP says the drive was lawful and the saroop was handed over before demolition — Gurmukhi spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "delimitation bill Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "union_government",
+      "topic": "delimitation bill",
+      "evidence": "Millennium Post / Deccan Chronicle, 3 Dec 2026: AAP suspended Anandpur Sahib MP Malvinder Singh Kang for voting for the Centre's delimitation bill ('betrayed the people of Punjab'); Cheema asked 'what deal' Kang struck with BJP; Delimitation (Second) Bill 2026 passed",
+      "priority": "high"
+    },
+    {
+      "keyword": "Malvinder Kang",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "mp-anandpur-sahib",
+      "topic": "delimitation bill",
+      "evidence": "Millennium Post / Telangana Today, 3 Dec 2026: suspended by AAP for backing the delimitation bill; defends his vote",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Centre not released flood funds",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_bjp",
+      "target": "union_government",
+      "topic": "flood relief",
+      "evidence": "Devdiscourse / Tribune 2026: AAP rebuts Nayab Saini, says the Centre never released the Rs 1,600 cr announced by Modi — phrase assumed",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kewal Singh Dhillon",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "kewal-singh-dhillon",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "AIR News / Tribune, 28 May 2026: former Barnala MLA Kewal Singh Dhillon appointed Punjab BJP president; released the BJP chargesheet on 22 Dec 2026 (ThePrint)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਕੇਵਲ ਸਿੰਘ ਢਿੱਲੋਂ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_bjp",
+      "target": "kewal-singh-dhillon",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "Gurmukhi form of Kewal Singh Dhillon — spelling assumed, check hits",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਸੁਨੀਲ ਜਾਖੜ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_bjp",
+      "target": "sunil-jakhar",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "Gurmukhi form of Sunil Jakhar (heads the BJP chargesheet committee, 22 Dec 2026) — spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BJP Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP Punjab (client)",
+      "evidence": "Client party unit; @BJP4Punjab bio 'Twitter account of the Punjab Bharatiya Janata Party (BJP)' (state_leader_handles.json, read 22 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Punjab BJP",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP Punjab (client)",
+      "evidence": "Standard press form ('Punjab BJP releases first chargesheet', ThePrint 22 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ਭਾਜਪਾ",
+      "kind": "keyword",
+      "language": "pa",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP Punjab (client)",
+      "evidence": "Gurmukhi abbreviation for BJP used in Punjabi press (Jagbani, Punjabi Tribune); stance decided per post",
+      "priority": "high"
+    },
+    {
+      "keyword": "भाजपा पंजाब",
+      "kind": "keyword",
+      "language": "hi",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP Punjab (client)",
+      "evidence": "Hindi form for BJP Punjab — word order assumed (also पंजाब भाजपा), check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Ravneet Bittu",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "ravneet-singh-bittu",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "Former Union MoS (resigned 24 Jul 2026, Outlook / ThePrint); @RavneetBittu CONFIRMED in state_leader_handles.json",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Ashwani Sharma BJP",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "ashwani-kumar-sharma",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "Pathankot MLA, BJP legislature leader, ex-state president (state_leaders.json); bare name is common, so paired with BJP",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Captain Amarinder BJP",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "amarinder-singh",
+      "topic": "BJP Punjab leaders (client)",
+      "evidence": "Former CM, BJP since 2022 (state_leaders.json); \"Amarinder Singh\" alone collides with Raja Warring — phrase assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Akali BJP alliance",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "SAD-BJP alliance",
+      "evidence": "AIR News, 24 Nov 2026: SAD re-joined the NDA and allied with the BJP for 2027 (Amit Shah, Nitin Nabin, Sukhbir Badal); Tarun Chugh: 'BJP-Akali Dal alliance emerging as strong alternative' (ThePrint, Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "NDA Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "SAD-BJP alliance",
+      "evidence": "AIR News, 24 Nov 2026: SAD back in the NDA for the 2027 Punjab polls",
+      "priority": "medium"
+    },
+    {
+      "keyword": "only BJP can restore law and order",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP campaign lines",
+      "evidence": "Tribune: Sunil Jakhar — 'only BJP can restore law and order, rein in uniformed extortionists in Punjab'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Manjinder Sirsa",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP campaign lines",
+      "evidence": "IANS, 18 Dec 2026 (ianslive / The Hawk / NationPress): Delhi minister Manjinder Singh Sirsa alleges 'mafia raj' in Punjab — extortion, firing at singer Guru Randhawa's Gurdaspur home, a reported blast in Amritsar; says Mann handed the government to Kejriwal; asks how 94,746 arrests fit prisons with ~26,000 capacity — Delhi minister; also campaigned in Chandigarh civic polls (NationPress, Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Anurag Thakur Punjab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_bjp",
+      "target": "bjp",
+      "topic": "BJP campaign lines",
+      "evidence": "IANS, 18 Dec 2026 (Hans India / Punjab Kesari / Ommcom): BJP MP Anurag Thakur — 'Punjab govt has surrendered to gangsters, drug traffickers'; 'sometimes a singer is murdered, sometimes a businessman is killed, sometimes extortion demands are made from a sportsperson'; debt up from Rs 2.83 lakh crore to Rs 4.23 lakh crore",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Chandigarh civic polls",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "elections",
+      "evidence": "NationPress / Hans India, Dec 2026: BJP (Sirsa) campaigning in the Chandigarh municipal polls, promising shareholding-basis property registration",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@sunilkjakhar",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: LIKELY (empty bio; display name Sunil Jakhar, 84k followers, X verified) — re-check",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@RavneetBittu",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED (fxtwitter, 22 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@AshwaniSBJP",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: LIKELY — bio 'Serving Pathankot as an MLA(2nd term), Ex president BJP Punjab'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@capt_amarinder",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED (fxtwitter, 22 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@raghav_chadha",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED; bio 'Member, BJP' (merged Apr 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@SandeepPathak04",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "bjp",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED; bio 'National Secretary, @BJP4India'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@bsmajithia",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "sad",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@HarsimratBadal_",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "sad",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@PargatSOfficial",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED; bio 'PPCC President'",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@CHARANJITCHANNI",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "handles",
+      "evidence": "state_leader_handles.json: CONFIRMED",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@msisodia",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "aap",
+      "topic": "handles",
+      "evidence": "AAP Punjab in-charge since Mar 2025 (state_leaders.json); state_leader_handles.json CONFIRMED",
+      "priority": "medium"
+    }
+  ]
+}

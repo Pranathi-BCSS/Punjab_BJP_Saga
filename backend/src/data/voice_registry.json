@@ -1,0 +1,449 @@
+{
+  "_meta": {
+    "purpose": "Voice classification only (cmDashboardController.classifyVoice, politicalContextService SIDE_ACCOUNTS): who an account IS when its posts arrive through keyword or mention search. NOT seeded as monitored sources, so it costs no API quota. side: ours = the client's own voice (CM Bhagwant Mann, the AAP Punjab government and party, incl. the Government of Punjab / DIPR handles), opposition = a rival's voice (INC, SAD, BJP, incl. the Badal-family-linked PTC network), neutral = news or institution (Punjab Police, DGP) — never counted as public opinion. There are no coalition partners, so no \"camp\": \"ally\" entries. note flags outlets with a known lean (PTC: Badal/SAD-linked; Rozana Spokesman: Panthic, anti-Badal; Pro Punjab Tv: anti-incumbent framing). The Punjab government is the client's own, so its publicity handles (DIPR) are ours; police and election bodies are neutral institutions.",
+    "updated": "2026-12-22",
+    "verification": "Every X handle checked live on api.fxtwitter.com on 22 Dec 2026 (name, bio, followers); YouTube ids read from the channel page; Facebook pages listed only when linked from an official site (punjab.gov.in, ipr.punjab.gov.in, punjabpolice.gov.in, aamaadmiparty.org). Handles that 404'd, belonged to someone else or had a handful of followers were dropped (see the agent report)."
+  },
+  "accounts": [
+    {
+      "platform": "x",
+      "identifier": "@ptcnews",
+      "display_name": "PTC News",
+      "category": "news",
+      "side": "opposition",
+      "note": "Badal-family-linked PTC network (Tribune: company 'owned by the Badal family', launched Dec 2006; holds Darbar Sahib gurbani broadcast rights). Treated as opposition (SAD) voice."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCQLEbraENUGWh6p1Rv664rQ",
+      "display_name": "PTC News",
+      "category": "news",
+      "side": "opposition",
+      "note": "Badal-family-linked PTC network (Tribune: company 'owned by the Badal family', launched Dec 2006; holds Darbar Sahib gurbani broadcast rights). Treated as opposition (SAD) voice. YouTube @ptcnews, channel id read 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@PTC_Network",
+      "display_name": "PTC Punjabi",
+      "category": "news",
+      "side": "opposition",
+      "note": "PTC network (Badal-family-linked); mostly entertainment, occasional political lines. Opposition (SAD) voice."
+    },
+    {
+      "platform": "x",
+      "identifier": "@thetribunechd",
+      "display_name": "The Tribune",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@JagbaniOnline",
+      "display_name": "Jag Bani",
+      "category": "news",
+      "side": "neutral",
+      "note": "Punjab Kesari group Punjabi daily."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCqFewE9O-PSC5SecWh2u51g",
+      "display_name": "Jagbani TV",
+      "category": "news",
+      "side": "neutral",
+      "note": "Punjab Kesari group."
+    },
+    {
+      "platform": "x",
+      "identifier": "@RozanaSpokesman",
+      "display_name": "Rozana Spokesman",
+      "category": "news",
+      "side": "neutral",
+      "note": "Panthic-leaning Punjabi daily, historically critical of the Badal-led SAD; neutral for voice."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCWs1iht2UHjN5XODx4CdSzw",
+      "display_name": "Rozana Spokesman",
+      "category": "news",
+      "side": "neutral",
+      "note": "Panthic-leaning, anti-Badal; neutral for voice."
+    },
+    {
+      "platform": "x",
+      "identifier": "@abpsanjha",
+      "display_name": "ABP Sanjha",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCCr0ngRlzR4BArGjR2v2cNw",
+      "display_name": "Pro Punjab Tv",
+      "category": "news",
+      "side": "neutral",
+      "note": "Punjabi digital channel; critical of all governments, frequent anti-government framing — neutral for voice."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCM3Bjfpp_OyOADpFbKr8Msg",
+      "display_name": "Daily Post Punjabi",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@News18Punjab",
+      "display_name": "News18 Punjab",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@punjabkesari",
+      "display_name": "Punjab Kesari",
+      "category": "news",
+      "side": "neutral",
+      "note": "Punjab Kesari group (Hindi); also owns Jag Bani."
+    },
+    {
+      "platform": "x",
+      "identifier": "@propunjabtv",
+      "display_name": "Pro Punjab Tv",
+      "category": "news",
+      "side": "neutral",
+      "note": "Anti-incumbent framing; neutral for voice."
+    },
+    {
+      "platform": "x",
+      "identifier": "@dailypostpunjab",
+      "display_name": "Daily Post Punjabi",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@htTweets",
+      "display_name": "Hindustan Times",
+      "category": "news",
+      "side": "neutral",
+      "note": "National account; no verified Punjab-specific HT handle found."
+    },
+    {
+      "platform": "x",
+      "identifier": "@PTI_News",
+      "display_name": "Press Trust of India",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@ANI",
+      "display_name": "ANI",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@SGPCAmritsar",
+      "display_name": "Shiromani Gurdwara Parbandhak Committee",
+      "category": "institution",
+      "side": "neutral",
+      "note": "Sikh religious body; SAD-controlled leadership, at odds with Mann over the Satkar Act and the Akal Takht edict — neutral for voice, expect anti-government framing."
+    },
+    {
+      "platform": "x",
+      "identifier": "@TheCEOPunjab",
+      "display_name": "Chief Electoral Officer, Punjab",
+      "category": "government",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@PMOIndia",
+      "display_name": "PMO India",
+      "category": "government",
+      "side": "neutral",
+      "note": "Union government (BJP-led) — not an ally in Punjab; neutral institution."
+    },
+    {
+      "platform": "x",
+      "identifier": "@BSP4Punjab",
+      "display_name": "BSP Punjab",
+      "category": "party",
+      "side": "opposition",
+      "note": "No verification badge (9K followers); self-describes as BSP with the party motto. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@PbGovtIndia",
+      "display_name": "Government of Punjab (DIPR)",
+      "category": "government",
+      "side": "ours",
+      "note": "Official Government of Punjab handle, linked from ipr.punjab.gov.in (Department of Information & Public Relations); the AAP government's own publicity, so our voice. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "facebook",
+      "identifier": "https://www.facebook.com/PunjabGovtIndia",
+      "display_name": "Government of Punjab",
+      "category": "government",
+      "side": "ours",
+      "note": "Linked from punjab.gov.in and ipr.punjab.gov.in."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCReOVJIcNafsnd64BLqblGw",
+      "display_name": "Government of Punjab",
+      "category": "government",
+      "side": "ours",
+      "note": "YouTube @PunjabGovtIndia, linked from ipr.punjab.gov.in; channel id read 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@PunjabPoliceInd",
+      "display_name": "Punjab Police India",
+      "category": "government",
+      "side": "neutral",
+      "note": "Institution (government badge, 265K) — never our voice nor public opinion. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@DGPPunjabPolice",
+      "display_name": "DGP Punjab Police",
+      "category": "government",
+      "side": "neutral",
+      "note": "DGP Gaurav Yadav (government badge). Institution. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "facebook",
+      "identifier": "https://www.facebook.com/PunjabPoliceIndia",
+      "display_name": "Punjab Police India",
+      "category": "government",
+      "side": "neutral",
+      "note": "Linked from punjabpolice.gov.in."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCmCgxofPKzhH0F7Z6n70l8A",
+      "display_name": "Bhagwant Mann (YouTube)",
+      "category": "leader",
+      "side": "ours",
+      "note": "'Official YouTube Channel of Bhagwant Mann, Chief Minister of Punjab' (@BhagwantMannOfficial, read 22 Dec 2026)."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCSOeDzzGTJgbH_FwhvwEOXw",
+      "display_name": "Aam Aadmi Party Punjab (YouTube)",
+      "category": "party",
+      "side": "ours",
+      "note": "'ਇਹ ਆਮ ਆਦਮੀ ਪਾਰਟੀ ਪੰਜਾਬ ਦਾ ਅਧਿਕਾਰਕ ਚੈਨਲ ਹੈ' (@AamAadmiPartyPunjab, read 22 Dec 2026)."
+    },
+    {
+      "platform": "facebook",
+      "identifier": "https://www.facebook.com/BhagwantMann1",
+      "display_name": "Bhagwant Mann",
+      "category": "leader",
+      "side": "ours",
+      "note": "Linked from aamaadmiparty.org (read 22 Dec 2026)."
+    },
+    {
+      "platform": "facebook",
+      "identifier": "https://www.facebook.com/AAPPunjab",
+      "display_name": "AAP Punjab",
+      "category": "party",
+      "side": "ours",
+      "note": "Linked from aamaadmiparty.org (read 22 Dec 2026)."
+    },
+    {
+      "platform": "x",
+      "identifier": "@BhagwantMann",
+      "display_name": "Bhagwant Mann",
+      "category": "leader",
+      "side": "ours",
+      "note": "Chief Minister. verified via api.fxtwitter.com 22 Dec 2026 (1.59M)."
+    },
+    {
+      "platform": "x",
+      "identifier": "@AAPPunjab",
+      "display_name": "AAP Punjab",
+      "category": "party",
+      "side": "ours",
+      "note": "verified via api.fxtwitter.com 22 Dec 2026 (483K)."
+    },
+    {
+      "platform": "x",
+      "identifier": "@AamAadmiParty",
+      "display_name": "Aam Aadmi Party",
+      "category": "party",
+      "side": "ours",
+      "note": "National AAP handle. verified via api.fxtwitter.com 22 Dec 2026 (6.1M)."
+    },
+    {
+      "platform": "x",
+      "identifier": "@ArvindKejriwal",
+      "display_name": "Arvind Kejriwal",
+      "category": "leader",
+      "side": "ours",
+      "note": "AAP National Convenor; leads the Punjab 2027 campaign. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@msisodia",
+      "display_name": "Manish Sisodia",
+      "category": "leader",
+      "side": "ours",
+      "note": "AAP Punjab in-charge (Tribune 2026). verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@HarpalCheemaMLA",
+      "display_name": "Harpal Singh Cheema",
+      "category": "leader",
+      "side": "ours",
+      "note": "Finance Minister, MLA Dirba. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@AroraAmanSunam",
+      "display_name": "Aman Arora",
+      "category": "leader",
+      "side": "ours",
+      "note": "AAP Punjab president and Cabinet Minister. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@harjotbains",
+      "display_name": "Harjot Singh Bains",
+      "category": "leader",
+      "side": "ours",
+      "note": "Education / I&PR Minister, MLA Anandpur Sahib. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@Laljitbhullar",
+      "display_name": "Laljit Singh Bhullar",
+      "category": "leader",
+      "side": "ours",
+      "note": "Transport and Jails Minister, MLA Patti. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@TarunpreetSond",
+      "display_name": "Tarunpreet Singh Sond",
+      "category": "leader",
+      "side": "ours",
+      "note": "Cabinet Minister, MLA Khanna. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@BaltejPannu",
+      "display_name": "Baltej Pannu",
+      "category": "party",
+      "side": "ours",
+      "note": "General Secretary and State Media Head, AAP Punjab. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@INCPunjab",
+      "display_name": "Punjab Congress",
+      "category": "party",
+      "side": "opposition",
+      "note": "verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@Partap_Sbajwa",
+      "display_name": "Partap Singh Bajwa",
+      "category": "leader",
+      "side": "opposition",
+      "note": "INC; Leader of Opposition, MLA Qadian. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@RajaBrar_INC",
+      "display_name": "Amarinder Singh Raja Warring",
+      "category": "leader",
+      "side": "opposition",
+      "note": "INC; MP Ludhiana; bio reads 'Former PPCC President'. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@CHARANJITCHANNI",
+      "display_name": "Charanjit Singh Channi",
+      "category": "leader",
+      "side": "opposition",
+      "note": "INC; MP, former CM. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@SukhpalKhaira",
+      "display_name": "Sukhpal Singh Khaira",
+      "category": "leader",
+      "side": "opposition",
+      "note": "INC; MLA Bholath. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@officeofssbadal",
+      "display_name": "Sukhbir Singh Badal",
+      "category": "leader",
+      "side": "opposition",
+      "note": "SAD president. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@Akali_Dal_",
+      "display_name": "Shiromani Akali Dal",
+      "category": "party",
+      "side": "opposition",
+      "note": "verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@bsmajithia",
+      "display_name": "Bikram Singh Majithia",
+      "category": "leader",
+      "side": "opposition",
+      "note": "SAD general secretary. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@HarsimratBadal_",
+      "display_name": "Harsimrat Kaur Badal",
+      "category": "leader",
+      "side": "opposition",
+      "note": "SAD; MP Bathinda. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@BJP4Punjab",
+      "display_name": "BJP Punjab",
+      "category": "party",
+      "side": "opposition",
+      "note": "verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@sunilkjakhar",
+      "display_name": "Sunil Jakhar",
+      "category": "leader",
+      "side": "opposition",
+      "note": "BJP. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@capt_amarinder",
+      "display_name": "Capt. Amarinder Singh",
+      "category": "leader",
+      "side": "opposition",
+      "note": "Former CM. verified via api.fxtwitter.com 22 Dec 2026."
+    },
+    {
+      "platform": "x",
+      "identifier": "@raghav_chadha",
+      "display_name": "Raghav Chadha",
+      "category": "leader",
+      "side": "opposition",
+      "note": "Ex-AAP Rajya Sabha MP from Punjab; merged with BJP 24 Apr 2026 — bio now reads 'Member, BJP'. verified via api.fxtwitter.com 22 Dec 2026."
+    }
+  ]
+}

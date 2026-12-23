@@ -1,0 +1,1698 @@
+{
+ "_meta": {
+  "generated_from": "Researched 2026-12-22 for Punjab (client: Government of Punjab / AAP, CM Bhagwant Mann). Sources: Wikipedia \"Mann ministry\", \"16th Punjab Assembly\", \"Punjab Pradesh Congress Committee\", \"Bharatiya Janata Party, Punjab\", \"Shiromani Akali Dal\", \"List of Rajya Sabha members from Punjab\", per-person pages (read 2026-12-22), cross-checked against news reports: Bhullar resignation and portfolio reshuffle (PTC News / Asianet, 24 Mar 2026); Sanjeev Arora ED arrest and portfolio redistribution (ANI 9 May 2026; Tribune 11 May 2026); HC bail rejection (LiveLaw, 16 Oct 2026); seven AAP Rajya Sabha MPs merge with the BJP (ANI 24 Apr 2026; Outlook 27 Apr 2026); Kewal Singh Dhillon BJP Punjab chief (AIR News, 28 May 2026); Ravneet Bittu resigns as Union MoS (Outlook / ThePrint, 24 Jul 2026); Pargat Singh PPCC chief (ThePrint / UNI, 2 Oct 2026); SAD-BJP alliance and SAD back in NDA (AIR News, 24 Nov 2026); Malvinder Kang suspended by AAP (Deccan Herald / Republic, 3 Dec 2026); AAP MLA defections (NationPress, 21 Dec 2026).",
+  "note": "Edit here, not in politicalData.js. Aliases that match other people or ordinary words were removed: bare \"Mann\" (CM Bhagwant Mann vs SAD(A) Simranjit Singh Mann), \"Badal\" (Sukhbir / Harsimrat / Manpreet / the late Parkash Singh Badal), \"Harbhajan Singh\" (minister ETO vs the cricketer-MP), \"Balbir Singh\" (Health Minister vs Sant Seechewal), \"Charanjit Singh\" (Channi vs the Chamkaur Sahib MLA), \"Sanjay Singh\", \"Amar Singh\", \"Captain\", \"Arora\" (Aman vs Sanjeev), \"Majithia\" (Bikram vs Ganieve Kaur), \"Bittu\", \"Mundian\". The key \"national_ally\" holds AAP national leaders (OUR side) and is kept for code compatibility. Sanjeev Arora is listed in the cabinet without portfolio (in ED custody since May 2026). Defectors from AAP are filed under opposition with their new party. Laljit Singh Bhullar (resigned 21 Mar 2026; died 10 Dec 2026) is intentionally excluded. NOT VERIFIED for Dec 2026: Sherry Kalsi still AAP working president; Bikram Majithia's current SAD post (taken from his X bio); Ganieve Kaur Majithia as SAD legislature leader (Wikipedia only)."
+ },
+ "cabinet": [
+  {
+   "id": "bhagwant-mann",
+   "name": "Bhagwant Mann",
+   "shortName": "Bhagwant Mann",
+   "aliases": [
+    "Bhagwant Mann",
+    "Bhagwant Singh Mann",
+    "Bhagwant Maan",
+    "Bhagwant Singh Maan",
+    "Bhagwant",
+    "CM Mann",
+    "CM Maan",
+    "CM Bhagwant Mann",
+    "CM Bhagwant Maan",
+    "Punjab CM",
+    "Punjab Chief Minister",
+    "Chief Minister Bhagwant Mann",
+    "Chief Minister Mann",
+    "Mann government",
+    "Mann govt",
+    "Mann sarkar",
+    "Bhagwant Mann government",
+    "Dhuri MLA"
+   ],
+   "native_aliases": [
+    "ਭਗਵੰਤ ਮਾਨ",
+    "ਭਗਵੰਤ ਸਿੰਘ ਮਾਨ",
+    "ਮੁੱਖ ਮੰਤਰੀ ਭਗਵੰਤ ਮਾਨ",
+    "ਮੁੱਖ ਮੰਤਰੀ ਮਾਨ",
+    "ਸੀਐਮ ਮਾਨ",
+    "ਸੀਐਮ ਭਗਵੰਤ ਮਾਨ",
+    "ਮਾਨ ਸਰਕਾਰ",
+    "भगवंत मान",
+    "भगवंत सिंह मान",
+    "मुख्यमंत्री भगवंत मान",
+    "सीएम मान",
+    "सीएम भगवंत मान",
+    "मान सरकार"
+   ],
+   "role": "Chief Minister of Punjab (since 16 Mar 2022); Leader of the AAP legislature party; former AAP Punjab convener (2019-Nov 2024)",
+   "constituency": "Dhuri",
+   "party": "AAP",
+   "portfolios": [
+    "General Administration",
+    "Home Affairs & Justice",
+    "Vigilance",
+    "Personnel & Training",
+    "Legal & Legislative Affairs",
+    "Civil Aviation",
+    "Cooperation",
+    "Sports & Youth Services",
+    "Science, Technology & Environment",
+    "All departments not allocated to any minister"
+   ]
+  },
+  {
+   "id": "harpal-singh-cheema",
+   "name": "Harpal Singh Cheema",
+   "shortName": "Harpal Cheema",
+   "aliases": [
+    "Harpal Singh Cheema",
+    "Harpal Cheema",
+    "Adv Harpal Singh Cheema",
+    "Finance Minister Cheema",
+    "Finance Minister Harpal Cheema",
+    "Punjab Finance Minister",
+    "FM Cheema",
+    "Dirba MLA"
+   ],
+   "native_aliases": [
+    "ਹਰਪਾਲ ਸਿੰਘ ਚੀਮਾ",
+    "ਹਰਪਾਲ ਚੀਮਾ",
+    "ਵਿੱਤ ਮੰਤਰੀ ਹਰਪਾਲ ਚੀਮਾ",
+    "ਵਿੱਤ ਮੰਤਰੀ ਚੀਮਾ",
+    "हरपाल सिंह चीमा",
+    "हरपाल चीमा",
+    "वित्त मंत्री हरपाल चीमा"
+   ],
+   "role": "Cabinet Minister (Finance); Deputy Leader of the House; given Transport as additional charge after Laljit Bhullar resigned (24 Mar 2026); former Leader of Opposition (2018-22)",
+   "constituency": "Dirba",
+   "party": "AAP",
+   "portfolios": [
+    "Finance",
+    "Planning",
+    "Programme Implementation",
+    "Excise & Taxation",
+    "Economic & Statistical Organisation",
+    "Transport"
+   ]
+  },
+  {
+   "id": "aman-arora",
+   "name": "Aman Arora",
+   "shortName": "Aman Arora",
+   "aliases": [
+    "Aman Arora",
+    "Minister Aman Arora",
+    "AAP Punjab president Aman Arora",
+    "AAP Punjab chief Aman Arora",
+    "Sunam MLA"
+   ],
+   "native_aliases": [
+    "ਅਮਨ ਅਰੋੜਾ",
+    "ਮੰਤਰੀ ਅਮਨ ਅਰੋੜਾ",
+    "अमन अरोड़ा",
+    "मंत्री अमन अरोड़ा"
+   ],
+   "role": "Cabinet Minister; President, AAP Punjab (since 22 Nov 2024); took Industries & Commerce and Investment Promotion after Sanjeev Arora's arrest (May 2026)",
+   "constituency": "Sunam",
+   "party": "AAP",
+   "portfolios": [
+    "New & Renewable Energy Sources",
+    "Employment Generation, Skill Development & Training",
+    "Governance Reforms & Public Grievances",
+    "Printing & Stationery",
+    "Industries & Commerce",
+    "Investment Promotion"
+   ]
+  },
+  {
+   "id": "baljit-kaur",
+   "name": "Dr. Baljit Kaur",
+   "shortName": "Baljit Kaur",
+   "aliases": [
+    "Baljit Kaur",
+    "Dr Baljit Kaur",
+    "Dr. Baljit Kaur",
+    "Minister Baljit Kaur",
+    "Malout MLA"
+   ],
+   "native_aliases": [
+    "ਬਲਜੀਤ ਕੌਰ",
+    "ਡਾ. ਬਲਜੀਤ ਕੌਰ",
+    "ਡਾ ਬਲਜੀਤ ਕੌਰ",
+    "ਮੰਤਰੀ ਬਲਜੀਤ ਕੌਰ",
+    "बलजीत कौर",
+    "डॉ. बलजीत कौर"
+   ],
+   "role": "Cabinet Minister (the only woman in the cabinet)",
+   "constituency": "Malout",
+   "party": "AAP",
+   "portfolios": [
+    "Social Justice, Empowerment & Minorities",
+    "Social Security & Development of Women and Children"
+   ]
+  },
+  {
+   "id": "dr-balbir-singh",
+   "name": "Dr. Balbir Singh",
+   "shortName": "Dr Balbir Singh",
+   "aliases": [
+    "Dr Balbir Singh",
+    "Dr. Balbir Singh",
+    "Health Minister Balbir Singh",
+    "Health Minister Dr Balbir Singh",
+    "Punjab Health Minister",
+    "Patiala Rural MLA"
+   ],
+   "native_aliases": [
+    "ਡਾ. ਬਲਬੀਰ ਸਿੰਘ",
+    "ਡਾ ਬਲਬੀਰ ਸਿੰਘ",
+    "ਸਿਹਤ ਮੰਤਰੀ ਡਾ. ਬਲਬੀਰ ਸਿੰਘ",
+    "ਸਿਹਤ ਮੰਤਰੀ ਬਲਬੀਰ ਸਿੰਘ",
+    "डॉ. बलबीर सिंह",
+    "स्वास्थ्य मंत्री डॉ. बलबीर सिंह"
+   ],
+   "role": "Cabinet Minister (Health); former acting AAP Punjab convener (2018-19). Bare \"Balbir Singh\" dropped (collides with Balbir Singh Seechewal and the hockey Olympian)",
+   "constituency": "Patiala Rural",
+   "party": "AAP",
+   "portfolios": [
+    "Health & Family Welfare",
+    "Medical Education & Research",
+    "Elections"
+   ]
+  },
+  {
+   "id": "lal-chand-kataruchakk",
+   "name": "Lal Chand Kataruchakk",
+   "shortName": "Lal Chand Kataruchakk",
+   "aliases": [
+    "Lal Chand Kataruchakk",
+    "Lal Chand Kataruchak",
+    "Lal Chand Kataru Chak",
+    "Kataruchakk",
+    "Kataruchak",
+    "Minister Lal Chand Kataruchakk",
+    "Bhoa MLA"
+   ],
+   "native_aliases": [
+    "ਲਾਲ ਚੰਦ ਕਟਾਰੂਚੱਕ",
+    "ਕਟਾਰੂਚੱਕ",
+    "ਮੰਤਰੀ ਲਾਲ ਚੰਦ ਕਟਾਰੂਚੱਕ",
+    "लाल चंद कटारूचक",
+    "कटारूचक"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Bhoa",
+   "party": "AAP",
+   "portfolios": [
+    "Food, Civil Supplies & Consumer Affairs",
+    "Forests & Wildlife Preservation"
+   ]
+  },
+  {
+   "id": "harjot-singh-bains",
+   "name": "Harjot Singh Bains",
+   "shortName": "Harjot Bains",
+   "aliases": [
+    "Harjot Singh Bains",
+    "Harjot Bains",
+    "Education Minister Harjot Bains",
+    "Education Minister Bains",
+    "Punjab Education Minister",
+    "Anandpur Sahib MLA"
+   ],
+   "native_aliases": [
+    "ਹਰਜੋਤ ਸਿੰਘ ਬੈਂਸ",
+    "ਹਰਜੋਤ ਬੈਂਸ",
+    "ਸਿੱਖਿਆ ਮੰਤਰੀ ਹਰਜੋਤ ਬੈਂਸ",
+    "ਸਿੱਖਿਆ ਮੰਤਰੀ ਬੈਂਸ",
+    "हरजोत सिंह बैंस",
+    "हरजोत बैंस",
+    "शिक्षा मंत्री हरजोत बैंस"
+   ],
+   "role": "Cabinet Minister (Education); took Local Government after Sanjeev Arora's arrest (May 2026)",
+   "constituency": "Anandpur Sahib",
+   "party": "AAP",
+   "portfolios": [
+    "School Education",
+    "Higher Education & Languages",
+    "Technical Education & Industrial Training",
+    "Information & Public Relations",
+    "Local Government"
+   ]
+  },
+  {
+   "id": "harbhajan-singh-eto",
+   "name": "Harbhajan Singh ETO",
+   "shortName": "Harbhajan Singh ETO",
+   "aliases": [
+    "Harbhajan Singh ETO",
+    "Harbhajan ETO",
+    "Harbhajan Singh E.T.O.",
+    "ETO Harbhajan Singh",
+    "PWD Minister Harbhajan Singh",
+    "Jandiala MLA"
+   ],
+   "native_aliases": [
+    "ਹਰਭਜਨ ਸਿੰਘ ਈਟੀਓ",
+    "ਹਰਭਜਨ ਸਿੰਘ ਈ.ਟੀ.ਓ",
+    "ਹਰਭਜਨ ਸਿੰਘ ਈ.ਟੀ.ਓ.",
+    "ਮੰਤਰੀ ਹਰਭਜਨ ਸਿੰਘ ਈਟੀਓ",
+    "हरभजन सिंह ईटीओ"
+   ],
+   "role": "Cabinet Minister (Public Works; lost Power to Sanjeev Arora in 2025). Bare \"Harbhajan Singh\" dropped (collides with the cricketer-MP)",
+   "constituency": "Jandiala",
+   "party": "AAP",
+   "portfolios": [
+    "Public Works (B&R)"
+   ]
+  },
+  {
+   "id": "gurmeet-singh-khudian",
+   "name": "Gurmeet Singh Khudian",
+   "shortName": "Gurmeet Singh Khudian",
+   "aliases": [
+    "Gurmeet Singh Khudian",
+    "Gurmeet Khudian",
+    "Khudian",
+    "Agriculture Minister Khudian",
+    "Agriculture Minister Gurmeet Singh Khudian",
+    "Punjab Agriculture Minister",
+    "Lambi MLA"
+   ],
+   "native_aliases": [
+    "ਗੁਰਮੀਤ ਸਿੰਘ ਖੁੱਡੀਆਂ",
+    "ਗੁਰਮੀਤ ਖੁੱਡੀਆਂ",
+    "ਖੁੱਡੀਆਂ",
+    "ਖੇਤੀਬਾੜੀ ਮੰਤਰੀ ਖੁੱਡੀਆਂ",
+    "गुरमीत सिंह खुड्डियां",
+    "खुड्डियां"
+   ],
+   "role": "Cabinet Minister (Agriculture; since 31 May 2023); defeated Parkash Singh Badal in Lambi (2022)",
+   "constituency": "Lambi",
+   "party": "AAP",
+   "portfolios": [
+    "Agriculture & Farmers Welfare",
+    "Animal Husbandry, Fisheries & Dairy Development",
+    "Food Processing"
+   ]
+  },
+  {
+   "id": "mohinder-bhagat",
+   "name": "Mohinder Bhagat",
+   "shortName": "Mohinder Bhagat",
+   "aliases": [
+    "Mohinder Bhagat",
+    "Mohinder Pal Bhagat",
+    "Minister Mohinder Bhagat",
+    "Jalandhar West MLA"
+   ],
+   "native_aliases": [
+    "ਮਹਿੰਦਰ ਭਗਤ",
+    "ਮੋਹਿੰਦਰ ਭਗਤ",
+    "ਮੰਤਰੀ ਮਹਿੰਦਰ ਭਗਤ",
+    "महिंदर भगत",
+    "मोहिंदर भगत"
+   ],
+   "role": "Cabinet Minister (since 23 Sep 2024); won the Jalandhar West bypoll (Jul 2024)",
+   "constituency": "Jalandhar West",
+   "party": "AAP",
+   "portfolios": [
+    "Defence Services Welfare",
+    "Freedom Fighters",
+    "Horticulture"
+   ]
+  },
+  {
+   "id": "tarunpreet-singh-sond",
+   "name": "Tarunpreet Singh Sond",
+   "shortName": "Tarunpreet Singh Sond",
+   "aliases": [
+    "Tarunpreet Singh Sond",
+    "Tarunpreet Sond",
+    "Tarunpreet Singh Saund",
+    "Tarunpreet Saund",
+    "Power Minister Sond",
+    "Power Minister Tarunpreet Sond",
+    "Khanna MLA"
+   ],
+   "native_aliases": [
+    "ਤਰੁਨਪ੍ਰੀਤ ਸਿੰਘ ਸੌਂਦ",
+    "ਤਰੁਨਪ੍ਰੀਤ ਸੌਂਦ",
+    "ਮੰਤਰੀ ਤਰੁਨਪ੍ਰੀਤ ਸੌਂਦ",
+    "तरुणप्रीत सिंह सौंद",
+    "तरुणप्रीत सौंद"
+   ],
+   "role": "Cabinet Minister (since 23 Sep 2024); took Power after Sanjeev Arora's arrest (May 2026)",
+   "constituency": "Khanna",
+   "party": "AAP",
+   "portfolios": [
+    "Rural Development & Panchayats",
+    "Labour",
+    "Tourism & Cultural Affairs",
+    "Hospitality",
+    "Power"
+   ]
+  },
+  {
+   "id": "ravjot-singh",
+   "name": "Dr. Ravjot Singh",
+   "shortName": "Dr Ravjot Singh",
+   "aliases": [
+    "Dr Ravjot Singh",
+    "Dr. Ravjot Singh",
+    "Ravjot Singh",
+    "Minister Ravjot Singh",
+    "Sham Chaurasi MLA"
+   ],
+   "native_aliases": [
+    "ਡਾ. ਰਵਜੋਤ ਸਿੰਘ",
+    "ਰਵਜੋਤ ਸਿੰਘ",
+    "ਡਾ ਰਵਜੋਤ ਸਿੰਘ",
+    "डॉ. रवजोत सिंह",
+    "रवजोत सिंह"
+   ],
+   "role": "Cabinet Minister (since 23 Sep 2024); NRI Affairs from Jan 2026 (Local Government moved to Sanjeev Arora); Jails from 24 Mar 2026",
+   "constituency": "Sham Chaurasi",
+   "party": "AAP",
+   "portfolios": [
+    "Parliamentary Affairs",
+    "NRI Affairs",
+    "Jails"
+   ]
+  },
+  {
+   "id": "barinder-kumar-goyal",
+   "name": "Barinder Kumar Goyal",
+   "shortName": "Barinder Goyal",
+   "aliases": [
+    "Barinder Kumar Goyal",
+    "Barinder Goyal",
+    "Advocate Barinder Goyal",
+    "Minister Barinder Goyal",
+    "Lehragaga MLA",
+    "Lehra MLA"
+   ],
+   "native_aliases": [
+    "ਬਰਿੰਦਰ ਕੁਮਾਰ ਗੋਇਲ",
+    "ਬਰਿੰਦਰ ਗੋਇਲ",
+    "ਮੰਤਰੀ ਬਰਿੰਦਰ ਗੋਇਲ",
+    "बरिंदर कुमार गोयल",
+    "बरिंदर गोयल"
+   ],
+   "role": "Cabinet Minister (since 23 Sep 2024)",
+   "constituency": "Lehra",
+   "party": "AAP",
+   "portfolios": [
+    "Water Resources",
+    "Mines & Geology",
+    "Soil & Water Conservation"
+   ]
+  },
+  {
+   "id": "hardeep-singh-mundian",
+   "name": "Hardeep Singh Mundian",
+   "shortName": "Hardeep Singh Mundian",
+   "aliases": [
+    "Hardeep Singh Mundian",
+    "Hardeep Mundian",
+    "Revenue Minister Mundian",
+    "Sahnewal MLA"
+   ],
+   "native_aliases": [
+    "ਹਰਦੀਪ ਸਿੰਘ ਮੁੰਡੀਆਂ",
+    "ਹਰਦੀਪ ਮੁੰਡੀਆਂ",
+    "ਮਾਲ ਮੰਤਰੀ ਮੁੰਡੀਆਂ",
+    "हरदीप सिंह मुंडियां",
+    "हरदीप मुंडियां"
+   ],
+   "role": "Cabinet Minister (since 23 Sep 2024)",
+   "constituency": "Sahnewal",
+   "party": "AAP",
+   "portfolios": [
+    "Revenue, Rehabilitation & Disaster Management",
+    "Housing & Urban Development",
+    "Water Supply & Sanitation"
+   ]
+  },
+  {
+   "id": "sanjeev-arora",
+   "name": "Sanjeev Arora",
+   "shortName": "Sanjeev Arora",
+   "aliases": [
+    "Sanjeev Arora",
+    "Minister Sanjeev Arora",
+    "Ludhiana West MLA"
+   ],
+   "native_aliases": [
+    "ਸੰਜੀਵ ਅਰੋੜਾ",
+    "ਮੰਤਰੀ ਸੰਜੀਵ ਅਰੋੜਾ",
+    "संजीव अरोड़ा",
+    "मंत्री संजीव अरोड़ा"
+   ],
+   "role": "Cabinet Minister without portfolio: arrested by the ED on 9 May 2026 (GST-linked PMLA case), portfolios (Industries, Investment Promotion, Power, Local Government) redistributed on 11 May 2026; regular bail refused by the Punjab & Haryana HC (16 Oct 2026); in judicial custody. Former Rajya Sabha MP (2022-25); won Ludhiana West bypoll (Jun 2025)",
+   "constituency": "Ludhiana West",
+   "party": "AAP",
+   "portfolios": []
+  }
+ ],
+ "presiding_officers": [
+  {
+   "id": "kultar-singh-sandhwan",
+   "name": "Kultar Singh Sandhwan",
+   "shortName": "Speaker Sandhwan",
+   "aliases": [
+    "Kultar Singh Sandhwan",
+    "Kultar Sandhwan",
+    "Sandhwan",
+    "Speaker Sandhwan",
+    "Speaker Kultar Singh Sandhwan",
+    "Punjab Speaker",
+    "Punjab Vidhan Sabha Speaker",
+    "Kotkapura MLA"
+   ],
+   "native_aliases": [
+    "ਕੁਲਤਾਰ ਸਿੰਘ ਸੰਧਵਾਂ",
+    "ਕੁਲਤਾਰ ਸੰਧਵਾਂ",
+    "ਸਪੀਕਰ ਸੰਧਵਾਂ",
+    "ਸਪੀਕਰ ਕੁਲਤਾਰ ਸਿੰਘ ਸੰਧਵਾਂ",
+    "कुलतार सिंह संधवां",
+    "स्पीकर संधवां"
+   ],
+   "role": "Speaker, Punjab Legislative Assembly (since 21 Mar 2022)",
+   "constituency": "Kotkapura",
+   "party": "AAP"
+  },
+  {
+   "id": "jai-krishan-singh-rouri",
+   "name": "Jai Krishan Singh Rouri",
+   "shortName": "Deputy Speaker Rouri",
+   "aliases": [
+    "Jai Krishan Singh Rouri",
+    "Jai Krishan Singh Rori",
+    "Jai Krishan Rouri",
+    "Jai Kishan Rori",
+    "Deputy Speaker Rouri",
+    "Deputy Speaker Jai Krishan Singh",
+    "Garhshankar MLA"
+   ],
+   "native_aliases": [
+    "ਜੈ ਕਿਸ਼ਨ ਸਿੰਘ ਰੋੜੀ",
+    "ਜੈ ਕ੍ਰਿਸ਼ਨ ਸਿੰਘ ਰੋੜੀ",
+    "ਡਿਪਟੀ ਸਪੀਕਰ ਰੋੜੀ",
+    "जय कृष्ण सिंह रोड़ी",
+    "डिप्टी स्पीकर रोड़ी"
+   ],
+   "role": "Deputy Speaker, Punjab Legislative Assembly (since 30 Jun 2022)",
+   "constituency": "Garhshankar",
+   "party": "AAP"
+  }
+ ],
+ "party_org": [
+  {
+   "id": "amansher-singh-kalsi",
+   "name": "Amansher Singh (Sherry) Kalsi",
+   "shortName": "Sherry Kalsi",
+   "aliases": [
+    "Amansher Singh Kalsi",
+    "Amansher Singh",
+    "Sherry Kalsi",
+    "Shairi Kalsi",
+    "Amansher Singh Sherry Kalsi",
+    "Batala MLA"
+   ],
+   "native_aliases": [
+    "ਅਮਨਸ਼ੇਰ ਸਿੰਘ",
+    "ਅਮਨਸ਼ੇਰ ਸਿੰਘ ਕਲਸੀ",
+    "ਸ਼ੈਰੀ ਕਲਸੀ",
+    "अमनशेर सिंह कलसी",
+    "शैरी कलसी"
+   ],
+   "role": "MLA; Working President, AAP Punjab (appointed 22 Nov 2024; not re-confirmed for 2026)",
+   "constituency": "Batala",
+   "party": "AAP"
+  },
+  {
+   "id": "balbir-singh-seechewal",
+   "name": "Sant Balbir Singh Seechewal",
+   "shortName": "Balbir Singh Seechewal",
+   "aliases": [
+    "Balbir Singh Seechewal",
+    "Sant Balbir Singh Seechewal",
+    "Sant Seechewal",
+    "Seechewal",
+    "Baba Balbir Singh Seechewal",
+    "Eco Baba"
+   ],
+   "native_aliases": [
+    "ਬਲਬੀਰ ਸਿੰਘ ਸੀਚੇਵਾਲ",
+    "ਸੰਤ ਬਲਬੀਰ ਸਿੰਘ ਸੀਚੇਵਾਲ",
+    "ਸੰਤ ਸੀਚੇਵਾਲ",
+    "ਸੀਚੇਵਾਲ",
+    "बलबीर सिंह सीचेवाल",
+    "संत सीचेवाल"
+   ],
+   "role": "Rajya Sabha MP (since Jul 2022); the only Punjab Rajya Sabha member still with AAP after six others merged into the BJP (Apr 2026); environmentalist (Kali Bein)",
+   "constituency": "",
+   "party": "AAP",
+   "house": "parliament"
+  },
+  {
+   "id": "gurmeet-singh-meet-hayer",
+   "name": "Gurmeet Singh Meet Hayer",
+   "shortName": "Meet Hayer",
+   "aliases": [
+    "Gurmeet Singh Meet Hayer",
+    "Meet Hayer",
+    "Gurmeet Meet Hayer",
+    "MP Meet Hayer",
+    "Sangrur MP"
+   ],
+   "native_aliases": [
+    "ਗੁਰਮੀਤ ਸਿੰਘ ਮੀਤ ਹੇਅਰ",
+    "ਮੀਤ ਹੇਅਰ",
+    "ਗੁਰਮੀਤ ਮੀਤ ਹੇਅਰ",
+    "गुरमीत सिंह मीत हेयर",
+    "मीत हेयर"
+   ],
+   "role": "MP, Sangrur (Lok Sabha); former Cabinet Minister (2022-24)",
+   "constituency": "Sangrur",
+   "party": "AAP",
+   "house": "parliament"
+  },
+  {
+   "id": "raj-kumar-chabbewal",
+   "name": "Dr. Raj Kumar Chabbewal",
+   "shortName": "Raj Kumar Chabbewal",
+   "aliases": [
+    "Raj Kumar Chabbewal",
+    "Dr Raj Kumar Chabbewal",
+    "Dr. Raj Kumar Chabbewal",
+    "Rajkumar Chabbewal",
+    "Hoshiarpur MP"
+   ],
+   "native_aliases": [
+    "ਰਾਜ ਕੁਮਾਰ ਚੱਬੇਵਾਲ",
+    "ਡਾ. ਰਾਜ ਕੁਮਾਰ ਚੱਬੇਵਾਲ",
+    "राज कुमार चब्बेवाल",
+    "डॉ. राज कुमार चब्बेवाल"
+   ],
+   "role": "MP, Hoshiarpur (Lok Sabha); joined AAP from Congress (Mar 2024)",
+   "constituency": "Hoshiarpur",
+   "party": "AAP",
+   "house": "parliament"
+  },
+  {
+   "id": "kuldeep-singh-dhaliwal",
+   "name": "Kuldeep Singh Dhaliwal",
+   "shortName": "Kuldeep Dhaliwal",
+   "aliases": [
+    "Kuldeep Singh Dhaliwal",
+    "Kuldeep Dhaliwal",
+    "Ajnala MLA"
+   ],
+   "native_aliases": [
+    "ਕੁਲਦੀਪ ਸਿੰਘ ਧਾਲੀਵਾਲ",
+    "ਕੁਲਦੀਪ ਧਾਲੀਵਾਲ",
+    "कुलदीप सिंह धालीवाल",
+    "कुलदीप धालीवाल"
+   ],
+   "role": "MLA; former Cabinet Minister (2022 - 3 Jul 2025; NRI Affairs, Agriculture, Rural Development)",
+   "constituency": "Ajnala",
+   "party": "AAP"
+  },
+  {
+   "id": "budh-ram",
+   "name": "Principal Budh Ram",
+   "shortName": "Budh Ram",
+   "aliases": [
+    "Budh Ram",
+    "Principal Budh Ram",
+    "Budh Ram Singh",
+    "Budhlada MLA"
+   ],
+   "native_aliases": [
+    "ਬੁੱਧ ਰਾਮ",
+    "ਪ੍ਰਿੰਸੀਪਲ ਬੁੱਧ ਰਾਮ",
+    "ਬੁੱਧ ਰਾਮ ਸਿੰਘ",
+    "बुध राम",
+    "प्रिंसिपल बुध राम"
+   ],
+   "role": "MLA; former AAP Punjab working president (Jun 2023 - Nov 2024)",
+   "constituency": "Budhlada",
+   "party": "AAP"
+  }
+ ],
+ "opposition": [
+  {
+   "id": "partap-singh-bajwa",
+   "name": "Partap Singh Bajwa",
+   "shortName": "Partap Bajwa",
+   "aliases": [
+    "Partap Singh Bajwa",
+    "Pratap Singh Bajwa",
+    "Partap Bajwa",
+    "Pratap Bajwa",
+    "LoP Bajwa",
+    "LoP Partap Bajwa",
+    "Punjab LoP",
+    "Leader of Opposition Bajwa",
+    "Qadian MLA"
+   ],
+   "native_aliases": [
+    "ਪ੍ਰਤਾਪ ਸਿੰਘ ਬਾਜਵਾ",
+    "ਪਰਤਾਪ ਸਿੰਘ ਬਾਜਵਾ",
+    "ਪ੍ਰਤਾਪ ਬਾਜਵਾ",
+    "ਪਰਤਾਪ ਬਾਜਵਾ",
+    "ਵਿਰੋਧੀ ਧਿਰ ਦੇ ਨੇਤਾ ਬਾਜਵਾ",
+    "प्रताप सिंह बाजवा",
+    "प्रताप बाजवा"
+   ],
+   "role": "Leader of Opposition, Punjab Legislative Assembly and INC legislature party leader (since 9 Apr 2022); former PPCC chief (2013-15)",
+   "constituency": "Qadian",
+   "party": "INC"
+  },
+  {
+   "id": "pargat-singh",
+   "name": "Pargat Singh",
+   "shortName": "Pargat Singh",
+   "aliases": [
+    "Pargat Singh",
+    "Pargat Singh Powar",
+    "Olympian Pargat Singh",
+    "PPCC chief Pargat Singh",
+    "Punjab Congress chief Pargat Singh",
+    "Punjab Congress president Pargat Singh",
+    "Jalandhar Cantt MLA"
+   ],
+   "native_aliases": [
+    "ਪਰਗਟ ਸਿੰਘ",
+    "ਪਰਗਟ ਸਿੰਘ ਪੋਵਾਰ",
+    "ਓਲੰਪੀਅਨ ਪਰਗਟ ਸਿੰਘ",
+    "परगट सिंह"
+   ],
+   "role": "President, Punjab Pradesh Congress Committee (appointed 2 Oct 2026, replacing Raja Warring); former India hockey captain; former minister",
+   "constituency": "Jalandhar Cantonment",
+   "party": "INC"
+  },
+  {
+   "id": "amarinder-singh-raja-warring",
+   "name": "Amarinder Singh Raja Warring",
+   "shortName": "Raja Warring",
+   "aliases": [
+    "Amarinder Singh Raja Warring",
+    "Amrinder Singh Raja Warring",
+    "Raja Warring",
+    "Raja Waring",
+    "Amarinder Singh Brar",
+    "Raja Brar",
+    "Ludhiana MP"
+   ],
+   "native_aliases": [
+    "ਅਮਰਿੰਦਰ ਸਿੰਘ ਰਾਜਾ ਵੜਿੰਗ",
+    "ਰਾਜਾ ਵੜਿੰਗ",
+    "ਅਮਰਿੰਦਰ ਸਿੰਘ ਬਰਾੜ",
+    "अमरिंदर सिंह राजा वडिंग",
+    "राजा वडिंग",
+    "राजा वड़िंग"
+   ],
+   "role": "MP, Ludhiana (Lok Sabha); PPCC president Apr 2022 - 1 Oct 2026 (resigned; succeeded by Pargat Singh)",
+   "constituency": "Ludhiana",
+   "party": "INC",
+   "house": "parliament"
+  },
+  {
+   "id": "charanjit-singh-channi",
+   "name": "Charanjit Singh Channi",
+   "shortName": "Charanjit Channi",
+   "aliases": [
+    "Charanjit Singh Channi",
+    "Charanjit Channi",
+    "Channi",
+    "Former CM Channi",
+    "Ex-CM Channi",
+    "Jalandhar MP"
+   ],
+   "native_aliases": [
+    "ਚਰਨਜੀਤ ਸਿੰਘ ਚੰਨੀ",
+    "ਚਰਨਜੀਤ ਚੰਨੀ",
+    "ਚੰਨੀ",
+    "ਸਾਬਕਾ ਮੁੱਖ ਮੰਤਰੀ ਚੰਨੀ",
+    "चरणजीत सिंह चन्नी",
+    "चरणजीत चन्नी",
+    "चन्नी"
+   ],
+   "role": "MP, Jalandhar (Lok Sabha); CWC member; former Chief Minister (2021-22)",
+   "constituency": "Jalandhar",
+   "party": "INC",
+   "house": "parliament"
+  },
+  {
+   "id": "sukhjinder-singh-randhawa",
+   "name": "Sukhjinder Singh Randhawa",
+   "shortName": "Sukhjinder Randhawa",
+   "aliases": [
+    "Sukhjinder Singh Randhawa",
+    "Sukhjinder Randhawa",
+    "Former Deputy CM Randhawa",
+    "Gurdaspur MP"
+   ],
+   "native_aliases": [
+    "ਸੁਖਜਿੰਦਰ ਸਿੰਘ ਰੰਧਾਵਾ",
+    "ਸੁਖਜਿੰਦਰ ਰੰਧਾਵਾ",
+    "सुखजिंदर सिंह रंधावा",
+    "सुखजिंदर रंधावा"
+   ],
+   "role": "MP, Gurdaspur (Lok Sabha); former Deputy Chief Minister (2021-22)",
+   "constituency": "Gurdaspur",
+   "party": "INC",
+   "house": "parliament"
+  },
+  {
+   "id": "aruna-chaudhary",
+   "name": "Aruna Chaudhary",
+   "shortName": "Aruna Chaudhary",
+   "aliases": [
+    "Aruna Chaudhary",
+    "Aruna Chaudhry",
+    "Deputy LoP Aruna Chaudhary",
+    "Dina Nagar MLA"
+   ],
+   "native_aliases": [
+    "ਅਰੁਣਾ ਚੌਧਰੀ",
+    "अरुणा चौधरी"
+   ],
+   "role": "Deputy Leader of Opposition, Punjab Assembly; former minister",
+   "constituency": "Dina Nagar",
+   "party": "INC"
+  },
+  {
+   "id": "sachin-pilot",
+   "name": "Sachin Pilot",
+   "shortName": "Sachin Pilot",
+   "aliases": [
+    "Sachin Pilot",
+    "AICC Punjab in-charge Sachin Pilot"
+   ],
+   "native_aliases": [
+    "ਸਚਿਨ ਪਾਇਲਟ",
+    "सचिन पायलट"
+   ],
+   "role": "AICC General Secretary in-charge of Punjab; former Deputy CM of Rajasthan",
+   "constituency": "",
+   "party": "INC"
+  },
+  {
+   "id": "sukhbir-singh-badal",
+   "name": "Sukhbir Singh Badal",
+   "shortName": "Sukhbir Badal",
+   "aliases": [
+    "Sukhbir Singh Badal",
+    "Sukhbir Badal",
+    "SAD chief Sukhbir Badal",
+    "Akali Dal chief Sukhbir Badal",
+    "SAD president Sukhbir Badal",
+    "Former Deputy CM Sukhbir Badal"
+   ],
+   "native_aliases": [
+    "ਸੁਖਬੀਰ ਸਿੰਘ ਬਾਦਲ",
+    "ਸੁਖਬੀਰ ਬਾਦਲ",
+    "ਅਕਾਲੀ ਦਲ ਪ੍ਰਧਾਨ ਸੁਖਬੀਰ ਬਾਦਲ",
+    "सुखबीर सिंह बादल",
+    "सुखबीर बादल"
+   ],
+   "role": "President, Shiromani Akali Dal; former Deputy CM (2009-17). SAD re-joined the NDA and announced an alliance with the BJP for the 2027 polls (24 Nov 2026). Bare \"Badal\" dropped (ambiguous)",
+   "constituency": "",
+   "party": "SAD"
+  },
+  {
+   "id": "harsimrat-kaur-badal",
+   "name": "Harsimrat Kaur Badal",
+   "shortName": "Harsimrat Badal",
+   "aliases": [
+    "Harsimrat Kaur Badal",
+    "Harsimrat Badal",
+    "Bibi Harsimrat Kaur Badal",
+    "Bathinda MP"
+   ],
+   "native_aliases": [
+    "ਹਰਸਿਮਰਤ ਕੌਰ ਬਾਦਲ",
+    "ਹਰਸਿਮਰਤ ਬਾਦਲ",
+    "ਬੀਬੀ ਹਰਸਿਮਰਤ ਕੌਰ ਬਾਦਲ",
+    "हरसिमरत कौर बादल",
+    "हरसिमरत बादल"
+   ],
+   "role": "MP, Bathinda (Lok Sabha); SAD Lok Sabha leader (the party's only MP); former Union Minister of Food Processing (2014-20)",
+   "constituency": "Bathinda",
+   "party": "SAD",
+   "house": "parliament"
+  },
+  {
+   "id": "bikram-singh-majithia",
+   "name": "Bikram Singh Majithia",
+   "shortName": "Bikram Majithia",
+   "aliases": [
+    "Bikram Singh Majithia",
+    "Bikram Majithia",
+    "Bikramjit Singh Majithia"
+   ],
+   "native_aliases": [
+    "ਬਿਕਰਮ ਸਿੰਘ ਮਜੀਠੀਆ",
+    "ਬਿਕਰਮ ਮਜੀਠੀਆ",
+    "बिक्रम सिंह मजीठिया",
+    "बिक्रम मजीठिया"
+   ],
+   "role": "SAD General Secretary (per his X bio); former minister; Sukhbir Badal's brother-in-law",
+   "constituency": "",
+   "party": "SAD"
+  },
+  {
+   "id": "ganieve-kaur-majithia",
+   "name": "Ganieve Kaur Majithia",
+   "shortName": "Ganieve Kaur Majithia",
+   "aliases": [
+    "Ganieve Kaur Majithia",
+    "Ganieve Majithia",
+    "Ganieve Kaur",
+    "Majitha MLA"
+   ],
+   "native_aliases": [
+    "ਗਨੀਵ ਕੌਰ ਮਜੀਠੀਆ",
+    "ਗਨੀਵ ਮਜੀਠੀਆ",
+    "ਗਨੀਵ ਕੌਰ",
+    "गनीव कौर मजीठिया"
+   ],
+   "role": "MLA; Leader of the SAD legislature party (Jun 2026, per Wikipedia \"16th Punjab Assembly\"); wife of Bikram Singh Majithia",
+   "constituency": "Majitha",
+   "party": "SAD"
+  },
+  {
+   "id": "daljit-singh-cheema",
+   "name": "Dr. Daljit Singh Cheema",
+   "shortName": "Daljit Cheema",
+   "aliases": [
+    "Daljit Singh Cheema",
+    "Dr Daljit Singh Cheema",
+    "Daljit Cheema"
+   ],
+   "native_aliases": [
+    "ਦਲਜੀਤ ਸਿੰਘ ਚੀਮਾ",
+    "ਡਾ. ਦਲਜੀਤ ਸਿੰਘ ਚੀਮਾ",
+    "ਦਲਜੀਤ ਚੀਮਾ",
+    "दलजीत सिंह चीमा"
+   ],
+   "role": "Senior SAD leader; former Education Minister",
+   "constituency": "",
+   "party": "SAD"
+  },
+  {
+   "id": "amritpal-singh",
+   "name": "Amritpal Singh",
+   "shortName": "Amritpal Singh",
+   "aliases": [
+    "Amritpal Singh",
+    "Amritpal Singh Khalsa",
+    "Bhai Amritpal Singh",
+    "Amritpal Singh Sandhu",
+    "Khadoor Sahib MP"
+   ],
+   "native_aliases": [
+    "ਅੰਮ੍ਰਿਤਪਾਲ ਸਿੰਘ",
+    "ਅੰਮ੍ਰਿਤਪਾਲ ਸਿੰਘ ਖਾਲਸਾ",
+    "ਭਾਈ ਅੰਮ੍ਰਿਤਪਾਲ ਸਿੰਘ",
+    "अमृतपाल सिंह"
+   ],
+   "role": "MP, Khadoor Sahib (Lok Sabha; elected as independent while detained under the NSA in Dibrugarh); heads Akali Dal (Waris Punjab De)",
+   "constituency": "Khadoor Sahib",
+   "party": "AD(WPD)",
+   "house": "parliament"
+  },
+  {
+   "id": "simranjit-singh-mann",
+   "name": "Simranjit Singh Mann",
+   "shortName": "Simranjit Singh Mann",
+   "aliases": [
+    "Simranjit Singh Mann",
+    "Simranjit Mann",
+    "S.S. Mann",
+    "SAD(A) chief Simranjit Singh Mann"
+   ],
+   "native_aliases": [
+    "ਸਿਮਰਨਜੀਤ ਸਿੰਘ ਮਾਨ",
+    "ਸਿਮਰਨਜੀਤ ਮਾਨ",
+    "सिमरनजीत सिंह मान"
+   ],
+   "role": "President, Shiromani Akali Dal (Amritsar); former MP, Sangrur (2022-24). Bare \"Mann\" dropped (collides with CM Bhagwant Mann)",
+   "constituency": "",
+   "party": "SAD(A)"
+  },
+  {
+   "id": "giani-harpreet-singh",
+   "name": "Giani Harpreet Singh",
+   "shortName": "Giani Harpreet Singh",
+   "aliases": [
+    "Giani Harpreet Singh",
+    "Former Jathedar Giani Harpreet Singh"
+   ],
+   "native_aliases": [
+    "ਗਿਆਨੀ ਹਰਪ੍ਰੀਤ ਸਿੰਘ",
+    "ज्ञानी हरप्रीत सिंह"
+   ],
+   "role": "President, Shiromani Akali Dal (Punar Surjit) - the breakaway Akali faction (elected 11 Aug 2025; party denied reports of his resignation on 14 Dec 2026); former acting Akal Takht jathedar",
+   "constituency": "",
+   "party": "SAD(PS)"
+  },
+  {
+   "id": "kewal-singh-dhillon",
+   "name": "Kewal Singh Dhillon",
+   "shortName": "Kewal Dhillon",
+   "aliases": [
+    "Kewal Singh Dhillon",
+    "Kewal Dhillon",
+    "Punjab BJP chief Kewal Dhillon",
+    "Punjab BJP president Kewal Singh Dhillon"
+   ],
+   "native_aliases": [
+    "ਕੇਵਲ ਸਿੰਘ ਢਿੱਲੋਂ",
+    "ਕੇਵਲ ਢਿੱਲੋਂ",
+    "केवल सिंह ढिल्लों",
+    "केवल ढिल्लों"
+   ],
+   "role": "President, BJP Punjab (appointed 28 May 2026; first Jat Sikh to hold the post); former Barnala MLA (2012-17, INC)",
+   "constituency": "",
+   "party": "BJP"
+  },
+  {
+   "id": "sunil-jakhar",
+   "name": "Sunil Kumar Jakhar",
+   "shortName": "Sunil Jakhar",
+   "aliases": [
+    "Sunil Jakhar",
+    "Sunil Kumar Jakhar"
+   ],
+   "native_aliases": [
+    "ਸੁਨੀਲ ਜਾਖੜ",
+    "ਸੁਨੀਲ ਕੁਮਾਰ ਜਾਖੜ",
+    "सुनील जाखड़",
+    "सुनील कुमार जाखड़"
+   ],
+   "role": "Former BJP Punjab president (Jul 2023 - May 2026); former PPCC chief and Leader of Opposition",
+   "constituency": "",
+   "party": "BJP"
+  },
+  {
+   "id": "ravneet-singh-bittu",
+   "name": "Ravneet Singh Bittu",
+   "shortName": "Ravneet Bittu",
+   "aliases": [
+    "Ravneet Singh Bittu",
+    "Ravneet Bittu"
+   ],
+   "native_aliases": [
+    "ਰਵਨੀਤ ਸਿੰਘ ਬਿੱਟੂ",
+    "ਰਵਨੀਤ ਬਿੱਟੂ",
+    "रवनीत सिंह बिट्टू",
+    "रवनीत बिट्टू"
+   ],
+   "role": "Former Union Minister of State (Railways, Food Processing; Jun 2024 - resigned 24 Jul 2026 after his Rajya Sabha term from Rajasthan ended 21 Jun 2026); expected to move to Punjab state politics for 2027; joined BJP from Congress (Mar 2024); grandson of former CM Beant Singh",
+   "constituency": "",
+   "party": "BJP"
+  },
+  {
+   "id": "amarinder-singh",
+   "name": "Captain Amarinder Singh",
+   "shortName": "Capt Amarinder Singh",
+   "aliases": [
+    "Captain Amarinder Singh",
+    "Capt Amarinder Singh",
+    "Capt. Amarinder Singh",
+    "Amarinder Singh",
+    "Captain Amarinder",
+    "Capt Amarinder"
+   ],
+   "native_aliases": [
+    "ਕੈਪਟਨ ਅਮਰਿੰਦਰ ਸਿੰਘ",
+    "ਅਮਰਿੰਦਰ ਸਿੰਘ",
+    "ਕੈਪਟਨ ਅਮਰਿੰਦਰ",
+    "कैप्टन अमरिंदर सिंह",
+    "अमरिंदर सिंह"
+   ],
+   "role": "Former Chief Minister (2002-07, 2017-21); BJP (since 2022). Bare \"Captain\" dropped (ordinary word)",
+   "constituency": "",
+   "party": "BJP"
+  },
+  {
+   "id": "ashwani-kumar-sharma",
+   "name": "Ashwani Kumar Sharma",
+   "shortName": "Ashwani Sharma",
+   "aliases": [
+    "Ashwani Kumar Sharma",
+    "Ashwani Sharma",
+    "Pathankot MLA"
+   ],
+   "native_aliases": [
+    "ਅਸ਼ਵਨੀ ਕੁਮਾਰ ਸ਼ਰਮਾ",
+    "ਅਸ਼ਵਨੀ ਸ਼ਰਮਾ",
+    "अश्विनी कुमार शर्मा",
+    "अश्विनी शर्मा"
+   ],
+   "role": "MLA; BJP legislature party leader; former BJP Punjab president and working president",
+   "constituency": "Pathankot",
+   "party": "BJP"
+  },
+  {
+   "id": "raghav-chadha",
+   "name": "Raghav Chadha",
+   "shortName": "Raghav Chadha",
+   "aliases": [
+    "Raghav Chadha",
+    "MP Raghav Chadha"
+   ],
+   "native_aliases": [
+    "ਰਾਘਵ ਚੱਢਾ",
+    "ਰਾਘਵ ਚੱਡਾ",
+    "राघव चड्ढा"
+   ],
+   "role": "Rajya Sabha MP (Punjab, 2022-28); led the split of seven AAP Rajya Sabha MPs who merged with the BJP (24 Apr 2026; merger accepted by the Chairman 27 Apr 2026). Former AAP leader",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "sandeep-pathak",
+   "name": "Dr. Sandeep Pathak",
+   "shortName": "Sandeep Pathak",
+   "aliases": [
+    "Sandeep Pathak",
+    "Dr Sandeep Pathak"
+   ],
+   "native_aliases": [
+    "ਸੰਦੀਪ ਪਾਠਕ",
+    "संदीप पाठक"
+   ],
+   "role": "Rajya Sabha MP (Punjab, 2022-28); BJP national secretary (per his X bio); former AAP national general secretary (organisation) and Punjab poll strategist; merged with the BJP Apr 2026",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "chetan-singh-jauramajra",
+   "name": "Chetan Singh Jauramajra",
+   "shortName": "Chetan Singh Jauramajra",
+   "aliases": [
+    "Chetan Singh Jauramajra",
+    "Chetan Singh Jouramajra",
+    "Chetan Singh Jormajra",
+    "Chetan Jauramajra",
+    "Samana MLA"
+   ],
+   "native_aliases": [
+    "ਚੇਤਨ ਸਿੰਘ ਜੌੜਾਮਾਜਰਾ",
+    "ਚੇਤਨ ਜੌੜਾਮਾਜਰਾ",
+    "चेतन सिंह जौड़ामाजरा"
+   ],
+   "role": "Samana MLA; former AAP Cabinet Minister (2022-24); defected from AAP to the BJP (Nov 2026)",
+   "constituency": "Samana",
+   "party": "BJP"
+  },
+  {
+   "id": "kunwar-vijay-pratap-singh",
+   "name": "Kunwar Vijay Pratap Singh",
+   "shortName": "Kunwar Vijay Pratap",
+   "aliases": [
+    "Kunwar Vijay Pratap Singh",
+    "Kunwar Vijay Pratap",
+    "Kunwar Vijay Partap Singh",
+    "Amritsar North MLA"
+   ],
+   "native_aliases": [
+    "ਕੁੰਵਰ ਵਿਜੇ ਪ੍ਰਤਾਪ ਸਿੰਘ",
+    "ਕੁੰਵਰ ਵਿਜੇ ਪ੍ਰਤਾਪ",
+    "कुंवर विजय प्रताप सिंह"
+   ],
+   "role": "Amritsar North MLA; former IPS officer (Kotkapura firing SIT); suspended by AAP (2025), joined the BJP (Nov 2026)",
+   "constituency": "Amritsar North",
+   "party": "BJP"
+  },
+  {
+   "id": "harmeet-singh-pathanmajra",
+   "name": "Harmeet Singh Pathanmajra",
+   "shortName": "Harmeet Pathanmajra",
+   "aliases": [
+    "Harmeet Singh Pathanmajra",
+    "Harmeet Pathanmajra",
+    "Harmeet Singh Dhillon Pathanmajra",
+    "Sanour MLA"
+   ],
+   "native_aliases": [
+    "ਹਰਮੀਤ ਸਿੰਘ ਪਠਾਣਮਾਜਰਾ",
+    "ਹਰਮੀਤ ਪਠਾਣਮਾਜਰਾ",
+    "हरमीत सिंह पठानमाजरा"
+   ],
+   "role": "Sanour MLA; defected from AAP to the BJP (Nov 2026)",
+   "constituency": "Sanour",
+   "party": "BJP"
+  },
+  {
+   "id": "jagroop-singh-gill",
+   "name": "Jagroop Singh Gill",
+   "shortName": "Jagroop Singh Gill",
+   "aliases": [
+    "Jagroop Singh Gill",
+    "Jagroop Gill",
+    "Bathinda Urban MLA"
+   ],
+   "native_aliases": [
+    "ਜਗਰੂਪ ਸਿੰਘ ਗਿੱਲ",
+    "ਜਗਰੂਪ ਗਿੱਲ",
+    "जगरूप सिंह गिल"
+   ],
+   "role": "Bathinda Urban MLA; defected from AAP to the BJP (2 Dec 2026)",
+   "constituency": "Bathinda Urban",
+   "party": "BJP"
+  },
+  {
+   "id": "kulwant-singh-bazigar",
+   "name": "Kulwant Singh Bazigar",
+   "shortName": "Kulwant Singh Bazigar",
+   "aliases": [
+    "Kulwant Singh Bazigar",
+    "Kulwant Bazigar",
+    "Shutrana MLA"
+   ],
+   "native_aliases": [
+    "ਕੁਲਵੰਤ ਸਿੰਘ ਬਾਜ਼ੀਗਰ",
+    "ਕੁਲਵੰਤ ਬਾਜ਼ੀਗਰ",
+    "कुलवंत सिंह बाजीगर"
+   ],
+   "role": "Shutrana MLA; defected from AAP to the BJP (2 Dec 2026)",
+   "constituency": "Shutrana",
+   "party": "BJP"
+  },
+  {
+   "id": "jasbir-singh-sandhu",
+   "name": "Dr. Jasbir Singh Sandhu",
+   "shortName": "Jasbir Singh Sandhu",
+   "aliases": [
+    "Jasbir Singh Sandhu",
+    "Dr Jasbir Singh Sandhu",
+    "Dr Jasbir Sandhu"
+   ],
+   "native_aliases": [
+    "ਜਸਬੀਰ ਸਿੰਘ ਸੰਧੂ",
+    "ਡਾ. ਜਸਬੀਰ ਸਿੰਘ ਸੰਧੂ",
+    "जसबीर सिंह संधू"
+   ],
+   "role": "Former AAP MLA, Amritsar West; joined the BJP (Dec 2026) and was disqualified by the Speaker under the anti-defection law",
+   "constituency": "Amritsar West",
+   "party": "BJP"
+  },
+  {
+   "id": "charanjit-singh-chamkaur-sahib",
+   "name": "Dr. Charanjit Singh",
+   "shortName": "Dr Charanjit Singh (Chamkaur Sahib)",
+   "aliases": [
+    "Dr Charanjit Singh Chamkaur Sahib",
+    "Chamkaur Sahib MLA"
+   ],
+   "native_aliases": [
+    "ਡਾ. ਚਰਨਜੀਤ ਸਿੰਘ ਚਮਕੌਰ ਸਾਹਿਬ"
+   ],
+   "role": "Chamkaur Sahib MLA (defeated Channi in 2022); left AAP for the SAD (Nov 2026). Bare \"Charanjit Singh\" dropped (collides with Charanjit Singh Channi)",
+   "constituency": "Chamkaur Sahib",
+   "party": "SAD"
+  },
+  {
+   "id": "gurdit-singh-sekhon",
+   "name": "Gurdit Singh Sekhon",
+   "shortName": "Gurdit Singh Sekhon",
+   "aliases": [
+    "Gurdit Singh Sekhon",
+    "Gurdit Sekhon",
+    "Faridkot MLA"
+   ],
+   "native_aliases": [
+    "ਗੁਰਦਿੱਤ ਸਿੰਘ ਸੇਖੋਂ",
+    "ਗੁਰਦਿੱਤ ਸੇਖੋਂ",
+    "गुरदित्त सिंह सेखों"
+   ],
+   "role": "Faridkot MLA; left AAP for the SAD (late 2026)",
+   "constituency": "Faridkot",
+   "party": "SAD"
+  },
+  {
+   "id": "dalbir-singh-tong",
+   "name": "Dalbir Singh Tong",
+   "shortName": "Dalbir Singh Tong",
+   "aliases": [
+    "Dalbir Singh Tong",
+    "Dalbir Tong",
+    "Baba Bakala MLA"
+   ],
+   "native_aliases": [
+    "ਦਲਬੀਰ ਸਿੰਘ ਟੌਂਗ",
+    "ਦਲਬੀਰ ਟੌਂਗ",
+    "दलबीर सिंह टौंग"
+   ],
+   "role": "Former AAP MLA, Baba Bakala; joined the SAD (Dec 2026) and was disqualified by the Speaker under the anti-defection law",
+   "constituency": "Baba Bakala",
+   "party": "SAD"
+  },
+  {
+   "id": "harmeet-singh-sandhu",
+   "name": "Harmeet Singh Sandhu",
+   "shortName": "Harmeet Singh Sandhu",
+   "aliases": [
+    "Harmeet Singh Sandhu",
+    "Harmeet Sandhu",
+    "Tarn Taran MLA"
+   ],
+   "native_aliases": [
+    "ਹਰਮੀਤ ਸਿੰਘ ਸੰਧੂ",
+    "ਹਰਮੀਤ ਸੰਧੂ",
+    "हरमीत सिंह संधू"
+   ],
+   "role": "Tarn Taran MLA (won the Nov 2025 bypoll for AAP); joined the Congress (21 Dec 2026)",
+   "constituency": "Tarn Taran",
+   "party": "INC"
+  },
+  {
+   "id": "nachhatar-pal",
+   "name": "Nachhatar Pal",
+   "shortName": "Nachhatar Pal",
+   "aliases": [
+    "Nachhatar Pal",
+    "Nachhattar Pal",
+    "Dr Nachhatar Pal",
+    "Nawanshahr MLA"
+   ],
+   "native_aliases": [
+    "ਨਛੱਤਰ ਪਾਲ",
+    "ਡਾ. ਨਛੱਤਰ ਪਾਲ",
+    "नछत्तर पाल"
+   ],
+   "role": "MLA; BSP's only member in the Punjab Assembly",
+   "constituency": "Nawanshahr",
+   "party": "BSP"
+  }
+ ],
+ "national_ally": [
+  {
+   "id": "arvind-kejriwal",
+   "name": "Arvind Kejriwal",
+   "shortName": "Kejriwal",
+   "aliases": [
+    "Arvind Kejriwal",
+    "Kejriwal",
+    "Kejriwal ji",
+    "AAP chief Kejriwal",
+    "AAP supremo Kejriwal",
+    "AAP convener Kejriwal",
+    "Former Delhi CM Kejriwal"
+   ],
+   "native_aliases": [
+    "ਅਰਵਿੰਦ ਕੇਜਰੀਵਾਲ",
+    "ਕੇਜਰੀਵਾਲ",
+    "अरविंद केजरीवाल",
+    "अरविन्द केजरीवाल",
+    "केजरीवाल"
+   ],
+   "role": "AAP National Convener; former Chief Minister of Delhi",
+   "constituency": "",
+   "party": "AAP",
+   "scope": "national"
+  },
+  {
+   "id": "manish-sisodia",
+   "name": "Manish Sisodia",
+   "shortName": "Sisodia",
+   "aliases": [
+    "Manish Sisodia",
+    "Sisodia",
+    "AAP Punjab in-charge Manish Sisodia"
+   ],
+   "native_aliases": [
+    "ਮਨੀਸ਼ ਸਿਸੋਦੀਆ",
+    "ਸਿਸੋਦੀਆ",
+    "मनीष सिसोदिया",
+    "सिसोदिया"
+   ],
+   "role": "AAP Punjab in-charge (since Mar 2025); former Deputy CM of Delhi",
+   "constituency": "",
+   "party": "AAP",
+   "scope": "national"
+  },
+  {
+   "id": "satyendar-jain",
+   "name": "Satyendar Jain",
+   "shortName": "Satyendar Jain",
+   "aliases": [
+    "Satyendar Jain",
+    "Satyendra Jain",
+    "Satyender Jain"
+   ],
+   "native_aliases": [
+    "ਸਤਿੰਦਰ ਜੈਨ",
+    "ਸਤੇਂਦਰ ਜੈਨ",
+    "सत्येंद्र जैन",
+    "सत्येन्द्र जैन"
+   ],
+   "role": "AAP Punjab co-in-charge (since Mar 2025); former Delhi minister",
+   "constituency": "",
+   "party": "AAP",
+   "scope": "national"
+  },
+  {
+   "id": "sanjay-singh",
+   "name": "Sanjay Singh",
+   "shortName": "Sanjay Singh",
+   "aliases": [
+    "Sanjay Singh AAP",
+    "AAP MP Sanjay Singh",
+    "Sanjay Singh (AAP)"
+   ],
+   "native_aliases": [
+    "ਸੰਜੇ ਸਿੰਘ",
+    "संजय सिंह"
+   ],
+   "role": "AAP Rajya Sabha MP (Delhi); AAP Rajya Sabha leader and national spokesperson. Bare \"Sanjay Singh\" kept out of aliases (common name)",
+   "constituency": "",
+   "party": "AAP",
+   "scope": "national"
+  },
+  {
+   "id": "atishi",
+   "name": "Atishi",
+   "shortName": "Atishi",
+   "aliases": [
+    "Atishi",
+    "Atishi Marlena",
+    "Atishi Singh"
+   ],
+   "native_aliases": [
+    "ਆਤਿਸ਼ੀ",
+    "ਆਤਿਸ਼ੀ ਮਾਰਲੇਨਾ",
+    "आतिशी",
+    "आतिशी मार्लेना"
+   ],
+   "role": "Leader of Opposition, Delhi Assembly (since Feb 2025); former Chief Minister of Delhi (2024-25)",
+   "constituency": "",
+   "party": "AAP",
+   "scope": "national"
+  }
+ ],
+ "national_opposition": [
+  {
+   "id": "narendra-modi",
+   "name": "Narendra Modi",
+   "shortName": "Modi",
+   "aliases": [
+    "Modi",
+    "Modi ji",
+    "PM Modi",
+    "Prime Minister Modi",
+    "Narendra Modi"
+   ],
+   "native_aliases": [
+    "ਮੋਦੀ",
+    "ਨਰਿੰਦਰ ਮੋਦੀ",
+    "ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਮੋਦੀ",
+    "मोदी",
+    "नरेंद्र मोदी",
+    "नरेन्द्र मोदी",
+    "प्रधानमंत्री मोदी"
+   ],
+   "role": "Prime Minister of India",
+   "constituency": "",
+   "party": "BJP",
+   "scope": "national"
+  },
+  {
+   "id": "amit-shah",
+   "name": "Amit Shah",
+   "shortName": "Amit Shah",
+   "aliases": [
+    "Amit Shah",
+    "Home Minister Amit Shah",
+    "HM Amit Shah",
+    "Union Home Minister Amit Shah"
+   ],
+   "native_aliases": [
+    "ਅਮਿਤ ਸ਼ਾਹ",
+    "अमित शाह",
+    "गृह मंत्री अमित शाह"
+   ],
+   "role": "Union Home Minister",
+   "constituency": "",
+   "party": "BJP",
+   "scope": "national"
+  },
+  {
+   "id": "nitin-nabin",
+   "name": "Nitin Nabin",
+   "shortName": "Nitin Nabin",
+   "aliases": [
+    "Nitin Nabin",
+    "BJP president Nitin Nabin"
+   ],
+   "native_aliases": [
+    "ਨਿਤਿਨ ਨਬੀਨ",
+    "नितिन नबीन"
+   ],
+   "role": "BJP National President (appointed Kewal Singh Dhillon as Punjab chief, May 2026)",
+   "constituency": "",
+   "party": "BJP",
+   "scope": "national"
+  },
+  {
+   "id": "rahul-gandhi",
+   "name": "Rahul Gandhi",
+   "shortName": "Rahul Gandhi",
+   "aliases": [
+    "Rahul Gandhi",
+    "RaGa",
+    "LoP Rahul Gandhi"
+   ],
+   "native_aliases": [
+    "ਰਾਹੁਲ ਗਾਂਧੀ",
+    "राहुल गांधी",
+    "राहुल गाँधी"
+   ],
+   "role": "Leader of Opposition, Lok Sabha; MP, Rae Bareli",
+   "constituency": "",
+   "party": "INC",
+   "scope": "national"
+  },
+  {
+   "id": "mallikarjun-kharge",
+   "name": "Mallikarjun Kharge",
+   "shortName": "Kharge",
+   "aliases": [
+    "Mallikarjun Kharge",
+    "Kharge",
+    "Congress president Kharge"
+   ],
+   "native_aliases": [
+    "ਮਲਿਕਾਰਜੁਨ ਖੜਗੇ",
+    "ਖੜਗੇ",
+    "मल्लिकार्जुन खरगे",
+    "मल्लिकार्जुन खड़गे",
+    "खरगे"
+   ],
+   "role": "Congress President; Leader of Opposition, Rajya Sabha",
+   "constituency": "",
+   "party": "INC",
+   "scope": "national"
+  }
+ ],
+ "mps": [
+  {
+   "id": "mp-amritsar",
+   "name": "Gurjeet Singh Aujla",
+   "shortName": "Gurjeet Singh Aujla",
+   "aliases": [
+    "Gurjeet Singh Aujla",
+    "Gurjeet Aujla",
+    "Amritsar MP"
+   ],
+   "native_aliases": [
+    "ਗੁਰਜੀਤ ਸਿੰਘ ਔਜਲਾ",
+    "ਗੁਰਜੀਤ ਔਜਲਾ",
+    "गुरजीत सिंह औजला"
+   ],
+   "role": "MP, Amritsar (Lok Sabha)",
+   "constituency": "Amritsar",
+   "party": "INC",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-patiala",
+   "name": "Dr. Dharamvira Gandhi",
+   "shortName": "Dr. Dharamvira Gandhi",
+   "aliases": [
+    "Dharamvira Gandhi",
+    "Dr Dharamvira Gandhi",
+    "Dharamvir Gandhi",
+    "Dr Dharamvir Gandhi",
+    "Patiala MP"
+   ],
+   "native_aliases": [
+    "ਧਰਮਵੀਰ ਗਾਂਧੀ",
+    "ਡਾ. ਧਰਮਵੀਰ ਗਾਂਧੀ",
+    "धर्मवीर गांधी"
+   ],
+   "role": "MP, Patiala (Lok Sabha)",
+   "constituency": "Patiala",
+   "party": "INC",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-firozpur",
+   "name": "Sher Singh Ghubaya",
+   "shortName": "Sher Singh Ghubaya",
+   "aliases": [
+    "Sher Singh Ghubaya",
+    "Ghubaya",
+    "Ferozepur MP",
+    "Firozpur MP"
+   ],
+   "native_aliases": [
+    "ਸ਼ੇਰ ਸਿੰਘ ਘੁਬਾਇਆ",
+    "ਘੁਬਾਇਆ",
+    "शेर सिंह घुबाया"
+   ],
+   "role": "MP, Firozpur (Lok Sabha)",
+   "constituency": "Firozpur",
+   "party": "INC",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-fatehgarh-sahib",
+   "name": "Dr. Amar Singh",
+   "shortName": "Dr. Amar Singh",
+   "aliases": [
+    "Dr Amar Singh",
+    "Dr. Amar Singh",
+    "Fatehgarh Sahib MP"
+   ],
+   "native_aliases": [
+    "ਡਾ. ਅਮਰ ਸਿੰਘ",
+    "डॉ. अमर सिंह"
+   ],
+   "role": "MP, Fatehgarh Sahib (Lok Sabha); former IAS officer. Bare \"Amar Singh\" dropped (common name)",
+   "constituency": "Fatehgarh Sahib",
+   "party": "INC",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-faridkot",
+   "name": "Sarabjeet Singh Khalsa",
+   "shortName": "Sarabjeet Singh Khalsa",
+   "aliases": [
+    "Sarabjeet Singh Khalsa",
+    "Sarabjit Singh Khalsa",
+    "Faridkot MP"
+   ],
+   "native_aliases": [
+    "ਸਰਬਜੀਤ ਸਿੰਘ ਖ਼ਾਲਸਾ",
+    "ਸਰਬਜੀਤ ਸਿੰਘ ਖਾਲਸਾ",
+    "सरबजीत सिंह खालसा"
+   ],
+   "role": "MP, Faridkot (Lok Sabha); elected as an independent (2024); son of Beant Singh (Indira Gandhi's assassin); expelled from Akali Dal (Waris Punjab De) on 2 Dec 2026 after voting for the delimitation (132nd Amendment) bill",
+   "constituency": "Faridkot",
+   "party": "IND",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-anandpur-sahib",
+   "name": "Malvinder Singh Kang",
+   "shortName": "Malvinder Singh Kang",
+   "aliases": [
+    "Malvinder Singh Kang",
+    "Malvinder Kang",
+    "Anandpur Sahib MP"
+   ],
+   "native_aliases": [
+    "ਮਾਲਵਿੰਦਰ ਸਿੰਘ ਕੰਗ",
+    "ਮਾਲਵਿੰਦਰ ਕੰਗ",
+    "मालविंदर सिंह कंग"
+   ],
+   "role": "MP, Anandpur Sahib (Lok Sabha); elected on the AAP ticket (2024); suspended by AAP on 3 Dec 2026 for voting for the delimitation bill against the party whip; AAP has sought his disqualification. Tagged IND (no longer an AAP voice)",
+   "constituency": "Anandpur Sahib",
+   "party": "IND",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-harbhajan-singh",
+   "name": "Harbhajan Singh",
+   "shortName": "Harbhajan Singh",
+   "aliases": [
+    "Harbhajan Singh MP",
+    "Bhajji",
+    "Harbhajan Turbanator"
+   ],
+   "native_aliases": [
+    "ਹਰਭਜਨ ਸਿੰਘ ਭੱਜੀ",
+    "ਭੱਜੀ",
+    "हरभजन सिंह भज्जी",
+    "भज्जी"
+   ],
+   "role": "MP, Rajya Sabha (Punjab); term 10 Apr 2022 - 9 Apr 2028; former cricketer; elected on the AAP ticket, merged with the BJP (Apr 2026). Bare \"Harbhajan Singh\" dropped (collides with minister Harbhajan Singh ETO)",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-ashok-mittal",
+   "name": "Ashok Mittal",
+   "shortName": "Ashok Mittal",
+   "aliases": [
+    "Ashok Mittal",
+    "Ashok Kumar Mittal",
+    "Dr Ashok Kumar Mittal"
+   ],
+   "native_aliases": [
+    "ਅਸ਼ੋਕ ਮਿੱਤਲ",
+    "अशोक मित्तल"
+   ],
+   "role": "MP, Rajya Sabha (Punjab); term 10 Apr 2022 - 9 Apr 2028; LPU chancellor; elected on the AAP ticket, merged with the BJP (Apr 2026)",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-vikramjit-singh-sahney",
+   "name": "Vikramjit Singh Sahney",
+   "shortName": "Vikramjit Singh Sahney",
+   "aliases": [
+    "Vikramjit Singh Sahney",
+    "Vikramjit Sahney",
+    "Vikram Sahney"
+   ],
+   "native_aliases": [
+    "ਵਿਕਰਮਜੀਤ ਸਿੰਘ ਸਾਹਨੀ",
+    "ਵਿਕਰਮਜੀਤ ਸਾਹਨੀ",
+    "विक्रमजीत सिंह साहनी"
+   ],
+   "role": "MP, Rajya Sabha (Punjab); term 5 Jul 2022 - 4 Jul 2028; elected on the AAP ticket, merged with the BJP (Apr 2026)",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-rajinder-gupta",
+   "name": "Rajinder Gupta",
+   "shortName": "Rajinder Gupta",
+   "aliases": [
+    "Rajinder Gupta",
+    "Trident Rajinder Gupta"
+   ],
+   "native_aliases": [
+    "ਰਾਜਿੰਦਰ ਗੁਪਤਾ",
+    "राजिंदर गुप्ता"
+   ],
+   "role": "MP, Rajya Sabha (Punjab); term 24 Oct 2025 - 9 Apr 2028 (bypoll for Sanjeev Arora's seat); Trident Group founder; elected on the AAP ticket, merged with the BJP (Apr 2026)",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  }
+ ]
+}

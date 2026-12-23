@@ -1,0 +1,612 @@
+{
+ "_meta": {
+  "purpose": "Official social-media accounts of Punjab leaders, parties and government bodies for the Punjab Government monitoring app. Merged into politicalData.js / politicalEntities.js so the sentiment pipeline recognises a leader when a post names the handle and when the leader/party is the AUTHOR. The client is the Government of Punjab led by Chief Minister Bhagwant Mann (Aam Aadmi Party): aap accounts and AAP national leaders are OWN voice; there are no coalition allies in Punjab; inc, sad, bjp, bsp and the Panthic parties are opposition (SAD re-joined the NDA and allied with the BJP for the 2027 polls on 24 Nov 2026). Former AAP figures who merged with / defected to the BJP in 2026 (Raghav Chadha, Sandeep Pathak, Harbhajan Singh, Vikramjit Singh Sahney) are opposition voices. NOTE: buildVoiceSets treats every `government` entry as owned - governor-punjab and ceo-punjab are constitutional / neutral offices and should be overridden to neutral in voice_registry.json.",
+  "researched": "2026-12-22. Every X handle read directly via api.fxtwitter.com (public profile JSON: name, bio, followers, verification type); repeated \"User not found\" answers were retried because the API intermittently returns spurious 404s. Office-holders cross-checked against Wikipedia (\"Mann ministry\", \"16th Punjab Assembly\", party pages) and news reports to 21 Dec 2026 (see state_leaders.json _meta). Facebook/Instagram/YouTube only where Wikidata, the verified X profile, or an official .gov.in site links them.",
+  "status": "CONFIRMED = X government badge + matching bio, or bio naming the current office plus a large following consistent with the person; LIKELY = the profile's own bio names the person and a current/recent office, or the account is linked from a verified profile/official site/Wikidata. Accounts with tiny followings, empty bios, unrelated owners or outdated offices are left out (see not_found); leave a field absent rather than guess.",
+  "keys": "people are keyed by the leader id in state_leaders.json; Lok Sabha MPs not curated elsewhere use 'mp-<seat>' and Rajya Sabha members 'rs-<name>'; parties by party id (aap, inc, sad, bjp, bsp); 'government' holds non-person official accounts. No Chief Minister's Office account could be verified (see not_found) - CM Bhagwant Mann's personal account is filed under bhagwant-mann.",
+  "maintenance": "When a handle changes, edit it here with a source URL, then run `npm run test:sentiment`.",
+  "not_found": [
+   "Punjab CMO: no verified account found. @cmopb is an unrelated 13-follower account (\"Lucky Singh\"); @CMOPUNJAB is a fake \"Parkash singh badal\" account (622 followers); @punjabcmo has 120 followers and no posts; @CMOfficePunjab is suspended; @CMO_Pb is a domain-squatter. Never use any of these.",
+   "@punjabgovtindia (linked as twitter.com/PunjabGovtIndia on punjab.gov.in) has 241 followers and no posts - left out in favour of @PbGovtIndia (linked from ipr.punjab.gov.in).",
+   "DIPR Punjab: @PunjabDIPR (78 followers), @DIPRPunjab (85, no posts) and @DPRPunjab (19, no posts) are not official-looking - left out; use @PbGovtIndia.",
+   "@SpeakerPunjab is the Speaker of the Provincial Assembly of Punjab, PAKISTAN - never use. No account verified for Speaker Kultar Singh Sandhwan.",
+   "@PunjabGovernor (19 followers, no posts) - left out; the Governor's personal @Gulab_kataria is used instead.",
+   "Dr. Baljit Kaur: @DrBaljitKaur has 50 followers and an empty bio - left out.",
+   "Gurmeet Singh Khudian: @GurmeetKhudian has an outdated bio (\"President at District Shri Muktsar Sahib Congress Committee\") and 72 followers - left out.",
+   "Dr. Balbir Singh: @DrBalbirSingh_ is a Max Healthcare cardiologist of the same name - never use.",
+   "Hardeep Singh Mundian: @HardeepMundian is a fan club (42 followers) - left out.",
+   "Dr. Ravjot Singh: @DrRavjotSingh is suspended.",
+   "Bikram Singh Majithia: @BikramMajithia (8 followers, empty) is not his - use @bsmajithia.",
+   "Sukhbir Singh Badal: @SukhbirBadal is suspended - use @officeofssbadal.",
+   "Simranjit Singh Mann: @SADAMRITSAR (1 follower, created Mar 2026, copies his bio) - possible impersonation, left out.",
+   "Akali Dal (Waris Punjab De): @AkaliDalWPD has 11 followers - left out.",
+   "Unrelated same-name accounts rejected: @Mohinderbhagat (1 follower), @BarinderGoyal (3), @Sanjeevarora_ (0), @sherrykalsi (5), @kuldeepdhaliwal (0), @PargatSingh_ (0), @amarsinghINC (a Madhya Pradesh youth worker).",
+   "No verified handles for: Speaker Kultar Singh Sandhwan, ministers Baljit Kaur, Dr Balbir Singh, Lal Chand Kataruchakk, Harbhajan Singh ETO, Gurmeet Singh Khudian, Mohinder Bhagat, Dr Ravjot Singh, Barinder Kumar Goyal, Hardeep Singh Mundian, Sanjeev Arora; AAP's Sherry Kalsi, Sant Balbir Singh Seechewal, Kuldeep Singh Dhaliwal, Budh Ram; MPs Malvinder Singh Kang, Sarabjeet Singh Khalsa, Dharamvira Gandhi, Sher Singh Ghubaya, Dr Amar Singh, Amritpal Singh; Rajya Sabha members Ashok Mittal and Rajinder Gupta; Kewal Singh Dhillon (BJP Punjab president), Aruna Chaudhary, Giani Harpreet Singh, Nachhatar Pal, the 2026 AAP defector MLAs, Lok Bhavan Punjab, AAP Punjab women/youth wings."
+  ]
+ },
+ "people": {
+  "bhagwant-mann": [
+   {
+    "platform": "x",
+    "handle": "BhagwantMann",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/BhagwantMann (read 2026-12-22); bio \"Chief Minister of Punjab\"; 1,594,890 followers; X verified; also Wikidata Q4900687 P2002"
+   },
+   {
+    "platform": "instagram",
+    "handle": "bhagwantmann1",
+    "status": "LIKELY",
+    "source": "Wikidata Q4900687 (P2003 Instagram), read 2026-12-22"
+   },
+   {
+    "platform": "facebook",
+    "handle": "BhagwantMann1",
+    "status": "LIKELY",
+    "source": "Wikidata Q4900687 (P2013 Facebook), read 2026-12-22"
+   },
+   {
+    "platform": "youtube",
+    "handle": "UCmCgxofPKzhH0F7Z6n70l8A",
+    "status": "LIKELY",
+    "source": "Wikidata Q4900687 (P2397 YouTube channel), read 2026-12-22",
+    "note": "channel page not read"
+   }
+  ],
+  "harpal-singh-cheema": [
+   {
+    "platform": "x",
+    "handle": "HarpalCheemaMLA",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/HarpalCheemaMLA (read 2026-12-22); bio \"Finance, Excise And Taxation & Planning Minister of Punjab | MLA for Dirba | Former Leader of Opposition | AAM AADMI PARTY.\"; 54,934 followers; X verified"
+   }
+  ],
+  "aman-arora": [
+   {
+    "platform": "x",
+    "handle": "AroraAmanSunam",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/AroraAmanSunam (read 2026-12-22); bio \"President, Aam Aadmi Party Punjab and Cabinet Minister, Punjab.\"; 42,796 followers; X verified"
+   }
+  ],
+  "harjot-singh-bains": [
+   {
+    "platform": "x",
+    "handle": "harjotbains",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/harjotbains (read 2026-12-22); bio \"Education, Urban Local Bodies, Information & Public Relations - Minister Punjab | MLA for Anandpur Sahib | Proud Student of #ArvindKejriwalSchoolofPolitics\"; 149,986 followers; X verified"
+   }
+  ],
+  "tarunpreet-singh-sond": [
+   {
+    "platform": "x",
+    "handle": "TarunpreetSond",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/TarunpreetSond (read 2026-12-22); bio \"Cabinet Minister Punjab. MLA from Khanna.\"; 1,916 followers; X verified",
+    "note": "small following; bio names the current office"
+   }
+  ],
+  "jai-krishan-singh-rouri": [
+   {
+    "platform": "x",
+    "handle": "RouriJai",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/RouriJai (read 2026-12-22); bio \"Deputy Speaker Punjab Vidhan Sabha\"; 6,125 followers; also Wikidata Q50931141 P2002"
+   },
+   {
+    "platform": "facebook",
+    "handle": "JaiSinghRouri",
+    "status": "LIKELY",
+    "source": "Wikidata Q50931141 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "gurmeet-singh-meet-hayer": [
+   {
+    "platform": "x",
+    "handle": "meet_hayer",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/meet_hayer (read 2026-12-22); bio \"MP for Sangrur | Secretary Punjab Cricket Association | Former Cabinet Minister Punjab | Former MLA Barnala Pb.\"; 71,932 followers; X government badge"
+   }
+  ],
+  "raj-kumar-chabbewal": [
+   {
+    "platform": "x",
+    "handle": "DrRajChabbewal",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/DrRajChabbewal (read 2026-12-22); bio \"Member of Parliament, Hoshiarpur Lok Sabha Former two-time MLA from Chabbewal Constituency ...\"; 3,259 followers; X verified; website drrajkumarchabbewal.com"
+   },
+   {
+    "platform": "facebook",
+    "handle": "rajkumarchabbewal05",
+    "status": "LIKELY",
+    "source": "Wikidata Q112051252 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "partap-singh-bajwa": [
+   {
+    "platform": "x",
+    "handle": "Partap_Sbajwa",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/Partap_Sbajwa (read 2026-12-22); bio \"Leader of Opposition, Punjab Legislative Assembly | MLA Qadian (4th Term) | Former Punjab Congress Prez, Cabinet Minister, Member of Lok Sabha and Rajya Sabha\"; 78,782 followers; X verified"
+   },
+   {
+    "platform": "facebook",
+    "handle": "PartapSBajwa",
+    "status": "LIKELY",
+    "source": "website field of the verified X profile https://api.fxtwitter.com/Partap_Sbajwa (read 2026-12-22); also Wikidata Q7238597 (P2013 Facebook)"
+   }
+  ],
+  "pargat-singh": [
+   {
+    "platform": "x",
+    "handle": "PargatSOfficial",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/PargatSOfficial (read 2026-12-22); bio \"Padma Shri & Arjuna awardee | PPCC President | Former Captain of the Indian Hockey Team | MLA from Jalandhar Cantt | Former Education & Sports Minister,Punjab\"; 21,944 followers; X verified"
+   }
+  ],
+  "amarinder-singh-raja-warring": [
+   {
+    "platform": "x",
+    "handle": "RajaBrar_INC",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/RajaBrar_INC (read 2026-12-22); bio \"Former PPCC President | MP Ludhiana | Former Cabinet Minister PB| Former MLA Gidderbaha | Former President @IYC | Tweets=Personal Views\"; 337,926 followers; X verified"
+   }
+  ],
+  "charanjit-singh-channi": [
+   {
+    "platform": "x",
+    "handle": "CHARANJITCHANNI",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/CHARANJITCHANNI (read 2026-12-22); bio \"Member of Parliament || CWC Member || Former Chief Minister of Punjab\"; 259,029 followers; X verified"
+   }
+  ],
+  "sukhjinder-singh-randhawa": [
+   {
+    "platform": "x",
+    "handle": "Sukhjinder_INC",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/Sukhjinder_INC (read 2026-12-22); bio \"Member Of Parliament Lok Sabha Gurdaspur (Former Deputy Chief Minister Of Punjab)\"; 58,746 followers; X verified"
+   }
+  ],
+  "sachin-pilot": [
+   {
+    "platform": "x",
+    "handle": "SachinPilot",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/SachinPilot (read 2026-12-22); bio \"MLA from Tonk| AICC Gen Secy-in charge of Punjab| Former Min of IT, Telecom & Corp affairs, Govt of India| ...\"; 4,991,200 followers; X verified; also Wikidata Q314351 P2002"
+   },
+   {
+    "platform": "instagram",
+    "handle": "sachinpilot",
+    "status": "LIKELY",
+    "source": "Wikidata Q314351 (P2003 Instagram), read 2026-12-22"
+   },
+   {
+    "platform": "facebook",
+    "handle": "sachinpilot",
+    "status": "LIKELY",
+    "source": "Wikidata Q314351 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "sukhbir-singh-badal": [
+   {
+    "platform": "x",
+    "handle": "officeofssbadal",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/officeofssbadal (read 2026-12-22); bio \"President - Shiromani Akali Dal | Former Dy CM Punjab | Former Union MoS | Ex MP (Ferozepur) | Ex MP (Faridkot) | Ex MP (Rajya Sabha)\"; 427,193 followers; X verified; website shiromaniakalidal.com",
+    "note": "office-run account (the name reads \"Sukhbir Singh Badal\"); @SukhbirBadal is suspended"
+   }
+  ],
+  "harsimrat-kaur-badal": [
+   {
+    "platform": "x",
+    "handle": "HarsimratBadal_",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/HarsimratBadal_ (read 2026-12-22); bio \"Member of Parliament, Lok Sabha (Bathinda, Punjab) • Former Cabinet Minister, GoI (Food Processing Industries) • Shiromani Akali Dal • Patron ~ Nanhi Chhaan\"; 267,444 followers; X verified"
+   }
+  ],
+  "bikram-singh-majithia": [
+   {
+    "platform": "x",
+    "handle": "bsmajithia",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/bsmajithia (read 2026-12-22); bio \"General Secretary Shiromani Akali Dal\"; 120,886 followers; X verified; website bikrammajithia.in"
+   }
+  ],
+  "ganieve-kaur-majithia": [
+   {
+    "platform": "x",
+    "handle": "Ganievekaur",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/Ganievekaur (read 2026-12-22); bio \"MLA Majitha | Shiromani Akali Dal\"; 458 followers; website shiromaniakalidal.com",
+    "note": "small following; bio names the current seat"
+   }
+  ],
+  "daljit-singh-cheema": [
+   {
+    "platform": "x",
+    "handle": "drcheemasad",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/drcheemasad (read 2026-12-22); bio \"Former Education Minister, Punjab | Senior Leader, Shiromani Akali Dal Punjab • Policy • Constitution • Panth\"; 10,509 followers; X verified; website shiromaniakalidal.com"
+   }
+  ],
+  "simranjit-singh-mann": [
+   {
+    "platform": "x",
+    "handle": "SimranjitSADA",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/SimranjitSADA (read 2026-12-22); bio \"Ex. Member Of Parliament (Lok Sabha) Sangrur | President Shiromani Akali Dal (Amritsar) | Striving for Khalistan (A Sovereign State For Sikhs)\"; 44,488 followers; X verified"
+   }
+  ],
+  "sunil-jakhar": [
+   {
+    "platform": "x",
+    "handle": "sunilkjakhar",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/sunilkjakhar (read 2026-12-22); bio \"\"; 84,132 followers; X verified",
+    "note": "empty bio; identity from the display name \"Sunil Jakhar\", 84k followers and X verification - re-check before relying on it as an author signal"
+   }
+  ],
+  "ravneet-singh-bittu": [
+   {
+    "platform": "x",
+    "handle": "RavneetBittu",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/RavneetBittu (read 2026-12-22); bio \"Former Union Minister of State Railway & Food Processing Industries. MP- 17th & 16th Lok Sabha (Ludhiana) Punjab and 15th Lok Sabha (Anandpur Sahib) Punjab.\"; 70,541 followers; also Wikidata Q7296806 P2002"
+   },
+   {
+    "platform": "instagram",
+    "handle": "ravneetbittu",
+    "status": "LIKELY",
+    "source": "Wikidata Q7296806 (P2003 Instagram), read 2026-12-22"
+   },
+   {
+    "platform": "facebook",
+    "handle": "ravneetsingh.bittu",
+    "status": "LIKELY",
+    "source": "Wikidata Q7296806 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "amarinder-singh": [
+   {
+    "platform": "x",
+    "handle": "capt_amarinder",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/capt_amarinder (read 2026-12-22); bio \"Army Veteran | Former Chief Minister Punjab | Continuing to serve the State\"; 1,131,508 followers; X verified; also Wikidata Q3633236 P2002"
+   },
+   {
+    "platform": "instagram",
+    "handle": "capt_amarindersingh",
+    "status": "LIKELY",
+    "source": "Wikidata Q3633236 (P2003 Instagram), read 2026-12-22"
+   }
+  ],
+  "ashwani-kumar-sharma": [
+   {
+    "platform": "x",
+    "handle": "AshwaniSBJP",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/AshwaniSBJP (read 2026-12-22); bio \"Serving Pathankot as an MLA(2nd term), Ex president BJP Punjab @BJP4Punjab\"; 12,084 followers; X verified"
+   }
+  ],
+  "raghav-chadha": [
+   {
+    "platform": "x",
+    "handle": "raghav_chadha",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/raghav_chadha (read 2026-12-22); bio \"Member of Parliament (Rajya Sabha), India | Former Member of Legislative Assembly (MLA), Delhi | Member, BJP | Chartered Accountant\"; 1,026,788 followers; X government badge",
+    "note": "now a BJP voice (merged Apr 2026)"
+   },
+   {
+    "platform": "instagram",
+    "handle": "raghavchadha88",
+    "status": "LIKELY",
+    "source": "Wikidata Q19899404 (P2003 Instagram), read 2026-12-22"
+   },
+   {
+    "platform": "facebook",
+    "handle": "raghavchadhaca",
+    "status": "LIKELY",
+    "source": "Wikidata Q19899404 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "sandeep-pathak": [
+   {
+    "platform": "x",
+    "handle": "SandeepPathak04",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/SandeepPathak04 (read 2026-12-22); bio \"National Secretary, @BJP4India MP, Rajya Sabha | Former IIT Delhi Professor | ...\"; 100,073 followers; X government badge",
+    "note": "now a BJP voice (merged Apr 2026)"
+   }
+  ],
+  "rs-harbhajan-singh": [
+   {
+    "platform": "x",
+    "handle": "harbhajan_singh",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/harbhajan_singh (read 2026-12-22); bio \"Member of Parliament (Rajya Sabha) Proud father ...\"; 10,978,626 followers; X government badge; also Wikidata Q9475 P2002"
+   },
+   {
+    "platform": "facebook",
+    "handle": "HarbhajanTurbanatorSingh",
+    "status": "LIKELY",
+    "source": "linked from the bio of the verified X profile https://api.fxtwitter.com/harbhajan_singh (read 2026-12-22)"
+   },
+   {
+    "platform": "instagram",
+    "handle": "harbhajan3",
+    "status": "LIKELY",
+    "source": "linked from the bio of the verified X profile https://api.fxtwitter.com/harbhajan_singh (read 2026-12-22)"
+   }
+  ],
+  "rs-vikramjit-singh-sahney": [
+   {
+    "platform": "x",
+    "handle": "vikramsahney",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/vikramsahney (read 2026-12-22); bio \"Vikramjit Singh Padma Shri Member Parliament Punjab, acclaimed Philanthropist Harvard Alumni Chairman Sun Foundation & Intl President World Punjabi Organization\"; 17,280 followers; X government badge; also Wikidata Q7929604 P2002"
+   }
+  ],
+  "mp-amritsar": [
+   {
+    "platform": "x",
+    "handle": "GurjeetSAujla",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/GurjeetSAujla (read 2026-12-22); bio \"3rd Term Member of Parliament Amritsar\"; 11,749 followers; X government badge; also Wikidata Q29452267 P2002"
+   },
+   {
+    "platform": "instagram",
+    "handle": "gurjeetsinghaujla",
+    "status": "LIKELY",
+    "source": "Wikidata Q29452267 (P2003 Instagram), read 2026-12-22"
+   },
+   {
+    "platform": "facebook",
+    "handle": "aujla.gs1",
+    "status": "LIKELY",
+    "source": "Wikidata Q29452267 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "arvind-kejriwal": [
+   {
+    "platform": "x",
+    "handle": "ArvindKejriwal",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/ArvindKejriwal (read 2026-12-22); bio \"National Convenor, AAP | Ex-Chief Minister, Delhi\"; 26,459,828 followers; X verified"
+   },
+   {
+    "platform": "instagram",
+    "handle": "arvindkejriwal",
+    "status": "LIKELY",
+    "source": "Wikidata Q59155 (P2003 Instagram), read 2026-12-22"
+   },
+   {
+    "platform": "facebook",
+    "handle": "AAPkaArvind",
+    "status": "LIKELY",
+    "source": "Wikidata Q59155 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "manish-sisodia": [
+   {
+    "platform": "x",
+    "handle": "msisodia",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/msisodia (read 2026-12-22); bio \"Not sure if I'm a politician, activist, reader, writer, journalist or.. But l'm an Indian. ...\"; 3,252,905 followers; X verified; website aamaadmiparty.org/official-spokesperson; also Wikidata Q6749900 P2002",
+    "note": "bio does not name an office; identity from 3.25M followers, X verification, Wikidata and the AAP spokesperson link"
+   },
+   {
+    "platform": "facebook",
+    "handle": "ManishSisodiaAAP",
+    "status": "LIKELY",
+    "source": "Wikidata Q6749900 (P2013 Facebook), read 2026-12-22"
+   }
+  ],
+  "satyendar-jain": [
+   {
+    "platform": "x",
+    "handle": "SatyendarJain",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/SatyendarJain (read 2026-12-22); bio \"Ex MLA and Ex-Minister of Health, Home, Power,PWD, Industries,Urban Development, Flood & Irrigation and Water, Chairman DJB. Govt of Delhi.\"; 262,660 followers; no X verification"
+   }
+  ],
+  "sanjay-singh": [
+   {
+    "platform": "x",
+    "handle": "SanjayAzadSln",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/SanjayAzadSln (read 2026-12-22); bio \"#आमआदमी के साथ एक आम आदमी।\"; 2,253,463 followers; X government badge; display name \"Sanjay Singh AAP\"; website sanjaysingh.org.in"
+   }
+  ],
+  "atishi": [
+   {
+    "platform": "x",
+    "handle": "AtishiAAP",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/AtishiAAP (read 2026-12-22); bio \"'Never doubt that a small group of thoughtful, concerned citizens can change the world...' - Margaret Mead\"; 537,052 followers; X verified",
+    "note": "bio is a quotation; identity from the handle, display name \"Atishi\" and 537k followers"
+   }
+  ],
+  "narendra-modi": [
+   {
+    "platform": "x",
+    "handle": "narendramodi",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/narendramodi (read 2026-12-22); bio \"Prime Minister of India\"; 106,856,984 followers; X government badge"
+   }
+  ],
+  "amit-shah": [
+   {
+    "platform": "x",
+    "handle": "AmitShah",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/AmitShah (read 2026-12-22); bio \"Union Home Minister, Minister of Cooperation and MP, Gandhinagar Lok Sabha.\"; 36,665,369 followers; X government badge"
+   }
+  ],
+  "nitin-nabin": [
+   {
+    "platform": "x",
+    "handle": "NitinNabin",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/NitinNabin (read 2026-12-22); bio \"National President, Bharatiya Janata Party\"; 178,608 followers; X verified"
+   }
+  ],
+  "rahul-gandhi": [
+   {
+    "platform": "x",
+    "handle": "RahulGandhi",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/RahulGandhi (read 2026-12-22); bio \"Leader of Opposition, Lok Sabha | Member of the Indian National Congress | Member of Parliament, Raebareli\"; 28,646,376 followers; X government badge"
+   }
+  ],
+  "mallikarjun-kharge": [
+   {
+    "platform": "x",
+    "handle": "kharge",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/kharge (read 2026-12-22); bio \"President, Indian National Congress | Leader of the Opposition, Rajya Sabha\"; 837,852 followers; X government badge"
+   }
+  ]
+ },
+ "parties": {
+  "aap": [
+   {
+    "platform": "x",
+    "handle": "AAPPunjab",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/AAPPunjab (read 2026-12-22); bio \"Official account of Aam Aadmi Party - Punjab.\"; 483,112 followers; X verified",
+    "note": "OWN voice (client party, Punjab unit)"
+   },
+   {
+    "platform": "x",
+    "handle": "AamAadmiParty",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/AamAadmiParty (read 2026-12-22); bio \"भ्रष्टाचार मुक्त भारत हमारी मांग नहीं हमारी ज़िद्द है। जय हिन्द। ...\"; 6,101,816 followers; X verified",
+    "note": "AAP national account (own side)"
+   }
+  ],
+  "inc": [
+   {
+    "platform": "x",
+    "handle": "INCPunjab",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/INCPunjab (read 2026-12-22); bio \"This is the official twitter handle of Punjab Congress ...\"; 191,028 followers; X verified",
+    "note": "Punjab Pradesh Congress Committee"
+   },
+   {
+    "platform": "x",
+    "handle": "INCIndia",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/INCIndia (read 2026-12-22); bio \"India's Most Vibrant Political Movement - Indian National Congress | Jai Samvidhan\"; 11,594,159 followers; X verified",
+    "note": "national account"
+   }
+  ],
+  "sad": [
+   {
+    "platform": "x",
+    "handle": "Akali_Dal_",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/Akali_Dal_ (read 2026-12-22); bio \"Shiromani Akali Dal | By, Of & For the People of Punjab | est. 14 Dec 1920, oldest regional Democratic party of India | Philosophy: ਸਰਬੱਤ ਦਾ ਭਲਾ\"; 97,792 followers; X verified",
+    "note": "SAD re-joined the NDA / allied with the BJP for 2027 (24 Nov 2026) - still OPPOSITION in Punjab"
+   }
+  ],
+  "bjp": [
+   {
+    "platform": "x",
+    "handle": "BJP4Punjab",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/BJP4Punjab (read 2026-12-22); bio \"Twitter account of the Punjab Bharatiya Janata Party (BJP).\"; 104,280 followers; X verified; website punjab.bjp.org"
+   },
+   {
+    "platform": "x",
+    "handle": "BJP4India",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/BJP4India (read 2026-12-22); bio \"Bharatiya Janata Party, the world's largest political party ...\"; 23,002,037 followers; X verified",
+    "note": "national account"
+   }
+  ],
+  "bsp": [
+   {
+    "platform": "x",
+    "handle": "bspindia",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/bspindia (read 2026-12-22); bio \"The ideology of the Bahujan Samaj Party (BSP) is Social Transformation & Economic Emancipation of the Sarv Samaj #bspindia @mayawati\"; 97,401 followers; X verified",
+    "note": "national account; no Punjab-unit account verified"
+   }
+  ]
+ },
+ "government": {
+  "dpr-punjab": [
+   {
+    "platform": "x",
+    "handle": "PbGovtIndia",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/PbGovtIndia (read 2026-12-22); bio \"Official handle of Government of Punjab, India. Also Join us at: http://facebook.com/PunjabGovtIndia\"; 5,774 followers; website ipr.punjab.gov.in; linked as x.com/PbGovtIndia from https://ipr.punjab.gov.in (read 2026-12-22)",
+    "note": "Government of Punjab handle run by the Information & Public Relations Dept (minister: Harjot Singh Bains, AAP)"
+   },
+   {
+    "platform": "facebook",
+    "handle": "PunjabGovtIndia",
+    "status": "LIKELY",
+    "source": "linked from https://punjab.gov.in and https://ipr.punjab.gov.in (read 2026-12-22) and from the @PbGovtIndia bio"
+   },
+   {
+    "platform": "youtube",
+    "handle": "PunjabGovtIndia",
+    "status": "LIKELY",
+    "source": "linked from https://punjab.gov.in (read 2026-12-22)",
+    "note": "youtube.com/@PunjabGovtIndia; channel id not read"
+   }
+  ],
+  "punjab-police": [
+   {
+    "platform": "x",
+    "handle": "PunjabPoliceInd",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/PunjabPoliceInd (read 2026-12-22); bio \"Official X Account of Punjab Police India. To Report any complaint or in case of any Emergency call 112. ...\"; 265,268 followers; X government badge; linked from https://punjabpolice.gov.in"
+   },
+   {
+    "platform": "x",
+    "handle": "DGPPunjabPolice",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/DGPPunjabPolice (read 2026-12-22); bio \"The official account of the Director General of Police, Punjab - Gaurav Yadav, IPS. ...\"; 279,419 followers; X government badge; linked from https://punjabpolice.gov.in"
+   },
+   {
+    "platform": "facebook",
+    "handle": "PunjabPoliceIndia",
+    "status": "LIKELY",
+    "source": "linked from https://punjabpolice.gov.in (read 2026-12-22)"
+   },
+   {
+    "platform": "instagram",
+    "handle": "punjabpoliceind",
+    "status": "LIKELY",
+    "source": "linked from https://punjabpolice.gov.in (read 2026-12-22)"
+   },
+   {
+    "platform": "youtube",
+    "handle": "PunjabPoliceIndiaOfficial",
+    "status": "LIKELY",
+    "source": "linked from https://punjabpolice.gov.in (read 2026-12-22)",
+    "note": "youtube.com/c/PunjabPoliceIndiaOfficial; channel id not read"
+   }
+  ],
+  "governor-punjab": [
+   {
+    "platform": "x",
+    "handle": "Gulab_kataria",
+    "status": "LIKELY",
+    "source": "https://api.fxtwitter.com/Gulab_kataria (read 2026-12-22); bio \"Governor of Punjab and Administrator, UT Chandigarh\"; 140,223 followers; no X verification badge",
+    "note": "personal account of Governor Gulab Chand Kataria (constitutional office - treat as neutral, not own voice); no Lok Bhavan / Raj Bhavan Punjab account verified"
+   }
+  ],
+  "ceo-punjab": [
+   {
+    "platform": "x",
+    "handle": "TheCEOPunjab",
+    "status": "CONFIRMED",
+    "source": "https://api.fxtwitter.com/TheCEOPunjab (read 2026-12-22); bio \"This is the Official handle of CEO Office Punjab with primary objective to improve communication between the voters and CEO.\"; 12,642 followers; X government badge; website ceopunjab.gov.in",
+    "note": "Chief Electoral Officer (neutral)"
+   }
+  ]
+ }
+}

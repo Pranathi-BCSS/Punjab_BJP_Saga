@@ -1,0 +1,145 @@
+{
+  "gurdaspur": [
+    "SUJANPUR",
+    "BHOA",
+    "PATHANKOT",
+    "GURDASPUR",
+    "DINA NAGAR",
+    "QADIAN",
+    "BATALA",
+    "FATEHGARH CHURIAN",
+    "DERA BABA NANAK"
+  ],
+  "amritsar": [
+    "AJNALA",
+    "RAJA SANSI",
+    "MAJITHA",
+    "AMRITSAR NORTH",
+    "AMRITSAR WEST",
+    "AMRITSAR CENTRAL",
+    "AMRITSAR EAST",
+    "AMRITSAR SOUTH",
+    "ATTARI"
+  ],
+  "khadoorsahib": [
+    "JANDIALA",
+    "TARN TARAN",
+    "KHEM KARAN",
+    "PATTI",
+    "KHADOOR SAHIB",
+    "BABA BAKALA",
+    "KAPURTHALA",
+    "SULTANPUR LODHI",
+    "ZIRA"
+  ],
+  "jalandhar": [
+    "PHILLAUR",
+    "NAKODAR",
+    "SHAHKOT",
+    "KARTARPUR",
+    "JALANDHAR WEST",
+    "JALANDHAR CENTRAL",
+    "JALANDHAR NORTH",
+    "JALANDHAR CANTT.",
+    "ADAMPUR"
+  ],
+  "hoshiarpur": [
+    "SRI HARGOBINDPUR",
+    "BHOLATH",
+    "PHAGWARA",
+    "MUKERIAN",
+    "DASUYA",
+    "URMAR",
+    "SHAM CHAURASI",
+    "HOSHIARPUR",
+    "CHABBEWAL"
+  ],
+  "anandpursahib": [
+    "GARHSHANKAR",
+    "BANGA",
+    "NAWAN SHAHR",
+    "BALACHAUR",
+    "ANANDPUR SAHIB",
+    "RUPNAGAR",
+    "CHAMKAUR SAHIB",
+    "KHARAR",
+    "S.A.S. NAGAR"
+  ],
+  "ludhiana": [
+    "LUDHIANA EAST",
+    "LUDHIANA SOUTH",
+    "ATAM NAGAR",
+    "LUDHIANA CENTRAL",
+    "LUDHIANA WEST",
+    "LUDHIANA NORTH",
+    "GILL",
+    "DAKHA",
+    "JAGRAON"
+  ],
+  "fatehgarhsahib": [
+    "BASSI PATHANA",
+    "FATEHGARH SAHIB",
+    "AMLOH",
+    "KHANNA",
+    "SAMRALA",
+    "SAHNEWAL",
+    "PAYAL",
+    "RAIKOT",
+    "AMARGARH"
+  ],
+  "faridkot": [
+    "NIHAL SINGHWALA",
+    "BHAGHA PURANA",
+    "MOGA",
+    "DHARAMKOT",
+    "GIDDERBAHA",
+    "FARIDKOT",
+    "KOTKAPURA",
+    "JAITU",
+    "RAMPURA PHUL"
+  ],
+  "firozpur": [
+    "FIROZPUR CITY",
+    "FIROZPUR RURAL",
+    "GURU HAR SAHAI",
+    "JALALABAD",
+    "FAZILKA",
+    "ABOHAR",
+    "BALLUANA",
+    "MALOUT",
+    "MUKTSAR"
+  ],
+  "bathinda": [
+    "LAMBI",
+    "BHUCHO MANDI",
+    "BATHINDA URBAN",
+    "BATHINDA RURAL",
+    "TALWANDI SABO",
+    "MAUR",
+    "MANSA",
+    "SARDULGARH",
+    "BUDHLADA"
+  ],
+  "sangrur": [
+    "LEHRA",
+    "DIRBA",
+    "SUNAM",
+    "BHADAUR",
+    "BARNALA",
+    "MEHAL KALAN",
+    "MALERKOTLA",
+    "DHURI",
+    "SANGRUR"
+  ],
+  "patiala": [
+    "NABHA",
+    "PATIALA RURAL",
+    "RAJPURA",
+    "DERA BASSI",
+    "GHANAUR",
+    "SANOUR",
+    "PATIALA",
+    "SAMANA",
+    "SHUTRANA"
+  ]
+}
