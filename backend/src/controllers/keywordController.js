@@ -77,7 +77,13 @@ const createKeyword = async (req, res) => {
     }
     payload.owner_user_id = req.user?.id || null;
 
-    const keyword = await Keyword.create(payload);
+    // The lists hide switched-off keywords, so adding one again switches it back on.
+    const switchedOff = await Keyword.findOneAndUpdate(
+      { keyword: payload.keyword, constituency: payload.constituency || null, is_active: false },
+      { $set: { is_active: true } },
+      { new: true },
+    );
+    const keyword = switchedOff || await Keyword.create(payload);
 
     try {
       await createAuditLog(req.user, 'create', 'keyword', keyword.id, {

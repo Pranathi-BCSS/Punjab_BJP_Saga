@@ -33,6 +33,7 @@ for (const s of sources.filter((x) => x.monitor !== false)) {
 const seats = new Set(require('../src/data/state_mlas.json').map((m) => m.constituency));
 for (const s of sources) if (s.constituency) assert.ok(seats.has(s.constituency), `${s.identifier}: seat ${s.constituency}`);
 const tracked = require('../src/data/punjab_tracking_sources.json');
+assert.ok(tracked.every((s) => /^BJP|\(client\)/.test(s.designation)), 'Mentions tracks only BJP accounts');
 assert.ok(tracked.filter((s) => s.platform === 'x').length <= 35 && tracked.filter((s) => s.platform === 'facebook').length <= 35);
 console.log('keyword matching, backfill and lists: all checks passed');
 process.exit(0);

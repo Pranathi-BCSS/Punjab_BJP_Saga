@@ -52,7 +52,7 @@ const CATEGORIES = [
 
 const EXAMPLES = [
   'BJP Punjab',
-  'Bhagwant Mann',
+  'Kewal Singh Dhillon',
   'Punjab law and order',
   'Punjab drugs',
   'Paddy procurement',

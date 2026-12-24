@@ -629,7 +629,7 @@ const Grievances = () => {
         setTrackedKeywordsLoading(true);
         try {
             const res = await api.get('/keywords');
-            const list = Array.isArray(res.data) ? res.data : res.data?.keywords || [];
+            const list = (Array.isArray(res.data) ? res.data : res.data?.keywords || []).filter((k) => k.is_active !== false);
             // Show high-weight (leader / mention-style) keywords first
             list.sort((a, b) => (b.weight || 0) - (a.weight || 0));
             setTrackedKeywords(list);
@@ -1411,7 +1411,7 @@ const Grievances = () => {
         setSourcesLoading(true);
         try {
             const res = await api.get('/grievances/sources');
-            setSources(res.data || []);
+            setSources((res.data || []).filter((s) => s.is_active !== false));
         } catch (error) {
             console.error('Failed to fetch sources', error);
         } finally {
@@ -2360,7 +2360,7 @@ const Grievances = () => {
                     </DialogHeader>
                     <div className="space-y-3 pt-1">
                         <p className="text-xs text-muted-foreground">
-                            These keywords are what the auto-fetcher searches every 10–30 minutes. Add anything related to BJP Punjab and to the AAP government of CM Bhagwant Mann — names, hashtags, AAP failures and issues, constituency landmarks. Punjabi (Gurmukhi or romanised), English and Hindi all work.
+                            These keywords are what the auto-fetcher searches every 10–30 minutes. Add anything that helps BJP Punjab — leaders' names, hashtags, state issues, constituency landmarks. Punjabi (Gurmukhi or romanised), English and Hindi all work.
                         </p>
                         <div className="flex gap-2">
                             <input
@@ -2368,7 +2368,7 @@ const Grievances = () => {
                                 value={newKeywordInput}
                                 onChange={(e) => setNewKeywordInput(e.target.value)}
                                 onKeyDown={(e) => { if (e.key === 'Enter') handleAddKeyword(); }}
-                                placeholder="e.g. #BJP4Punjab  ·  #BhagwantMann  ·  ਭਗਵੰਤ ਮਾਨ"
+                                placeholder="e.g. #BJP4Punjab  ·  Kewal Singh Dhillon  ·  ਭਾਜਪਾ ਪੰਜਾਬ"
                                 disabled={keywordSaving}
                                 className="flex-1 bg-white border border-slate-200 rounded-md px-2.5 py-2 text-sm hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-400 placeholder:text-slate-400"
                             />
@@ -2566,7 +2566,7 @@ const Grievances = () => {
                     )}
                     {targetEntityFilter && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 font-semibold text-[11px]">
-                            {({ bsk: 'Bhagwant Mann', 'bhagwant-mann': 'Bhagwant Mann', })[targetEntityFilter] || targetEntityFilter}
+                            {({ bsk: 'Bhagwant Mann', 'bhagwant-mann': 'Bhagwant Mann', 'kewal-singh-dhillon': 'Kewal Singh Dhillon' })[targetEntityFilter] || targetEntityFilter}
                             <button type="button" onClick={() => updateURLParams({ target_entity: null })} className="ml-0.5 hover:opacity-70">&times;</button>
                         </span>
                     )}

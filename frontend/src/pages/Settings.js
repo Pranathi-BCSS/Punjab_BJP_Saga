@@ -118,7 +118,7 @@ const Settings = () => {
   useEffect(() => {
     const refreshKeywords = () => {
       if (document.visibilityState !== 'visible') return;
-      api.get('/keywords').then((res) => setKeywords(res.data)).catch(() => {});
+      api.get('/keywords').then((res) => setKeywords((res.data || []).filter((k) => k.is_active !== false))).catch(() => {});
     };
     window.addEventListener('focus', refreshKeywords);
     document.addEventListener('visibilitychange', refreshKeywords);
@@ -135,7 +135,7 @@ const Settings = () => {
         api.get('/keywords')
       ]);
       setSettings(settingsRes.data);
-      setKeywords(keywordsRes.data);
+      setKeywords((keywordsRes.data || []).filter((k) => k.is_active !== false));
     } catch (error) {
       toast.error('Failed to load settings');
     } finally {

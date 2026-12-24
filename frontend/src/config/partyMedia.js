@@ -17,9 +17,8 @@
  *
  * FILES IN /public (until supplied the UI shows a neutral placeholder /
  * initials, it does not break):
- *   /bjp-leader-portrait.jpg — BJP Punjab state president (client hero), to be supplied
- *   /cm-portrait.jpg        — CM Bhagwant Mann (AAP govt, watched as opposition)
- *   /party-logo.png         — platform/state emblem (from the original policelogo.jpg)
+ *   /bjp-leader-portrait.jpg — BJP Punjab state president (client hero)
+ *   /party-logo.png         — BJP lotus (BJP Punjab's own mark)
  *   /state-1.jpg … /state-4.jpg — Punjab imagery for the login collage, optional
  *   /party-logos/{aap,inc,sad,bjp,bsp,ind}.png — marks for PARTY_DIRECTORY, optional
  *
@@ -52,21 +51,20 @@ export const BRAND = {
 
 /* ─── Leaders on the quick-navigation strip (state map) ─────────────
  * Clicking one opens the grievances that name them. `entity` is the backend
- * target_entity key and must not change. The AAP Chief Minister is tracked as
- * the head of the government under watch.
+ * target_entity key and must not change.
  */
 export const PARTY_PORTRAITS = [
   {
     id: 'portrait-primary',
-    entity: 'bhagwant-mann',
-    src: '/cm-portrait.jpg',
-    alt: 'Bhagwant Mann — Chief Minister of Punjab (AAP)',
-    caption: 'Bhagwant Mann · AAP CM',
+    entity: 'kewal-singh-dhillon',
+    src: '/bjp-leader-portrait.jpg',
+    alt: 'Kewal Singh Dhillon — State President, BJP Punjab',
+    caption: 'Kewal Singh Dhillon · BJP',
   },
 ];
 
-/* The client "hero" image used across the app (login, header, film). Until
- * /bjp-leader-portrait.jpg is supplied, PortraitImg shows the initials. */
+/* The client "hero" image used across the app (login, header, film). If
+ * /bjp-leader-portrait.jpg is missing, PortraitImg shows the initials. */
 export const PARTY_HERO = {
   id: 'portrait-client',
   entity: 'bjp-punjab',

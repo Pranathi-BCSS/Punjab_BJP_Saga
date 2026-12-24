@@ -45,9 +45,8 @@ const departmentOf = (designation) => (/^(chief minister|minister,|cabinet minis
  * Read from src/data/punjab_tracking_sources.json — an array of
  * { platform: 'x' | 'facebook', handle, display_name, designation } rows
  * (department 'Government' for state office-holders, 'Party' for the rest).
- * People tag these accounts when they praise, attack or complain to the AAP
- * Chief Minister, AAP Punjab, the state government's departments and Punjab
- * Police, and to the BJP / SAD / Congress Punjab leadership.
+ * Only the client's own accounts (BJP Punjab and its leaders): Mentions shows
+ * who tags them and what they say. Opponents belong in the monitoring list.
  * Each handle there is researched and documented by the data owner; edit that
  * file, not this script, to change the tracked set. At most
  * MAX_SOURCES_PER_PLATFORM per platform are added. Facebook rows may carry a
@@ -132,7 +131,8 @@ async function seedSources() {
     // Loaded lazily: they reach BluGate, which the keyword-only path never needs.
     const grievanceService = require('../src/services/grievanceService');
     const rapidApiFacebookService = require('../src/services/rapidApiFacebookService');
-    const out = { added: 0, kept: 0, skipped_cap: 0, lookup_failed: 0 };
+    const out = { added: 0, kept: 0, skipped_cap: 0, lookup_failed: 0, switched_off: 0 };
+    const keptIds = [];
 
     for (const s of SOURCES) {
         const clean = s.handle.replace(/^@/, '').trim();
@@ -145,6 +145,7 @@ async function seedSources() {
         });
         if (existing) {
             out.kept += 1;
+            keptIds.push(existing._id);
             const department = departmentOf(s.designation);
             const relabel = existing.created_by === 'system_seed' && existing.department !== department;
             console.log(`  KEEP   ${s.platform.padEnd(8)} ${s.handle}${relabel ? ` (label ${existing.department} → ${department})` : ''}`);
@@ -187,7 +188,7 @@ async function seedSources() {
         out.added += 1;
         console.log(`  ADD    ${s.platform.padEnd(8)} ${s.handle}${finalHandle !== s.handle && finalHandle !== `@${clean}` ? ` → ${finalHandle}` : ''}${DRY ? '' : ' (profile found)'}`);
         if (!DRY) {
-            await GrievanceSource.create({
+            const created = await GrievanceSource.create({
                 handle: finalHandle,
                 display_name: s.display_name || profile?.name || clean,
                 profile_image_url: profile?.profileImageUrl || profile?.image,
@@ -198,7 +199,15 @@ async function seedSources() {
                 platform: s.platform,
                 created_by: 'system_seed',
             });
+            keptIds.push(created._id);
         }
+    }
+    // Seeded accounts no longer in the file are switched off, never deleted; accounts added in the UI are not touched.
+    const stale = await GrievanceSource.find({ created_by: 'system_seed', is_active: true, _id: { $nin: keptIds } });
+    for (const s of stale) {
+        out.switched_off += 1;
+        console.log(`  SWITCH OFF ${s.platform.padEnd(8)} ${s.display_name}`);
+        if (!DRY) await GrievanceSource.updateOne({ _id: s._id }, { $set: { is_active: false } });
     }
     return out;
 }
@@ -211,7 +220,7 @@ async function seedSources() {
     if (!ONLY_KW) {
         console.log('Tracked accounts:');
         const s = await seedSources();
-        console.log(`  → added ${s.added}, already there ${s.kept}, skipped (cap) ${s.skipped_cap}${DRY ? '' : `, profile lookups failed ${s.lookup_failed}`}\n`);
+        console.log(`  → added ${s.added}, already there ${s.kept}, skipped (cap) ${s.skipped_cap}, switched off ${s.switched_off}${DRY ? '' : `, profile lookups failed ${s.lookup_failed}`}\n`);
     }
     if (!ONLY_SRC) {
         console.log('Tracking keywords:');

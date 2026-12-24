@@ -45,7 +45,8 @@
     "joined_date": "2011-06-21",
     "profile_image_url": "https://pbs.twimg.com/profile_images/2073178764893360128/XHAcHZQq_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "20 of 87 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -189,7 +190,8 @@
     "joined_date": "2015-03-03",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1791482886060933120/VcdISRJW_400x400.jpg",
     "is_verified_badge": false,
-    "evidence": "6 of 36 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -253,7 +255,8 @@
     "joined_date": "2015-06-15",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1800527017659785216/EvbdJLWD_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "49 of 298 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -349,7 +352,8 @@
     "joined_date": "2011-08-24",
     "profile_image_url": "https://pbs.twimg.com/profile_images/2086333624018931713/8Xqdmwni_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "14 of 33 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -509,7 +513,8 @@
     "joined_date": "2012-08-24",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1597499713778905088/VdcDJX_H_400x400.jpg",
     "is_verified_badge": false,
-    "evidence": "8 of 31 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -541,7 +546,8 @@
     "joined_date": "2024-06-24",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1805223600896499712/-U9O1rqC_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "0 of 20 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -557,7 +563,8 @@
     "joined_date": "2015-04-26",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1604663812413882368/jloj0vZp_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "15 of 40 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -605,7 +612,8 @@
     "joined_date": "2015-01-01",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1790794840633970688/wuH_O5U4_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "8 of 110 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -621,7 +629,8 @@
     "joined_date": "2010-11-08",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1172074434712129537/TUPmgKjk_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "3 of 120 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -637,7 +646,8 @@
     "joined_date": "2019-06-14",
     "profile_image_url": "https://pbs.twimg.com/profile_images/1989305298553827328/I6t3trSl_400x400.jpg",
     "is_verified_badge": true,
-    "evidence": "2 of 33 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -684,6 +694,134 @@
     "profile_image_url": "https://pbs.twimg.com/profile_images/2112134682460729344/yYg4ZEYY_400x400.jpg",
     "is_verified_badge": false,
     "evidence": "5 of 27 posts read since 24 Oct 2026 name the BJP, Modi or the ED"
+  },
+  {
+    "platform": "x",
+    "identifier": "@AAP_DC10",
+    "display_name": "Deepak Chauhan",
+    "role": "AAP; chairman, Punjab Large Industrial Development Board",
+    "category": "political",
+    "side": "opposition",
+    "priority": "high",
+    "constituency": null,
+    "is_party_wide": true,
+    "follower_count": "1060",
+    "joined_date": "2022-03-21",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/2127268983120547840/uiZO1Ymt_400x400.jpg",
+    "is_verified_badge": true,
+    "evidence": "20+ posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
+  },
+  {
+    "platform": "x",
+    "identifier": "@AAPHarbhajan",
+    "display_name": "Harbhajan Singh ETO",
+    "role": "PWD Minister, AAP",
+    "category": "political",
+    "side": "opposition",
+    "priority": "high",
+    "constituency": "JANDIALA",
+    "is_party_wide": true,
+    "follower_count": "16186",
+    "joined_date": "2019-05-19",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/1868979270204481536/QFGxJ9eB_400x400.jpg",
+    "is_verified_badge": true,
+    "evidence": "20+ posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
+  },
+  {
+    "platform": "x",
+    "identifier": "@LC_Kataruchak",
+    "display_name": "Lal Chand Kataruchakk",
+    "role": "Food and Civil Supplies Minister, AAP",
+    "category": "political",
+    "side": "opposition",
+    "priority": "medium",
+    "constituency": "BHOA",
+    "is_party_wide": true,
+    "follower_count": "5264",
+    "joined_date": "2021-04-12",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/1835992511061606400/JMa1L7mC_400x400.jpg",
+    "is_verified_badge": true,
+    "evidence": "20+ posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
+  },
+  {
+    "platform": "x",
+    "identifier": "@GargNeel",
+    "display_name": "Neel Garg",
+    "role": "Senior spokesperson, AAP Punjab",
+    "category": "political",
+    "side": "opposition",
+    "priority": "high",
+    "constituency": null,
+    "is_party_wide": true,
+    "follower_count": "3742",
+    "joined_date": "2011-07-20",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/2034117885103378436/nKdGPrCW_400x400.jpg",
+    "is_verified_badge": true,
+    "evidence": "20+ posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
+  },
+  {
+    "platform": "x",
+    "identifier": "@ShashiveerShar1",
+    "display_name": "Shashiveer Sharma",
+    "role": "Spokesperson, AAP",
+    "category": "political",
+    "side": "opposition",
+    "priority": "medium",
+    "constituency": null,
+    "is_party_wide": true,
+    "follower_count": "978",
+    "joined_date": "2015-02-24",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/2126170236621836288/jA4uBTsU_400x400.jpg",
+    "is_verified_badge": false,
+    "evidence": "19 posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
+  },
+  {
+    "platform": "x",
+    "identifier": "@AbjinderSangha",
+    "display_name": "Abjinder Singh Sangha",
+    "role": "Media in-charge Malwa Central, AAP Punjab",
+    "category": "political",
+    "side": "opposition",
+    "priority": "medium",
+    "constituency": null,
+    "is_party_wide": true,
+    "follower_count": "7748",
+    "joined_date": "2009-12-04",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/1990807961975869440/xrme88Eu_400x400.jpg",
+    "is_verified_badge": true,
+    "evidence": "18 posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
+  },
+  {
+    "platform": "x",
+    "identifier": "@SevadalPNB",
+    "display_name": "Punjab Congress Sevadal",
+    "role": "Punjab Congress Sevadal official account",
+    "category": "political",
+    "side": "opposition",
+    "priority": "high",
+    "constituency": null,
+    "is_party_wide": true,
+    "follower_count": "7600",
+    "joined_date": "2016-10-20",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/2077385570003935232/fvprP02K_400x400.jpg",
+    "is_verified_badge": false,
+    "evidence": "20+ posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
+  },
+  {
+    "platform": "x",
+    "identifier": "@officialadwpd",
+    "display_name": "Akali Dal Waris Punjab De",
+    "role": "Party official account",
+    "category": "political",
+    "side": "opposition",
+    "priority": "high",
+    "constituency": null,
+    "is_party_wide": true,
+    "follower_count": "2126",
+    "joined_date": "2026-07-19",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/2078890560283353088/lAFhnL9j_400x400.jpg",
+    "is_verified_badge": true,
+    "evidence": "20+ posts naming the BJP, Modi or the ED found on X, 24 Oct to 24 Dec 2026"
   },
   {
     "platform": "facebook",
@@ -788,7 +926,8 @@
     "follower_count": "106000",
     "joined_date": "",
     "is_verified_badge": true,
-    "evidence": "Page name, follower count and recent posts read through BluGate on 2026-12-24"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "facebook",
@@ -818,7 +957,8 @@
     "follower_count": "1100000",
     "joined_date": "",
     "is_verified_badge": true,
-    "evidence": "Page name, follower count and recent posts read through BluGate on 2026-12-24"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "facebook",
@@ -848,7 +988,8 @@
     "follower_count": "1000000",
     "joined_date": "",
     "is_verified_badge": true,
-    "evidence": "Page name, follower count and recent posts read through BluGate on 2026-12-24"
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on.",
+    "monitor": false
   },
   {
     "platform": "facebook",
@@ -893,7 +1034,8 @@
     "follower_count": "2047869",
     "joined_date": "",
     "is_verified_badge": true,
-    "evidence": "Profile and 12 latest posts read through BluGate on 2026-12-24"
+    "evidence": "Not monitored: removed by the team in the app on 24 Dec 2026.",
+    "monitor": false
   },
   {
     "platform": "instagram",
@@ -908,7 +1050,8 @@
     "follower_count": "",
     "joined_date": "",
     "is_verified_badge": false,
-    "evidence": "Profile and 12 latest posts read through BluGate on 2026-12-24"
+    "evidence": "Not monitored: removed by the team in the app on 24 Dec 2026.",
+    "monitor": false
   },
   {
     "platform": "instagram",
@@ -923,7 +1066,8 @@
     "follower_count": "",
     "joined_date": "",
     "is_verified_badge": false,
-    "evidence": "Profile and 12 latest posts read through BluGate on 2026-12-24"
+    "evidence": "Not monitored: removed by the team in the app on 24 Dec 2026.",
+    "monitor": false
   },
   {
     "platform": "x",
@@ -1092,7 +1236,9 @@
     "category": "political",
     "side": "opposition",
     "priority": "medium",
-    "is_party_wide": true
+    "is_party_wide": true,
+    "monitor": false,
+    "evidence": "Not monitored since 24 Dec 2026: rarely attacks the BJP in Punjab. Kept only to know whose side the account is on."
   },
   {
     "platform": "x",
@@ -1125,7 +1271,9 @@
     "category": "political",
     "side": "opposition",
     "priority": "medium",
-    "is_party_wide": true
+    "is_party_wide": true,
+    "monitor": false,
+    "evidence": "Not monitored: removed by the team in the app on 24 Dec 2026."
   },
   {
     "platform": "youtube",
@@ -1134,7 +1282,9 @@
     "category": "political",
     "side": "opposition",
     "priority": "medium",
-    "is_party_wide": true
+    "is_party_wide": true,
+    "monitor": false,
+    "evidence": "Not monitored: removed by the team in the app on 24 Dec 2026."
   },
   {
     "platform": "x",
@@ -1189,7 +1339,7 @@
     "identifier": "@capt_amarinder",
     "display_name": "Capt. Amarinder Singh",
     "category": "political",
-    "side": "ours",
+    "side": "opposition",
     "monitor": false
   },
   {

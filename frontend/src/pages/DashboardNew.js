@@ -432,7 +432,7 @@ const Dashboard = () => {
   const [grievanceStatus, setGrievanceStatus] = useState('all');
   const [mlaLeaderboard, setMlaLeaderboard] = useState([]);
   const [mlaLeaderboardLoading, setMlaLeaderboardLoading] = useState(true);
-  const [partyFilter, setPartyFilter] = useState('AAP');
+  const [partyFilter, setPartyFilter] = useState('BJP');
   // Pagination state for the Statewide MLA Sentiment leaderboard — 10 rows
   // per page so the user scrolls through pages instead of one long list.
   const [mlaPage, setMlaPage] = useState(1);

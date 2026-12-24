@@ -236,7 +236,7 @@ const SearchAnalytics = () => {
           <TrendingUp className="h-10 w-10 text-orange-500/60" />
           <p className="text-base font-semibold">Search any keyword to begin</p>
           <p className="text-sm text-muted-foreground max-w-md">
-            Type a keyword like <span className="font-medium">BJP Punjab</span>, <span className="font-medium">Bhagwant Mann</span> or{' '}
+            Type a keyword like <span className="font-medium">BJP Punjab</span>, <span className="font-medium">Kewal Singh Dhillon</span> or{' '}
             <span className="font-medium">train accident</span> above and hit Analyze.
           </p>
         </Card>

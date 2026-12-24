@@ -115,13 +115,13 @@ const STANCE = {
 const SCENES = [
   {
     n: 'Punjab is talking', d: 7500,
-    cap: 'Every minute, people across Punjab talk about the AAP government of CM Bhagwant Mann, the BJP and every party — on X, Instagram, YouTube, Facebook and in the news.',
+    cap: 'Every minute, people across Punjab talk about the BJP, its leaders and the issues that matter to them — on X, Instagram, YouTube, Facebook and in the news.',
     render: () => {
       const posts = [
         ['x', 'ਸਾਡੇ ਪਿੰਡ ਦੀ ਸੜਕ ਟੁੱਟੀ ਪਈ ਹੈ, ਰੋਜ਼ ਹਾਦਸੇ ਹੁੰਦੇ ਨੇ', '2 min'],
         ['news', 'Farmers demand faster paddy lifting at mandis', '5 min'],
         ['ig', 'BJP Punjab volunteers held a camp in our pind 🙌', '6 min'],
-        ['yt', 'Opposition questions AAP govt over law and order', '8 min'],
+        ['yt', 'BJP questions the state govt over law and order', '8 min'],
         ['x', 'Where is the ₹1000 a month for women?', '11 min'],
         ['fb', 'ਪੀਣ ਵਾਲੇ ਪਾਣੀ ਦੀ ਸਕੀਮ ਪੂਰੀ ਹੋ ਗਈ, ਧੰਨਵਾਦ', '14 min'],
       ];
@@ -149,7 +149,7 @@ const SCENES = [
   },
   {
     n: 'Every post is read', d: 9000,
-    cap: 'Each post is read and translated, then given one verdict — supportive, neutral or opposing — with its issue, place and risk.',
+    cap: 'Each post is read and translated, then given one verdict — supportive, neutral or opposing — with its issue, place and risk. Criticism of the state government counts in favour of the BJP.',
     render: () => (
       <Split
         left={<div><Kinetic lines={['Every post', 'is <em>read.</em>']} /><Sub at={1.5}>Punjabi · Hindi · English · one verdict</Sub></div>}
@@ -162,10 +162,10 @@ const SCENES = [
               <span className="italic">“Our village road is broken, ji — accidents every day. Nobody listens.”</span>
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
-              <Chip tone="red" at={3.0} icon={Shield} big>Opposing</Chip>
+              <Chip tone="green" at={3.0} icon={CheckCircle2} big>Supportive</Chip>
               <Chip at={3.6} icon={Tag} big>Roads &amp; Transport</Chip>
               <Chip at={4.2} icon={MapPin} big>Sangrur</Chip>
-              <Chip tone="saffron" at={4.8} icon={Siren} big>High risk</Chip>
+              <Chip tone="saffron" at={4.8} icon={Sparkles} big>Issue to raise</Chip>
             </div>
           </div>
         )}
@@ -174,12 +174,12 @@ const SCENES = [
   },
   {
     n: 'Leader & constituency', d: 8500,
-    cap: 'Every post is mapped to the leader and constituency it names — starting with our party leadership, then the AAP government, every minister and MLA.',
+    cap: 'Every post is mapped to the leader and constituency it names — starting with our party leadership, then every minister, MLA and rival.',
     render: () => {
       // Tags sit on the LEFT and RIGHT only, so none can land on the portrait
       // or on the name underneath it. [label, x offset, y offset, saffron?]
       const tags = [
-        ['BJP Punjab', -320, -120, true], ['AAP Govt', -345, 0], ['Cabinet', -320, 120],
+        ['BJP Punjab', -320, -120, true], ['Leaders', -345, 0], ['Rivals', -320, 120],
         ['Party', 320, -120], ['Districts', 345, 0], ['Constituencies', 320, 120],
       ];
       return (
@@ -200,7 +200,7 @@ const SCENES = [
           ))}
           <div className="kpw-a absolute bottom-0 text-center" style={d(3.9)}>
             <div className="font-heading text-3xl font-bold">Our Party Leadership</div>
-            <div className="text-xs tracking-[0.3em] uppercase text-white/60">then the AAP govt, every minister &amp; MLA</div>
+            <div className="text-xs tracking-[0.3em] uppercase text-white/60">then every minister, MLA &amp; rival</div>
           </div>
         </div>
       );
@@ -208,7 +208,7 @@ const SCENES = [
   },
   {
     n: 'Intelligence Brief', d: 10000,
-    cap: 'The Intelligence Brief turns it all into decisions for the party — where the AAP government is failing, what is working for us, what needs attention, and the evidence behind every number.',
+    cap: 'The Intelligence Brief turns it all into decisions for the party — what is working for us, which issues to raise, what needs attention, and the evidence behind every number.',
     render: () => (
       <div className="w-full max-w-[1040px]">
         <Kinetic size="text-5xl" lines={['The <em>Intelligence Brief.</em>']} />
@@ -222,8 +222,8 @@ const SCENES = [
         </div>
         <div className="mt-4 grid grid-cols-5 gap-3">
           <div className="kpw-card p-5 col-span-3 kpw-sl" style={d(2.6)}>
-            <div className="text-xs uppercase tracking-wider text-orange-300 font-semibold">Needs attention</div>
-            <div className="mt-1 text-xl font-semibold">Roads &amp; Transport: 88% of those taking a side blame the AAP govt</div>
+            <div className="text-xs uppercase tracking-wider text-orange-300 font-semibold">Issue to raise</div>
+            <div className="mt-1 text-xl font-semibold">Roads &amp; Transport: 88% of those taking a side blame the state government</div>
             <div className="mt-2 text-white/65">Recurring: potholes · traffic · tunnel road</div>
             <div className="mt-4 inline-flex items-center gap-1.5 font-semibold text-orange-300 rounded-full px-4 py-1.5 ring-1 ring-orange-400/50"
               style={{ animation: 'kpwPulse 1.6s ease 4.2s infinite' }}>
@@ -244,13 +244,13 @@ const SCENES = [
   },
   {
     n: 'Statewide MLA sentiment', d: 9000,
-    cap: 'For every BJP leader and every AAP minister and MLA, a sentiment score from the posts that name them — rivals alongside.',
+    cap: 'For every BJP leader, minister and MLA, a sentiment score from the posts that name them — rivals alongside.',
     render: () => {
       const rows = [['BJP', 'State leader · Doaba', 62, 24], ['AAP', 'Minister · Malwa', 34, 55], ['INC', 'Opposition leader · Majha', 31, 58], ['SAD', 'Akali MLA · Malwa', 46, 39], ['AAP', 'MLA · Majha', 29, 61]];
       const party = { BJP: '#FF9933', AAP: '#3B82F6', INC: '#38BDF8', SAD: '#FACC15' };
       return (
         <Split ratio="grid-cols-[0.85fr_1.25fr]"
-          left={<div><Kinetic lines={['Every MLA.', '<em>Scored.</em>']} /><Sub at={1.5}>BJP · AAP ministers · rivals</Sub></div>}
+          left={<div><Kinetic lines={['Every MLA.', '<em>Scored.</em>']} /><Sub at={1.5}>BJP · ministers · rivals</Sub></div>}
           right={(
             <div className="kpw-card p-6 kpw-sl" style={d(0.4)}>
               <div className="flex items-center gap-2 text-sm text-white/60"><Crown className="h-4 w-4" /> Statewide MLA sentiment · most discussed</div>
@@ -279,13 +279,13 @@ const SCENES = [
     n: 'Mentions & articles', d: 9000,
     cap: 'Every mention and news article sits in one feed — filter by verdict, issue, district or date, and every count opens the posts behind it.',
     render: () => {
-      const items = [['x', 'opp', 'Roads & Transport', 'Village road still not laid, no action'], ['news', 'sup', 'Elections & Politics', 'BJP outreach draws crowds in Doaba villages'], ['yt', 'neu', 'Elections & Politics', 'What the local body polls mean for the BJP'], ['fb', 'opp', 'Water Supply', 'No drinking water in our village for three days']];
+      const items = [['x', 'sup', 'Roads & Transport', 'Village road still not laid, no action'], ['news', 'sup', 'Elections & Politics', 'BJP outreach draws crowds in Doaba villages'], ['yt', 'neu', 'Elections & Politics', 'What the local body polls mean for the BJP'], ['fb', 'sup', 'Water Supply', 'No drinking water in our village for three days']];
       return (
         <div className="w-full max-w-[1040px]">
           <div className="flex items-end justify-between">
             <Kinetic size="text-5xl" lines={['One feed. <em>Every source.</em>']} />
             <div className="flex gap-2 pb-1">
-              <Chip tone="red" at={0.8} icon={Filter}>Opposing</Chip>
+              <Chip at={0.8} icon={Filter}>All verdicts</Chip>
               <Chip at={1.1} icon={Tag}>Roads &amp; Transport</Chip>
               <Chip at={1.4} icon={MapPin}>Sangrur</Chip>
               <Chip at={1.7} icon={Calendar}>Last 30 days</Chip>
@@ -325,7 +325,7 @@ const SCENES = [
               </div>
             </div>
             <div className="kpw-card p-4 kpw-sl flex items-center gap-3 text-lg" style={d(3.2)}>
-              <TrendingUp className="h-5 w-5 text-emerald-300" /><span>Suggested: answer with the relief released so far.</span>
+              <TrendingUp className="h-5 w-5 text-emerald-300" /><span>Suggested: reply with the facts and the BJP's stand.</span>
             </div>
           </div>
         )}
@@ -334,12 +334,12 @@ const SCENES = [
   },
   {
     n: 'Live issues', d: 8500,
-    cap: 'Live issues are followed as events — like a flood alert or a protest against the AAP government — as they unfold, hour by hour.',
+    cap: 'Live issues are followed as events — like a flood alert or a protest by farmers — as they unfold, hour by hour.',
     render: () => (
       <div className="w-full max-w-[1040px]">
         <Kinetic size="text-5xl" lines={['Live issues, <em>as they unfold.</em>']} />
         <div className="mt-6 grid grid-cols-2 gap-4">
-          {[['Flood alert', 'Relief and rescue · Ferozepur, Fazilka', [20, 34, 48, 75, 96]], ['Protest against AAP govt', 'Dharna and road block · Sangrur', [12, 18, 30, 44, 58]]].map(([t, s, bars], i) => (
+          {[['Flood alert', 'Relief and rescue · Ferozepur, Fazilka', [20, 34, 48, 75, 96]], ['Farmers\' protest', 'Dharna and road block · Sangrur', [12, 18, 30, 44, 58]]].map(([t, s, bars], i) => (
             <div key={t} className="kpw-card p-6 kpw-a" style={d(0.6 + i * 0.5)}>
               <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-rose-400" style={{ animation: 'kpwPulse 1.4s infinite' }} /><span className="text-xs uppercase tracking-wider text-white/60">Live event</span></div>
               <div className="mt-2 text-3xl font-bold">{t}</div>
@@ -444,7 +444,7 @@ const SCENES = [
           <div>
             <Kinetic size="text-5xl" lines={['Reports in one click.', '<em>Campaigns</em> from the ground.']} />
             <div className="mt-6 space-y-2">
-              {['Take the road complaints to every village', 'Put the AAP govt\'s unmet promises on record', 'Explain the BJP stand in Punjabi'].map((t, i) => (
+              {['Take the road complaints to every village', 'Put the government\'s unmet promises on record', 'Explain the BJP stand in Punjabi'].map((t, i) => (
                 <div key={t} className="kpw-card px-4 py-3 kpw-sl flex items-center gap-3 text-lg" style={d(2.2 + i * 0.4)}><Sparkles className="h-5 w-5 text-orange-300" />{t}</div>
               ))}
             </div>

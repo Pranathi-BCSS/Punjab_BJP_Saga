@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "purpose": "The ACTIVE keyword set: the only keywords seed:keywords and seed:tracking write. Every active keyword is a paid platform search on every fetch cycle, so it holds ONLY terms people use when posting about (a) the AAP Punjab government's failures, scandals and unkept promises, (b) the hot public issues voters blame it for, (c) AAP's flagship schemes (to catch criticism of them), (d) the client BJP Punjab and the SAD-BJP alliance, and (e) the lines AAP uses against the BJP / Centre. General Punjab terms and bare place names live in \"reserve\".",
-    "client": "BJP, Punjab unit (state president Kewal Singh Dhillon, appointed 28 May 2026; Sunil Jakhar heads the chargesheet committee; Ravneet Bittu, Ashwani Sharma, Capt Amarinder Singh; ex-AAP Rajya Sabha MPs who merged Apr 2026 and the AAP MLAs who joined Nov-Dec 2026). NDA ally: SAD (Sukhbir Singh Badal) — re-allied 24 Nov 2026. Main opposition monitored: AAP / the Government of Punjab led by CM Bhagwant Mann (Dhuri). Rival: INC (PPCC chief Pargat Singh, LoP Partap Singh Bajwa, Raja Warring, Charanjit Singh Channi). Goal: collect 23 Oct – 23 Dec 2026 public posts and news to pick 5-10 campaignable AAP-failure issues, and watch attacks on the BJP.",
+    "purpose": "The ACTIVE keyword set: the only keywords seed:keywords and seed:tracking write. Every active keyword is a paid platform search on every fetch cycle, so it holds ONLY (a) BJP Punjab, its leaders and campaigns, (b) the public issues that help the BJP, and (c) the lines used against the BJP. No AAP or Congress names, handles or campaign hashtags (user rule, 24 Dec 2026). General Punjab terms and bare place names live in \"reserve\".",
+    "client": "BJP, Punjab unit (state president Kewal Singh Dhillon, appointed 28 May 2026; Sunil Jakhar heads the chargesheet committee; Ravneet Bittu, Ashwani Sharma; ex-AAP Rajya Sabha MPs who merged Apr 2026 and the AAP MLAs who joined Nov-Dec 2026). NDA ally: SAD (Sukhbir Singh Badal) — re-allied 24 Nov 2026. Main opposition monitored: AAP / the Government of Punjab led by CM Bhagwant Mann (Dhuri). Rival: INC (PPCC chief Pargat Singh, LoP Partap Singh Bajwa, Raja Warring, Charanjit Singh Channi). Goal: collect 23 Oct – 23 Dec 2026 public posts and news to pick 5-10 campaignable AAP-failure issues, and watch attacks on the BJP.",
     "updated": "2026-12-24",
     "top10": "Order by how much each issue was discussed, 24 Oct to 24 Dec 2026 (posts of 17 BJP, SAD, Congress and AAP accounts, Facebook searches and 858 news articles): (1) drugs; (2) law and order: gangsters, extortion, the Kamal Kishore Sharma murder of 16 Dec; (3) corruption: ED raids of 23 Dec on relatives of the Chief Minister, CBI probe into illegal mining naming OSD Rajbir Ghuman; (4) farmers: police action of 20 Dec, land pooling, flood compensation; (5) employees: DA arrears; (6) the Rs 1,000 scheme for women; (7) jobs and migration; (8) sacrilege; (9) power cuts; (10) state debt. Risk side: the Gujarat (Visnagar) gurdwara row, the delimitation bill, ED raids described as BJP vendetta.",
     "research": "Checked 2026-12-24 against 4,677 posts and articles: 35 research phrases that people do not write were moved to the reserve, and real words, Gurmukhi terms and campaign hashtags took their place. The sample leans on party accounts because X search is disabled on the BluGate plan. Earlier evidence per term is in tracking_keywords.json.",
@@ -9,22 +9,9 @@
   },
   "groups": {
     "aap_govt_names": [
-      "Bhagwant Mann",
-      "ਭਗਵੰਤ ਮਾਨ",
-      "भगवंत मान",
-      "CM Mann",
       "Mann government",
       "ਮਾਨ ਸਰਕਾਰ",
-      "मान सरकार",
-      "Punjab government",
-      "ਪੰਜਾਬ ਸਰਕਾਰ",
-      "पंजाब सरकार",
-      "AAP Punjab",
-      "ਆਮ ਆਦਮੀ ਪਾਰਟੀ",
-      "#BhagwantMann",
-      "#AAPPunjab",
-      "Harpal Cheema",
-      "Aman Arora"
+      "मान सरकार"
     ],
     "law_and_order": [
       "ਗੈਂਗਸਟਰ",
@@ -35,8 +22,7 @@
       "Punjab extortion",
       "Punjab law and order",
       "ਕਮਲ ਕਿਸ਼ੋਰ",
-      "Kamal Kishore Sharma",
-      "#JusticeForKamalKishoreSharma"
+      "Kamal Kishore Sharma"
     ],
     "drugs": [
       "ਨਸ਼ਾ",
@@ -50,7 +36,6 @@
       "ਈਡੀ",
       "ED raid Punjab",
       "Rajbir Ghuman",
-      "Deepak Bali",
       "Punjab illegal mining",
       "ਮਾਈਨਿੰਗ"
     ],
@@ -74,13 +59,7 @@
       "ਬਿਜਲੀ ਕੱਟ"
     ],
     "aap_schemes_and_promises": [
-      "ਮਾਵਾਂ ਧੀਆਂ ਸਤਿਕਾਰ",
-      "Mawan Dheeyan Satkar Yojana",
-      "ਯੁੱਧ ਨਸ਼ਿਆਂ ਵਿਰੁੱਧ",
-      "Yudh Nashian Virudh",
-      "Mukh Mantri Sehat Yojana",
-      "ਮੁੱਖ ਮੰਤਰੀ ਸਿਹਤ ਯੋਜਨਾ",
-      "#MavanDheeyanDeVideo"
+      "ਯੁੱਧ ਨਸ਼ਿਆਂ ਵਿਰੁੱਧ"
     ],
     "sacrilege_and_panthic": [
       "ਗੁਰੂ ਦੋਖੀ",
@@ -101,28 +80,28 @@
       "AAP MLAs join BJP",
       "#AAPFailedPunjab",
       "#AAPHataoPunjabBachao",
-      "#NawaPunjabWithModi"
+      "#NawaPunjabWithModi",
+      "#BhagwantMannJawabDo",
+      "#NoVoteToAAPInPunjab",
+      "पंजाब भाजपा",
+      "केवल सिंह ढिल्लों",
+      "ਰਵਨੀਤ ਬਿੱਟੂ",
+      "Ashwani Sharma BJP",
+      "ਅਸ਼ਵਨੀ ਸ਼ਰਮਾ",
+      "Raghav Chadha",
+      "ਰਾਘਵ ਚੱਢਾ",
+      "#BJP4Punjab"
     ],
     "attacks_on_bjp_centre": [
       "Gujarat gurdwara demolition",
       "ਵਿਸਨਗਰ",
       "delimitation Punjab",
       "ਹੱਦਬੰਦੀ",
-      "ਠੱਗ ਜੋੜ",
-      "#BhagwantMannDobara"
-    ],
-    "congress_campaign": [
-      "#CorruptAAP",
-      "#PunjabMangdaInsaaf",
-      "#CongressForPunjab"
+      "ਠੱਗ ਜੋੜ"
     ],
     "official_handles": [
       "@BJP4Punjab",
-      "@KewalDhillonPB",
-      "@BhagwantMann",
-      "@AAPPunjab",
-      "@ArvindKejriwal",
-      "@INCPunjab"
+      "@KewalDhillonPB"
     ]
   },
   "reserve": {

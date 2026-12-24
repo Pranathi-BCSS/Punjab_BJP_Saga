@@ -644,7 +644,7 @@ const XMonitor = () => {
                                 <DialogHeader>
                                     <DialogTitle>Monitor New X Account</DialogTitle>
                                     <DialogDescription>
-                                        Add an X handle (e.g., @AAPPunjab) for monitoring.
+                                        Add an X handle (e.g., @BJP4Punjab) for monitoring.
                                     </DialogDescription>
                                 </DialogHeader>
                                 <form onSubmit={handleAddSource} className="space-y-4 pt-2">

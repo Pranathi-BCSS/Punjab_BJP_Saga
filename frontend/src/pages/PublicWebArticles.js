@@ -14,8 +14,8 @@ import { STATE_DISTRICTS } from '../data/stateMLAs';
 
 const SUGGESTED_QUERIES = [
   'BJP Punjab',
-  'AAP government Punjab failure',
-  'Bhagwant Mann government',
+  'Kewal Singh Dhillon',
+  'Punjab government failure',
   'Punjab law and order drugs',
   'Punjab paddy procurement MSP',
   'SYL canal river waters Punjab',
@@ -491,7 +491,7 @@ const PublicWebArticles = () => {
                     onKeyDown={(event) => {
                       if (event.key === 'Enter') runLiveSearch();
                     }}
-                    placeholder="Search keywords (example: BJP Punjab, Bhagwant Mann)"
+                    placeholder="Search keywords (example: BJP Punjab, Kewal Singh Dhillon)"
                     className="h-11 pl-9"
                   />
                 </div>

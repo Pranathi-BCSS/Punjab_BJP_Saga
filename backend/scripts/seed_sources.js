@@ -11,7 +11,9 @@
  *     with the leader's constituency where there is one.
  *
  * Existing sources (same identifier, or same name on the same platform) are
- * left untouched, so re-running is safe. YouTube handles are resolved to a
+ * left untouched, so re-running is safe. Accounts seeded earlier that are no
+ * longer wanted (gone from the list, or "monitor": false) are paused, never
+ * deleted; accounts added by hand in the app are not touched. YouTube handles are resolved to a
  * channel id through BluGate when its credentials are set.
  *
  *   npm run seed:sources -- --dry-run          show what would be added
@@ -238,6 +240,12 @@ const leaderSources = () => {
         }
     }
 
+    const stale = (await Source.find({ created_by: 'system_seed', is_active: true }).lean())
+        .filter((s) => !seen.has(`${s.platform}:${normalizeIdentifier(s.platform, s.identifier).toLowerCase()}`)
+            && !wanted.some((w) => w.platform === s.platform && w.display_name === s.display_name));
+    stale.forEach((s) => console.log(`  ${dryRun ? 'would pause' : 'paused'}  ${s.platform.padEnd(9)} ${s.display_name}`));
+    if (!dryRun && stale.length) await Source.updateMany({ id: { $in: stale.map((s) => s.id) } }, { $set: { is_active: false } });
+
     if (unresolved.length) {
         console.log(`\n!! ${unresolved.length} political account(s) do not resolve to a roster entity - their posts would count as public opinion:`);
         unresolved.forEach((u) => console.log(`    ${u}`));
@@ -245,7 +253,7 @@ const leaderSources = () => {
     } else {
         console.log('\nIdentity check: every political X account resolves to a roster entity.');
     }
-    console.log(`\n${dryRun ? 'Would add' : 'Added'}: ${counts.added}   already present: ${counts.existing}   duplicates in input: ${counts.duplicate}   failed: ${counts.failed}`);
+    console.log(`\n${dryRun ? 'Would add' : 'Added'}: ${counts.added}   already present: ${counts.existing}   duplicates in input: ${counts.duplicate}   failed: ${counts.failed}   ${dryRun ? 'would pause' : 'paused'}: ${stale.length}`);
     if (!dryRun) console.log(`Person-of-interest records: ${counts.poiCreated} created, ${counts.poiLinked} linked to existing`);
     if (!dryRun && counts.added) console.log('Profile pictures, stats and first posts are filled in by the monitor on its first scan of each source.');
     await mongoose.disconnect();

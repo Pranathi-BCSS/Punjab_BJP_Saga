@@ -338,7 +338,7 @@ export const GrievanceTopNavbar = ({
                                         <div className="flex items-center justify-between w-full gap-2">
                                             <div className="flex flex-col gap-0.5 min-w-0">
                                                 <span className="font-medium truncate">{source.display_name || source.handle}</span>
-                                                <span className="text-xs text-slate-500">@{source.handle}</span>
+                                                <span className="text-xs text-slate-500">{source.platform === 'facebook' ? 'Facebook page' : `@${source.handle.replace(/^@/, '')}`}</span>
                                             </div>
                                             <button
                                                 type="button"
