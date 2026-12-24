@@ -93,6 +93,25 @@ const timeline = (entries) => ({ result: { timeline: { instructions: [{ __typena
     assert.strictEqual(national('@raghav_chadha why did you join #BJP after all that?'), true);
     assert.strictEqual(isNationalFigure({ designation: 'BJP; former Union MoS' }), false);
 
+    // 7. Facebook media: a reel's file and picture (never its web page), a single photo, an album; and the schema accepts them.
+    const cdn = (n) => `https://scontent.x.fna.fbcdn.net/${n}.jpg?oe=1`;
+    const reel = 'https://www.facebook.com/reel/1/';
+    reply = () => ({ body: { results: [
+        { post_id: 'r1', message: 'x', timestamp: 1798000000, video: reel, video_files: { video_sd_file: 'https://video.x.fna.fbcdn.net/f?oe=1' }, video_thumbnail: cdn('t') },
+        { post_id: 'r2', message: 'x', timestamp: 1798000000, video: reel },
+        { post_id: 'p1', message: 'x', timestamp: 1798000000, image: { uri: cdn('a'), height: 1, width: 1 } },
+        { post_id: 'p2', message: 'x', timestamp: 1798000000, image: { uri: cdn('a') }, album_preview: [{ image_file_uri: cdn('a') }, { image_file_uri: cdn('b'), url: 'https://www.facebook.com/photo/1/' }] },
+    ] } });
+    const Content = require('../src/models/Content');
+    for (const posts of [await FB.fetchPagePosts('200', 4), await FB.searchPosts('media test', 4)]) {
+        const [r1, r2, p1, p2] = posts.map((p) => p.media);
+        assert.deepStrictEqual([r1[0].type, r1[0].url, r1[0].preview_url], ['video', 'https://video.x.fna.fbcdn.net/f?oe=1', cdn('t')]);
+        assert.strictEqual(r2.length, 0, 'a reel page is not an image');
+        assert.deepStrictEqual(p1.map((m) => [m.type, m.url]), [['photo', cdn('a')]]);
+        assert.deepStrictEqual(p2.map((m) => m.url), [cdn('a'), cdn('b')]);
+        assert.strictEqual(new Content({ media: [...r1, ...p2] }).validateSync('media'), undefined);
+    }
+
     quiet.forEach(([m, f]) => { console[m] = f; });
     console.log('fetch paging: all checks passed');
     process.exit(0);

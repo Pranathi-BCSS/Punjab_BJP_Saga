@@ -9,6 +9,26 @@ const fbState = {
     pageIdCache: new Map()
 };
 
+/**
+ * Photos and videos of a post, as { type, url, preview, ... } with real file links.
+ * For reels the provider's `video` is the web page of the reel, not a file: the
+ * file is in `video_files` and its picture in `video_thumbnail`. A single photo
+ * comes as an `image` object, an album as `album_preview`.
+ */
+const linkOf = (v) => (typeof v === 'string' ? v : (v?.image_file_uri || v?.uri || v?.url || v?.src || ''));
+const isFacebookPage = (url) => /^https?:\/\/((www|m|web|mbasic)\.)?(facebook\.com|fb\.watch)\//i.test(url);
+const extractPostMedia = (post) => {
+    const thumb = linkOf(post.video_thumbnail);
+    const file = [post.video_files?.video_sd_file, post.video_files?.video_hd_file, linkOf(post.video)]
+        .find((u) => u && !isFacebookPage(u));
+    if (file) return [{ type: 'video', url: file, video_url: file, preview: thumb, preview_url: thumb }];
+
+    const photos = [thumb, ...[].concat(post.images || [], post.image || [], post.album_preview || []).map(linkOf)];
+    return [...new Set(photos)]
+        .filter((u) => u && !isFacebookPage(u))
+        .map((url) => ({ type: 'photo', url, preview: url, preview_url: url }));
+};
+
 const isNumericId = (value) => /^\d+$/.test(String(value || '').trim());
 
 const isProbablyFacebookUrl = (value) => {
@@ -295,7 +315,7 @@ const fetchPagePosts = async (pageIdOrUrl, limit = 10, pageName = null, options 
             // Provider returns an `author` object
             author_name: post.author?.name || post.owner_name || post.author_name || post.page_name || post.name || post.from?.name || post.user?.name || pageName || pageIdOrUrl,
             type: post.type || 'post',
-            media: post.images || (post.video ? [post.video] : []) || [],
+            media: extractPostMedia(post),
             engagement: {
                 likes: post.likes || post.reactions?.likes || post.reactions_count || post.reaction_count || 0,
                 comments: post.comments || post.comments_count || post.comment_count || 0,
@@ -421,17 +441,7 @@ const searchPosts = async (query, limit = FB_DEFAULT_LIMIT, options = {}) => {
                 // Invalid date, skip
             }
 
-            // Extract media URLs
-            const media = [];
-            if (post.images && Array.isArray(post.images)) {
-                media.push(...post.images);
-            }
-            if (post.video) {
-                media.push(post.video);
-            }
-            if (post.image) {
-                media.push(post.image);
-            }
+            const media = extractPostMedia(post);
 
             // Build author name with multiple fallbacks
             const authorName =

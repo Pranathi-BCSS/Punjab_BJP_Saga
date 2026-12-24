@@ -14,6 +14,7 @@ import { cn } from '../../lib/utils';
 import { getGrievanceSentiment, getGrievanceStance, needsReview } from '../../lib/sentiment';
 import { useAuth } from '../../contexts/AuthContext';
 import { canManageRestrictedGrievanceUi } from '../../lib/grievanceUiPermissions';
+import { orderMediaLinks } from '../../lib/mediaOrder';
 import api from '../../lib/api';
 import { toast } from 'sonner';
 const GlobeIcon = ({ className }) => (
@@ -500,7 +501,7 @@ const buildMediaCandidates = (item, getProxiedMediaUrl, preferPoster = false) =>
 
     const seen = new Set();
     const out = [];
-    for (const u of [...raw, ...proxied]) {
+    for (const u of orderMediaLinks(raw, proxied)) {
         if (!u || seen.has(u)) continue;
         seen.add(u);
         out.push(u);
@@ -575,7 +576,7 @@ const VideoThumbnail = ({ item, getProxiedMediaUrl, className = '', grievance })
         const proxied = typeof getProxiedMediaUrl === 'function'
             ? raw.map(u => getProxiedMediaUrl(u)).filter(Boolean) : [];
         const seen = new Set();
-        return [...raw, ...proxied].filter(u => { if (!u || seen.has(u)) return false; seen.add(u); return true; });
+        return orderMediaLinks(raw, proxied).filter(u => { if (!u || seen.has(u)) return false; seen.add(u); return true; });
     }, [item, getProxiedMediaUrl, grievance]);
 
     const [imgIdx, setImgIdx] = useState(0);
@@ -677,7 +678,7 @@ const RobustVideo = ({ item, getProxiedMediaUrl, className = '', onPlay }) => {
             : [];
         const seen = new Set();
         const out = [];
-        for (const u of [...raw, ...proxied]) {
+        for (const u of orderMediaLinks(raw, proxied)) {
             if (!u || seen.has(u)) continue;
             seen.add(u);
             out.push(u);

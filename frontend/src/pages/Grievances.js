@@ -51,6 +51,7 @@ import { RssNewsCard } from '../components/grievances/RssNewsCard';
 import { YouTubeLiveTab } from '../components/grievances/YouTubeLiveTab';
 import { useRbac } from '../contexts/RbacContext';
 import { canManageRestrictedGrievanceUi } from '../lib/grievanceUiPermissions';
+import { orderMediaLinks } from '../lib/mediaOrder';
 //added
 
 const EMPTY_SENTIMENT_LEADERS = {
@@ -107,7 +108,7 @@ const RobustVideoPlayer = ({ selectedMedia, selectedGrievance, getProxiedMediaUr
         ].filter(u => typeof u === 'string' && u.length > 0);
         const proxied = raw.map(u => getProxiedMediaUrl(u)).filter(Boolean);
         const seen = new Set();
-        return [...raw, ...proxied].filter(u => { if (!u || seen.has(u)) return false; seen.add(u); return true; });
+        return orderMediaLinks(raw, proxied).filter(u => { if (!u || seen.has(u)) return false; seen.add(u); return true; });
     }, [selectedMedia, selectedGrievance, getProxiedMediaUrl, videoRefreshUrl]);
 
     const [urlIdx, setUrlIdx] = React.useState(0);
@@ -3868,8 +3869,8 @@ const Grievances = () => {
                                                     : [];
                                                 const proxiedPosters = rawPosters.map((u) => getProxiedMediaUrl(u)).filter(Boolean);
                                                 const proxiedVideos = rawVideos.map((u) => getProxiedMediaUrl(u)).filter(Boolean);
-                                                const posterAll = [...new Set([...rawPosters, ...proxiedPosters])];
-                                                const videoAll = [...new Set([...rawVideos, ...proxiedVideos])];
+                                                const posterAll = orderMediaLinks(rawPosters, proxiedPosters);
+                                                const videoAll = orderMediaLinks(rawVideos, proxiedVideos);
                                                 return (
                                                 <div key={i} className="aspect-video rounded-lg overflow-hidden bg-slate-100 cursor-pointer border relative flex items-center justify-center group"
                                                     onClick={() => {
