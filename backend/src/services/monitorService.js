@@ -1832,6 +1832,12 @@ const retryPendingAnalyses = async ({ limit = 25 } = {}) => {
 
 const performFullAnalysis = async (content, settings, keywords, options = {}) => {
   try {
+    // Fetch now, label by hand later: no verdict and no alert yet, and the retry job leaves it alone.
+    if (process.env.FETCH_ONLY === 'true') {
+      await Content.updateOne({ id: content.id }, { $set: { analysis_status: 'failed', analysis_error: 'awaiting hand review' } });
+      return null;
+    }
+
     //console.log(`[Analysis] Analyzing content ${content.content_id}...`);
     const textToAnalyze = (content.text || '') + ' ' + (content.scraped_content || '');
     //console.log(`[Analysis] Text sample: ${textToAnalyze.substring(0, 50)}...`);

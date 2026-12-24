@@ -21,6 +21,7 @@ const { generateComplaintCode } = require('./complaintCodeService');
 const { syncLegacyFieldsFromWorkflow } = require('./grievanceWorkflowService');
 const { analyzeContent, isAnalysisComplete } = require('./analysisService');
 const { transcribeVideoUrl } = require('./videoTranscriptionService');
+const { currentManualAnswer } = require('./llmProvider');
 const { classifyLocation } = require('./locationClassifierService');
 const { locateDistrict } = require('./districtLocator');
 const { hasStateSignal } = require('../utils/stateSignal');
@@ -410,6 +411,12 @@ const analyzeGrievanceContent = async (grievanceId, text, platform) => {
     try {
         if (!text || !text.trim()) return;
 
+        // Fetch now, label by hand later: no verdict, and the retry job leaves it alone.
+        if (process.env.FETCH_ONLY === 'true') {
+            await Grievance.updateOne({ id: grievanceId }, { $set: { analysis_status: 'failed', analysis_error: 'awaiting hand review' } });
+            return;
+        }
+
         let analysisText = text;
         let videoTranscriptSaved = null;
         // Pull author + tagged keyword so the target-aware political pipeline
@@ -431,7 +438,7 @@ const analyzeGrievanceContent = async (grievanceId, text, platform) => {
             const videoItems = (grievanceDoc?.content?.media || [])
                 .filter(m => m.type === 'video' || m.type === 'animated_gif')
                 .slice(0, 3);
-            if (videoItems.length > 0) {
+            if (videoItems.length > 0 && !currentManualAnswer()) {
                 const parts = [];
                 for (const item of videoItems) {
                     const url = item.s3_url || item.video_url || item.url;
@@ -1383,13 +1390,18 @@ const upsertXGrievancesForSource = async (source, startDate = null, endDate = nu
 
         syncLegacyFieldsFromWorkflow(grievance, 'received');
 
-        await grievance.save();
+        try {
+            await grievance.save();
+        } catch (err) {
+            if (err && err.code === 11000) continue; // another account's search saved this post a moment ago
+            throw err;
+        }
         // Sequential analysis: complete before moving to next grievance
         await analyzeFn(grievance.id, preparedMention.text, 'x');
         // Extract and persist location from text
         await extractAndSaveLocation(grievance.id, preparedMention.text, preparedMention.author, { tagged_account: source.handle });
         // Stagger delay to reduce model load
-        if (mentions.length > 1) await new Promise(r => setTimeout(r, 2000));
+        if (mentions.length > 1 && process.env.FETCH_ONLY !== 'true') await new Promise(r => setTimeout(r, 2000));
         newCount += 1;
     }
 

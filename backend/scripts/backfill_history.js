@@ -16,6 +16,7 @@
  *   npm run backfill:history                           all four parts
  *   npm run backfill:history -- --only mentions,alerts
  *   npm run backfill:history -- --since 2026-12-20 --limit 2     small test: 2 accounts / keywords
+ *   npm run backfill:history -- --fetch-only           save without the model; posts wait, hidden, for hand review
  *   --top 12 (mentions)  --top-alerts 12 (per account)  --top-keywords 3
  */
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
@@ -31,6 +32,8 @@ const ONLY = arg('only', 'all') === 'all' ? PARTS : arg('only').split(',').map((
 const TOP = Number(arg('top', 12));
 const TOP_ALERTS = Number(arg('top-alerts', 12));
 const TOP_KEYWORDS = Number(arg('top-keywords', 3));
+// Read by grievanceService and monitorService, so every save path skips the model.
+if (process.argv.includes('--fetch-only')) process.env.FETCH_ONLY = 'true';
 const LIMIT = Number(arg('limit', 0));
 const DAY = 24 * 60 * 60 * 1000;
 const SINCE = new Date(arg('since', new Date(Date.now() - 61 * DAY).toISOString().slice(0, 10)));
@@ -155,7 +158,7 @@ async function main() {
         await new Promise((r) => setTimeout(r, 2000)); // the search sometimes answers 502/429; one more try
         return xService.searchTweetsPaged(full, opts);
     };
-    const count = async () => ({ mentions: await Grievance.countDocuments({ is_active: true }), alerts: await Alert.countDocuments({}) });
+    const count = async () => ({ mentions: await Grievance.countDocuments({ is_active: true }), posts: await Content.countDocuments({}), alerts: await Alert.countDocuments({}) });
     const before = await count();
 
     // A keyword like "Mann government" also finds praise of the government. Hidden, not deleted.
@@ -216,7 +219,9 @@ async function main() {
     }
 
     const after = await count();
-    say(`Done. Mentions ${before.mentions} -> ${after.mentions}, alerts ${before.alerts} -> ${after.alerts}`);
+    say(`Done. Mentions ${before.mentions} -> ${after.mentions}, monitored posts ${before.posts} -> ${after.posts}, alerts ${before.alerts} -> ${after.alerts}`);
+    const waiting = { analysis_error: 'awaiting hand review' };
+    say(`Waiting for hand review: ${await Grievance.countDocuments(waiting)} mentions, ${await Content.countDocuments(waiting)} monitored posts`);
 }
 
 module.exports = { windowsOf, topPosts };
