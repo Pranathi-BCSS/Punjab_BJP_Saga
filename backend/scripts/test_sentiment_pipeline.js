@@ -530,6 +530,37 @@ const run = async (text, { author = '', keyword = '', platform = 'x' } = {}, stu
             r.validation.warnings.includes('sentiment_disagreement'), true);
     }
 
+    console.log('\n=== 14. A leader reported as ATTACKING is not the one being criticised ===');
+    {
+        const mannNegative = (extra = {}) => ({
+            candidate_actors: [{ text: 'Bhagwant Mann' }], candidate_subjects: [],
+            sentiment_target: { text: 'Bhagwant Mann' }, target_tone: 'negative', generic_sentiment: 'negative',
+            reasoning: 'A sharp attack.', emotion: 'anger', language_detected: 'english', ...extra,
+        });
+        const stanceOf = async (text, extra) => (await run(text, {}, mannNegative(extra))).verdict.stance;
+        check('Mann attacks the BJP → against the client', await stanceOf('CM Bhagwant Mann launches sharp attack on BJP over Punjab funds'), 'anti_target');
+        check('Mann attacks the Akalis (partner) → neutral', await stanceOf('ਭਗਵੰਤ ਮਾਨ ਨੇ ਅਕਾਲੀਆਂ ’ਤੇ ਵਿੰਨ੍ਹਿਆ ਨਿਸ਼ਾਨਾ, ਅਕਾਲੀ ਦਲ ਨੂੰ ਘੇਰਿਆ', { criticised: [{ text: 'Akali Dal' }] }), 'neutral');
+        check('Mann attacks Congress → an attack on an opponent', await stanceOf('Bhagwant Mann slams Congress in Punjab', { criticised: [{ text: 'Congress' }] }), 'pro_target_indirect');
+        check('Hindi: Mann attacks the BJP → against the client', await stanceOf('भगवंत मान ने पंजाब में भाजपा पर साधा निशाना'), 'anti_target');
+        check('nobody placed as attacked → neutral', await stanceOf('Bhagwant Mann hits out at critics in Punjab'), 'neutral');
+        check('Mann attacked BY others is still an attack on Mann', await stanceOf('Bhagwant Mann attacked by BJP over Punjab drugs'), 'pro_target_indirect');
+        check('others attacking Mann are untouched', await stanceOf('BJP slams Bhagwant Mann over Punjab law and order'), 'pro_target_indirect');
+        check('Punjabi: BJP attacks Mann is untouched', await stanceOf('ਭਾਜਪਾ ਨੇ ਪੰਜਾਬ ਵਿੱਚ ਭਗਵੰਤ ਮਾਨ ’ਤੇ ਨਿਸ਼ਾਨਾ ਸਾਧਿਆ'), 'pro_target_indirect');
+        check('the absence OF Mann exposes … is still about Mann', await stanceOf('Meeting in the absence of Bhagwant Mann exposes Punjab remote control'), 'pro_target_indirect');
+        check('ने बरसाई लाठियाँ (baton charge) is criticism of Mann', await stanceOf('पंजाब में छात्रों पर भगवंत मान ने बरसाई लाठियाँ'), 'pro_target_indirect');
+        check('plain criticism of Mann is untouched', await stanceOf('Bhagwant Mann has failed Punjab farmers'), 'pro_target_indirect');
+    }
+
+    console.log('\n=== 15. Good mood with both camps named and no clear target tone ===');
+    {
+        const { verdict } = await run('BJP workers join Aam Aadmi Party in Punjab, warm welcome by Bhagwant Mann', {}, {
+            candidate_actors: [{ text: 'BJP' }, { text: 'Aam Aadmi Party' }], candidate_subjects: [],
+            sentiment_target: { text: 'BJP' }, target_tone: 'neutral', generic_sentiment: 'positive',
+            reasoning: 'Workers change party.', emotion: 'joy', language_detected: 'english',
+        });
+        check('a welcome into the AAP is not praise of the BJP', verdict.stance, 'neutral');
+    }
+
     console.log(`\n================  ${pass} passed, ${fail} failed  ================\n`);
     process.exit(fail ? 1 : 0);
 })().catch((err) => {

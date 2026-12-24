@@ -112,7 +112,7 @@ const analyzeToxicity = async (text) => {
                 hits.unshift({ label: 'possible_toxicity', probability: score });
             }
         } catch (_) {
-            log(`Multilingual fallback failed: ${_.message}`);
+            console.warn(`[aiAnalysis] Multilingual fallback failed: ${_.message}`);
         }
     }
 

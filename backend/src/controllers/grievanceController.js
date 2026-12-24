@@ -76,8 +76,9 @@ const LEADERSHIP_FILTER_ALIASES = {
     dks: PRIMARY_TARGET_KEY,
 };
 
-// 15 (10 Dec 2026): room for the 10 focus leaders on X and Facebook.
-const MAX_SOURCES_PER_PLATFORM = 15;
+// 35 (24 Dec 2026): room for BJP, AAP, SAD and Congress accounts on X.
+// Each account is one paid call per fetch cycle.
+const MAX_SOURCES_PER_PLATFORM = 35;
 const TWILIO_ACK_XML = '<?xml version="1.0" encoding="UTF-8"?><Response></Response>';
 
 const invalidateGrievanceCaches = async () => {
@@ -449,24 +450,11 @@ const buildListQuery = (params = {}, options = {}) => {
         addOrClause(query, searchOr);
     }
 
-    // ─── BSK relevance filter ────────────────────────────────────────────
-    // Mentions feed should only show content actually about the focus
-    // leadership the client monitors (CM Bhagwant Mann, the AAP Punjab leadership, the Aam Aadmi Party). We enforce this at
-    // query time so anything ingested by legacy paths (keyword sweeps, manual
-    // imports, WhatsApp) is filtered out unless it mentions a hard BSK
-    // token. Pass `bsk_only=false` explicitly to opt out (admin / audit).
-    const hasLocationOrTopic = !!(
-        params.leader_seat ||
-        params.location ||
-        params.location_city ||
-        params.location_district ||
-        params.location_constituency ||
-        params.topic ||
-        params.grievance_type ||
-        params.category ||
-        params.analysis_category
-    );
-    const bskOnly = String(params.bsk_only ?? (hasLocationOrTopic ? 'false' : 'true')).toLowerCase() !== 'false';
+    // Leadership gate: keep only posts naming the watched Chief Minister or his
+    // party. OFF unless asked for (?bsk_only=true), the same as the stats below:
+    // with the BJP as client a post about Bittu, Bajwa or the Akali Dal belongs
+    // in the feed too, and the list must hold the same posts the counts do.
+    const bskOnly = String(params.bsk_only ?? 'false').toLowerCase() === 'true';
     if (bskOnly) {
         const { HARD_BSK_TOKENS } = require('../services/bskRelevanceFilterService');
         // Build one combined case-insensitive regex from the hard tokens.

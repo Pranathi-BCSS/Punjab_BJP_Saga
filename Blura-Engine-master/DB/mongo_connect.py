@@ -27,9 +27,9 @@ if not DB_NAME:
     try:
         rest = MONGODB_URI.split('://', 1)[-1]
         path_part = rest.split('/', 1)[1] if '/' in rest else ''
-        DB_NAME = path_part.split('?')[0] or 'punjab-government'
+        DB_NAME = path_part.split('?')[0] or 'punjab_bjp_saga'
     except Exception:
-        DB_NAME = 'punjab-government'
+        DB_NAME = 'punjab_bjp_saga'
 
 _client = None
 

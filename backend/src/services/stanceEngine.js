@@ -247,7 +247,13 @@ const compute = ({
     const rawTone = raw_sentiment === 'positive' || raw_sentiment === 'negative' ? raw_sentiment : null;
     // 'moderate' is the retired name of 'neutral'.
     const targetTone = generic_sentiment === 'moderate' ? 'neutral' : generic_sentiment;
-    const tone = targetTone === 'neutral' && rawTone ? rawTone : targetTone;
+    // Not when BOTH camps are named and the target tone was read as neutral: the
+    // post's good mood then belongs to one of them and nothing says which ("BJP
+    // workers join AAP, warm welcome" is not praise of the BJP).
+    const campsNamed = new Set([...resolvedActors, resolvedTarget, ...((ctx && ctx.mentioned_entities) || [])]
+        .map((r) => alignmentOf(r)).filter((a) => a === 'ally' || a === 'opposition'));
+    const moodIsAmbiguous = rawTone === 'positive' && resolvedTarget && campsNamed.size === 2;
+    const tone = targetTone === 'neutral' && rawTone && !moodIsAmbiguous ? rawTone : targetTone;
     // A civic complaint names no target, so its raw tone is the only signal.
     const civicTone = rawTone || tone;
 

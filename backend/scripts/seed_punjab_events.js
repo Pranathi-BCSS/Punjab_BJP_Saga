@@ -7,7 +7,7 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 
 const MONGODB_URI = process.env.MONGODB_URI;
-const DB_NAME = process.env.DB_NAME || 'punjab-government';
+const DB_NAME = process.env.DB_NAME || 'punjab_bjp_saga';
 
 if (!MONGODB_URI) {
   console.error('❌  MONGODB_URI not set in .env');

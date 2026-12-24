@@ -84,7 +84,7 @@ variables beat all of them):
 | Variable | Used for | Default |
 | --- | --- | --- |
 | `MONGODB_URI` | MongoDB connection | `mongodb://localhost:27017` |
-| `DB_NAME` | database name | the URI's path, else `punjab-government` |
+| `DB_NAME` | database name | the URI's path, else `punjab_bjp_saga` |
 | `COHERE_API_KEY` | English translation + LLM sentiment (optional) | unset → heuristic sentiment, no translation |
 | `OLLAMA_URL` / `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS` | `test_sentiment_timing.py` only | `http://localhost:11434`, `qwen2.5:7b`, `45000` |
 

@@ -612,6 +612,14 @@ const keywordTokenMatches = (text, handle, keywordPhrase) => {
     return tokens.some((t) => haystack.includes(t));
 };
 
+/** True if EVERY significant word of a multi-word keyword is in the text, in any order ("Punjab extortion"). */
+const allKeywordTokensMatch = (text, keywordPhrase) => {
+    const tokens = significantTokens(keywordPhrase);
+    if (tokens.length < 2) return false;
+    const haystack = String(text || '').toLowerCase().normalize('NFKC');
+    return tokens.every((t) => haystack.includes(t));
+};
+
 /**
  * True if the deterministic political entity scan recognises anyone in the
  * roster (ally or opposition) in the text.
@@ -877,6 +885,39 @@ const formatDateForSearch = (dateStr) => {
 };
 
 /**
+ * X search can be switched off on the BluGate subscription (401 "endpoint is
+ * disabled") while reading one account's posts still works. Tracked accounts
+ * then fall back to their own latest posts, so they are not silently empty.
+ */
+const isEndpointDisabled = (error) => [401, 403].includes(error?.response?.status)
+    && /disabled|not subscribed/i.test(JSON.stringify(error.response.data || ''));
+const OWN_POSTS_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const xUserIds = new Map();
+// While X search is known to be off, do not spend a failing call per account; try again every hour.
+const SEARCH_RECHECK_MS = 60 * 60 * 1000;
+let searchDisabledUntil = 0;
+let searchDisabledLogged = false;
+const warnXSearch = (error) => {
+    if (isEndpointDisabled(error)) {
+        searchDisabledUntil = Date.now() + SEARCH_RECHECK_MS;
+        if (searchDisabledLogged) return;
+        searchDisabledLogged = true;
+        console.warn('[Grievance] X search is disabled for this BluGate subscription: keyword search on X returns nothing, tracked accounts use their own posts.');
+        return;
+    }
+    console.warn(`[Grievance] X search failed: ${error?.response?.status || error?.message}`);
+};
+const fetchOwnPosts = async (cleanHandle, count) => {
+    const key = cleanHandle.toLowerCase();
+    if (!xUserIds.has(key)) {
+        const profile = await fetchUserProfile(cleanHandle);
+        if (!profile?.id) return null;
+        xUserIds.set(key, String(profile.id));
+    }
+    return rapidApiGet('/user-tweets', { user: xUserIds.get(key), count: Math.min(40, count) });
+};
+
+/**
  * Search for tweets mentioning a specific account using the search endpoint
  * @param {string} handle - Twitter handle to search mentions for
  * @param {number} limit - Maximum number of tweets to fetch
@@ -916,12 +957,25 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
             }
         }
 
-        const response = await rapidApiGet('/search', {
-            query: searchQuery,
-            type: 'Latest',
-            count: adjustedLimit,
-            ...(opts.cursor ? { cursor: opts.cursor } : {})
-        });
+        let response;
+        let ownPosts = !exactQuery && Date.now() < searchDisabledUntil;
+        if (!ownPosts) try {
+            response = await rapidApiGet('/search', {
+                query: searchQuery,
+                type: 'Latest',
+                count: adjustedLimit,
+                ...(opts.cursor ? { cursor: opts.cursor } : {})
+            });
+        } catch (error) {
+            // An exact-window backfill must not be answered with other posts.
+            if (exactQuery || !isEndpointDisabled(error)) throw error;
+            warnXSearch(error);
+            ownPosts = true;
+        }
+        if (ownPosts) {
+            response = await fetchOwnPosts(cleanHandle, adjustedLimit);
+            if (!response) return [];
+        }
 
 
         // Log raw response structure for debugging
@@ -932,10 +986,11 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
         const instructions = response.data?.result?.timeline?.instructions ||
             response.data?.timeline?.instructions ||
             response.data?.data?.search_by_raw_query?.search_timeline?.timeline?.instructions ||
+            response.data?.data?.user?.result?.timeline_response?.timeline?.instructions ||
             [];
 
         const timelineEntries = instructions.find(i => i.type === 'TimelineAddEntries')?.entries ||
-            instructions[0]?.entries ||
+            instructions.find(i => i.entries?.length)?.entries ||
             [];
 
 
@@ -978,7 +1033,12 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
             );
             const textContainsMention = legacy.full_text?.toLowerCase().includes(`@${cleanHandle.toLowerCase()}`);
 
-            if (!isMentioned && !textContainsMention) {
+            if (ownPosts) {
+                // Their own words only (no plain reposts), and nothing old.
+                const posted = new Date(legacy.created_at).getTime();
+                if (legacy.retweeted_status_result) continue;
+                if (!startDate && !(Date.now() - posted <= OWN_POSTS_MAX_AGE_MS)) continue;
+            } else if (!isMentioned && !textContainsMention) {
                 continue;
             }
 
@@ -1091,8 +1151,7 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
         tweets.pageEntries = timelineEntries.filter((e) => !/^cursor-/i.test(String(e?.entryId || ''))).length;
         return tweets;
     } catch (error) {
-        if (error.response) {
-        }
+        warnXSearch(error);
         return [];
     }
 };
@@ -1798,11 +1857,12 @@ const generateKeywordVariants = (keyword) => {
     // Strip leading @ or # to get the base term
     const base = raw.replace(/^[@#]+/, '').trim();
     if (!base) return [];
-    const variants = new Set();
-    variants.add(`@${base}`);       // as handle/mention
-    variants.add(`#${base}`);       // as hashtag
-    variants.add(base);             // as plain text
-    return [...variants];
+    // Every variant is a paid search on each platform, so only forms people
+    // write: a phrase cannot be a handle or a hashtag, and a handle or hashtag
+    // keyword is searched as typed and as plain text.
+    if (/\s/.test(base)) return [base];
+    if (/^[@#]/.test(raw)) return [`${raw[0]}${base}`, base];
+    return [`#${base}`, base];
 };
 
 /**
@@ -1889,7 +1949,7 @@ const searchXByKeyword = async (query, limit = 50) => {
         }
         return tweets;
     } catch (error) {
-        console.error(`[X-KeywordSearch] Failed for "${query}": ${error.message}`);
+        warnXSearch(error);
         return [];
     }
 };
@@ -1905,7 +1965,7 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
     // callers that have already judged relevance themselves (monitored-profile
     // alerts no longer flow into Mentions, so no caller sets it today).
     const keywords = options.skipKeywordGate ? null : await getActiveKeywordsCached();
-    if (!options.skipKeywordGate && !textMatchesAnyKeyword(post.text, keywords)) {
+    if (!options.skipKeywordGate && !textMatchesAnyKeyword(post.text, keywords) && !allKeywordTokensMatch(post.text, taggedKeyword)) {
         console.log(`[createGrievanceFromPost] Skipping ${post.tweet_id}: no keyword match in "${String(post.text).substring(0, 80)}..."`);
         return null;
     }
@@ -2078,6 +2138,7 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
  * @param {object}  [opts]
  * @param {string[]} [opts.only]  - run ONLY these keywords (case-insensitive)
  * @param {string[]} [opts.first] - run these keywords before the rest
+ * @param {{startDate: string, endDate: string}} [opts.dateRange] - Facebook only: posts of these days
  */
 const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
     try {
@@ -2146,7 +2207,7 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
                     for (const variant of variants) {
                         try {
                             console.log(`[KeywordFetch][FB] Searching: "${variant}"`);
-                            const fbPosts = await rapidApiFacebookService.searchPosts(variant);
+                            const fbPosts = await rapidApiFacebookService.searchPosts(variant, undefined, opts.dateRange || {});
                             console.log(`[KeywordFetch][FB] Found ${fbPosts.length} for "${variant}"`);
 
                             for (const fbPost of fbPosts) {
@@ -2405,6 +2466,8 @@ module.exports = {
     passesKeywordGate,
     significantTokens,
     keywordTokenMatches,
+    allKeywordTokensMatch,
+    generateKeywordVariants,
     getActiveKeywordsCached,
     __private: {
         archiveMentionMediaForStorage,

@@ -8,7 +8,7 @@
  * department or the AAP government are material for the client):
  *
  *   1. Tracked accounts (Grievances → Sources) — posts that TAG or MENTION
- *      these are fetched. 15 per platform (the app's cap). Added the same way
+ *      these are fetched. 35 per platform (the app's cap). Added the same way
  *      the UI adds them: X handles are looked up through BluGate for the user
  *      id / name / avatar; Facebook pages are resolved to their numeric page id.
  *   2. Tracking keywords (Grievances → Tracking Keywords, also listed on the
@@ -19,7 +19,7 @@
  *      `kind` handle / hashtag / keyword.
  *
  * Idempotent: existing accounts and keywords are left as they are (an inactive
- * keyword is re-activated). Nothing is deleted.
+ * keyword is re-activated; a seeded keyword no longer in the file is switched off; a seeded account's Party/Government label is corrected). Nothing is deleted.
  *
  *   node scripts/seed_grievance_tracking.js --dry-run   show the plan, write nothing
  *   node scripts/seed_grievance_tracking.js             seed accounts + keywords
@@ -36,12 +36,15 @@ const GrievanceSource = require('../src/models/GrievanceSource');
 const DRY = process.argv.includes('--dry-run');
 const ONLY_KW = process.argv.includes('--keywords-only');
 const ONLY_SRC = process.argv.includes('--sources-only');
-const MAX_SOURCES_PER_PLATFORM = 15; // mirrors grievanceController
+const MAX_SOURCES_PER_PLATFORM = 35; // mirrors grievanceController
+// Only office-holders of the state government are 'Government'; every party account is 'Party'.
+const departmentOf = (designation) => (/^(chief minister|minister,|cabinet minister|department|punjab police|director general)|; cabinet minister/i
+    .test(designation || '') ? 'Government' : 'Party');
 
 /* ─── 1. Tracked accounts ───────────────────────────────────────────
  * Read from src/data/punjab_tracking_sources.json — an array of
  * { platform: 'x' | 'facebook', handle, display_name, designation } rows
- * (designation 'Party' ⇒ department 'Party', anything else ⇒ 'Government').
+ * (department 'Government' for state office-holders, 'Party' for the rest).
  * People tag these accounts when they praise, attack or complain to the AAP
  * Chief Minister, AAP Punjab, the state government's departments and Punjab
  * Police, and to the BJP / SAD / Congress Punjab leadership.
@@ -74,7 +77,7 @@ const languageOf = (kw) => {
 const escapeRx = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 async function seedKeywords() {
-    const out = { added: 0, reactivated: 0, kept: 0 };
+    const out = { added: 0, reactivated: 0, kept: 0, switched_off: 0 };
     const seen = new Set();
     for (const raw of ACTIVE_KEYWORDS) {
         const keyword = String(raw).trim();
@@ -114,6 +117,14 @@ async function seedKeywords() {
             });
         }
     }
+    // Seeded terms that left the active set are switched off, never deleted; keywords added in the UI are not touched.
+    const stale = (await Keyword.find({ owner_user_id: 'system_seed', is_active: true, constituency: null }))
+        .filter((k) => !seen.has(`${k.kind}:${String(k.keyword).toLowerCase()}`));
+    for (const k of stale) {
+        out.switched_off += 1;
+        console.log(`  SWITCH OFF ${String(k.kind).padEnd(8)} ${k.keyword}`);
+        if (!DRY) { k.is_active = false; await k.save(); }
+    }
     return out;
 }
 
@@ -132,7 +143,19 @@ async function seedSources() {
                 { display_name: s.display_name },
             ],
         });
-        if (existing) { out.kept += 1; console.log(`  KEEP   ${s.platform.padEnd(8)} ${s.handle}`); continue; }
+        if (existing) {
+            out.kept += 1;
+            const department = departmentOf(s.designation);
+            const relabel = existing.created_by === 'system_seed' && existing.department !== department;
+            console.log(`  KEEP   ${s.platform.padEnd(8)} ${s.handle}${relabel ? ` (label ${existing.department} → ${department})` : ''}`);
+            // A numeric page id in the file is the verified page: replace a look-alike page seeded earlier.
+            const wrongPage = existing.created_by === 'system_seed' && s.platform === 'facebook' && /^\d+$/.test(clean) && existing.handle !== clean;
+            if (wrongPage) console.log(`         page id ${existing.handle} → ${clean}`);
+            if ((relabel || wrongPage) && !DRY) {
+                await GrievanceSource.updateOne({ _id: existing._id }, { $set: { department, ...(wrongPage ? { handle: clean, is_verified: true } : {}) } });
+            }
+            continue;
+        }
 
         const count = await GrievanceSource.countDocuments({ platform: s.platform });
         if (count >= MAX_SOURCES_PER_PLATFORM) {
@@ -170,7 +193,7 @@ async function seedSources() {
                 profile_image_url: profile?.profileImageUrl || profile?.image,
                 x_user_id: s.platform === 'x' ? profile?.id : undefined,
                 is_verified: profile?.isVerified || profile?.is_verified || false,
-                department: s.designation === 'Party' ? 'Party' : 'Government',
+                department: departmentOf(s.designation),
                 designation: s.designation,
                 platform: s.platform,
                 created_by: 'system_seed',
@@ -193,7 +216,7 @@ async function seedSources() {
     if (!ONLY_SRC) {
         console.log('Tracking keywords:');
         const k = await seedKeywords();
-        console.log(`  → added ${k.added}, re-activated ${k.reactivated}, already there ${k.kept}\n`);
+        console.log(`  → added ${k.added}, re-activated ${k.reactivated}, already there ${k.kept}, switched off ${k.switched_off}\n`);
     }
     console.log(DRY ? 'Dry run — nothing written.' : 'Done. The Mentions auto-fetch picks these up on its next run (every 10–30 min).');
     await mongoose.disconnect();

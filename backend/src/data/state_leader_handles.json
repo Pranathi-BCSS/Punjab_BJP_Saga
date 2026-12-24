@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "purpose": "Official social-media accounts of Punjab leaders, parties and government bodies for the Punjab Government monitoring app. Merged into politicalData.js / politicalEntities.js so the sentiment pipeline recognises a leader when a post names the handle and when the leader/party is the AUTHOR. The client is the Government of Punjab led by Chief Minister Bhagwant Mann (Aam Aadmi Party): aap accounts and AAP national leaders are OWN voice; there are no coalition allies in Punjab; inc, sad, bjp, bsp and the Panthic parties are opposition (SAD re-joined the NDA and allied with the BJP for the 2027 polls on 24 Nov 2026). Former AAP figures who merged with / defected to the BJP in 2026 (Raghav Chadha, Sandeep Pathak, Harbhajan Singh, Vikramjit Singh Sahney) are opposition voices. NOTE: buildVoiceSets treats every `government` entry as owned - governor-punjab and ceo-punjab are constitutional / neutral offices and should be overridden to neutral in voice_registry.json.",
+  "purpose": "Official social-media accounts of Punjab leaders, parties and government bodies for the BJP Punjab monitoring app. Merged into politicalData.js / politicalEntities.js so the sentiment pipeline recognises a leader when a post names the handle and when the leader/party is the AUTHOR. The client is the BJP (Punjab), in opposition in the state: bjp accounts are OWN voice; the SAD is the NDA partner (informational); aap accounts, AAP national leaders and the Government of Punjab handles are opposition, as are inc, bsp and the Panthic parties. Former AAP figures who merged with the BJP in 2026 (Raghav Chadha, Sandeep Pathak, Harbhajan Singh, Vikramjit Singh Sahney) are own voices. governor-punjab and ceo-punjab are constitutional / neutral.",
   "researched": "2026-12-22. Every X handle read directly via api.fxtwitter.com (public profile JSON: name, bio, followers, verification type); repeated \"User not found\" answers were retried because the API intermittently returns spurious 404s. Office-holders cross-checked against Wikipedia (\"Mann ministry\", \"16th Punjab Assembly\", party pages) and news reports to 21 Dec 2026 (see state_leaders.json _meta). Facebook/Instagram/YouTube only where Wikidata, the verified X profile, or an official .gov.in site links them.",
   "status": "CONFIRMED = X government badge + matching bio, or bio naming the current office plus a large following consistent with the person; LIKELY = the profile's own bio names the person and a current/recent office, or the account is linked from a verified profile/official site/Wikidata. Accounts with tiny followings, empty bios, unrelated owners or outdated offices are left out (see not_found); leave a field absent rather than guess.",
   "keys": "people are keyed by the leader id in state_leaders.json; Lok Sabha MPs not curated elsewhere use 'mp-<seat>' and Rajya Sabha members 'rs-<name>'; parties by party id (aap, inc, sad, bjp, bsp); 'government' holds non-person official accounts. No Chief Minister's Office account could be verified (see not_found) - CM Bhagwant Mann's personal account is filed under bhagwant-mann.",
@@ -21,7 +21,7 @@
    "Simranjit Singh Mann: @SADAMRITSAR (1 follower, created Mar 2026, copies his bio) - possible impersonation, left out.",
    "Akali Dal (Waris Punjab De): @AkaliDalWPD has 11 followers - left out.",
    "Unrelated same-name accounts rejected: @Mohinderbhagat (1 follower), @BarinderGoyal (3), @Sanjeevarora_ (0), @sherrykalsi (5), @kuldeepdhaliwal (0), @PargatSingh_ (0), @amarsinghINC (a Madhya Pradesh youth worker).",
-   "No verified handles for: Speaker Kultar Singh Sandhwan, ministers Baljit Kaur, Dr Balbir Singh, Lal Chand Kataruchakk, Harbhajan Singh ETO, Gurmeet Singh Khudian, Mohinder Bhagat, Dr Ravjot Singh, Barinder Kumar Goyal, Hardeep Singh Mundian, Sanjeev Arora; AAP's Sherry Kalsi, Sant Balbir Singh Seechewal, Kuldeep Singh Dhaliwal, Budh Ram; MPs Malvinder Singh Kang, Sarabjeet Singh Khalsa, Dharamvira Gandhi, Sher Singh Ghubaya, Dr Amar Singh, Amritpal Singh; Rajya Sabha members Ashok Mittal and Rajinder Gupta; Kewal Singh Dhillon (BJP Punjab president), Aruna Chaudhary, Giani Harpreet Singh, Nachhatar Pal, the 2026 AAP defector MLAs, Lok Bhavan Punjab, AAP Punjab women/youth wings."
+   "No verified handles for: Speaker Kultar Singh Sandhwan, ministers Baljit Kaur, Dr Balbir Singh, Lal Chand Kataruchakk, Harbhajan Singh ETO, Gurmeet Singh Khudian, Mohinder Bhagat, Dr Ravjot Singh, Barinder Kumar Goyal, Hardeep Singh Mundian, Sanjeev Arora; AAP's Sherry Kalsi, Sant Balbir Singh Seechewal, Kuldeep Singh Dhaliwal, Budh Ram; MPs Malvinder Singh Kang, Sarabjeet Singh Khalsa, Dharamvira Gandhi, Sher Singh Ghubaya, Dr Amar Singh, Amritpal Singh; Rajya Sabha members Ashok Mittal and Rajinder Gupta; Aruna Chaudhary, Giani Harpreet Singh, Nachhatar Pal, the 2026 AAP defector MLAs, Lok Bhavan Punjab, AAP Punjab women/youth wings."
   ]
  },
  "people": {
@@ -465,6 +465,14 @@
     "status": "CONFIRMED",
     "source": "https://api.fxtwitter.com/kharge (read 2026-12-22); bio \"President, Indian National Congress | Leader of the Opposition, Rajya Sabha\"; 837,852 followers; X government badge"
    }
+  ],
+  "kewal-singh-dhillon": [
+   {
+    "platform": "x",
+    "handle": "KewalDhillonPB",
+    "status": "CONFIRMED",
+    "source": "X profile read through BluGate on 2026-12-24; name \"Kewal Singh Dhillon\", bio \"ਪ੍ਰਧਾਨ, ਪੰਜਾਬ ਭਾਜਪਾ / State President BJP Punjab\"; 3,673 followers; X verified"
+   }
   ]
  },
  "parties": {
@@ -522,6 +530,12 @@
     "status": "CONFIRMED",
     "source": "https://api.fxtwitter.com/BJP4India (read 2026-12-22); bio \"Bharatiya Janata Party, the world's largest political party ...\"; 23,002,037 followers; X verified",
     "note": "national account"
+   },
+   {
+    "platform": "facebook",
+    "handle": "BJP4Punjab",
+    "status": "CONFIRMED",
+    "source": "https://www.facebook.com/BJP4Punjab read through BluGate on 2026-12-24; page name \"BJP Punjab\", page id 100069090734735"
    }
   ],
   "bsp": [

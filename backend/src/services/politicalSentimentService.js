@@ -37,6 +37,7 @@
 const { chatJson } = require('./llmProvider');
 const { resolve: resolveEntities } = require('./entityResolver');
 const { compute: computeStance, isCoalitionPartner } = require('./stanceEngine');
+const { isReportedAttacker } = require('./reportedAttacker');
 const { fuse: fuseConfidence } = require('./confidenceGate');
 const {
     POLITICAL_ENTITIES,
@@ -470,7 +471,35 @@ const analyzePoliticalSentiment = async (text, politicalContext, options = {}) =
             const rawTarget = raw.sentiment_target && raw.sentiment_target.text
                 ? raw.sentiment_target
                 : null;
-            const resolvedTarget = rawTarget ? (resolveEntities([rawTarget], rctx)[0] || null) : null;
+            const extractedTarget = rawTarget ? (resolveEntities([rawTarget], rctx)[0] || null) : null;
+            const bothTones = [normalizeGeneric(raw.target_tone), normalizeGeneric(raw.generic_sentiment)];
+
+            /**
+             * A leader reported as ATTACKING someone ("Mann launches sharp attack
+             * on BJP") is not the one being criticised. The target moves to who
+             * the text says is criticised, else another named entity; with nobody
+             * else placed, the post takes no side.
+             */
+            const attackerIsTarget = Boolean(extractedTarget && extractedTarget.affiliation
+                && bothTones.includes('negative') && !bothTones.includes('positive')
+                && isReportedAttacker(text, extractedTarget));
+            const attackedEntity = attackerIsTarget ? (() => {
+                const partyOfKey = (r) => {
+                    const ent = r && r.key ? POLITICAL_ENTITIES[r.key] : null;
+                    return ent && ent.party ? String(ent.party).toLowerCase() : null;
+                };
+                const other = (r) => r && r.affiliation && r.canonical !== extractedTarget.canonical
+                    && (!partyOfKey(r) || partyOfKey(r) !== partyOfKey(extractedTarget));
+                const named = (Array.isArray(raw.criticised) ? raw.criticised : [])
+                    .map((x) => (typeof x === 'string' ? { text: x } : x)).filter((x) => x && x.text);
+                return resolveEntities(named, rctx).find(other)
+                    || resolvedActors.find(other)
+                    || (ctx.mentioned_entities || [])
+                        .map((e) => ({ key: e.key, canonical: e.canonical, affiliation: e.alignment, text: e.canonical, confidence: 0.8 }))
+                        .find(other)
+                    || null;
+            })() : null;
+            const resolvedTarget = attackedEntity || extractedTarget;
             if (resolvedTarget && resolvedTarget.affiliation) {
                 console.log(`[politicalSentiment] sentiment_target="${rawTarget.text}" → ${resolvedTarget.canonical} (${resolvedTarget.affiliation})`);
             }
@@ -507,6 +536,7 @@ const analyzePoliticalSentiment = async (text, politicalContext, options = {}) =
              * list wins. Nothing changes when the lists are absent or agree.
              */
             const toneTarget = (() => {
+                if (attackerIsTarget) return attackedEntity ? 'negative' : 'neutral';
                 if (!resolvedTarget) return targetTone;
                 const sameEntity = (r) => r && (
                     (r.key && r.key === resolvedTarget.key)
@@ -541,7 +571,9 @@ const analyzePoliticalSentiment = async (text, politicalContext, options = {}) =
                 resolvedTarget,
                 candidateSubjects,
                 generic_sentiment: toneTarget,
-                raw_sentiment: genericSentiment,
+                // An attacker with nobody placed as attacked: the post's own mood
+                // must not fall back onto the attacker.
+                raw_sentiment: attackerIsTarget && !attackedEntity ? 'neutral' : genericSentiment,
                 ctx,
             });
 

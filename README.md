@@ -27,7 +27,7 @@ Everything Punjab-specific lives in the data and config files listed below.
 
    | Key | Notes |
    |---|---|
-   | `MONGODB_URI`, `DB_NAME="punjab-government"` | Punjab's own database. Never point this app at another deployment's database. |
+   | `MONGODB_URI`, `DB_NAME="punjab_bjp_saga"` | Punjab's own database. Never point this app at another deployment's database. |
    | `JWT_SECRET` | Long random string, unique to this deployment (required: the server no longer falls back to a built-in secret). |
    | `BLUGATE_API_KEY`, `BLUGATE_CLIENT_CODE` | Punjab's own BluGate credentials (ask the BluGate admin; suggested client code `PUNJAB_SAGA`). Until issued, keep `BLUGATE_FALLBACK_ENABLED=true` so calls use the direct provider keys (`RAPIDAPI_KEY`, `RAPIDAPI_FACEBOOK_KEY`, `YOUTUBE_API_KEY`). Once issued, set it to `false`. |
    | `OLLAMA_URL`, `OLLAMA_MODEL`, `PRIMARY_LLM_PROVIDER="ollama"` | The shared GPU server. `OLLAMA_CONCURRENCY` sets parallel requests. |

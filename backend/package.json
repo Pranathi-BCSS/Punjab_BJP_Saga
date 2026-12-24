@@ -1,7 +1,7 @@
 {
   "name": "punjab-saga-backend",
   "version": "1.0.0",
-  "description": "Punjab Political Watch backend — Government of Punjab (AAP) political monitoring",
+  "description": "Punjab Political Watch backend — BJP Punjab political monitoring",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
@@ -50,6 +50,7 @@
     "seed:keywords": "node scripts/seed_state_keywords_and_fetch.js",
     "seed:sources": "node scripts/seed_sources.js",
     "seed:tracking": "node scripts/seed_grievance_tracking.js",
+    "backfill:history": "node scripts/backfill_history.js",
     "backfill:alert-analysis": "node scripts/backfill_alert_analysis.js",
     "test:vertical": "node scripts/test_vertical_isolation.js",
     "test:vertical:db": "node scripts/test_vertical_isolation.js --db",

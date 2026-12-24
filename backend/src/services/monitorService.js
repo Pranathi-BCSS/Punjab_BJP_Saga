@@ -2283,7 +2283,7 @@ const startMonitoring = async () => {
         }
       }
 
-      if (rapidApiKey && Date.now() - lastMediaBackfillAt > MEDIA_BACKFILL_INTERVAL_MS) {
+      if (blugateClient.hasCredentials('twitter') && Date.now() - lastMediaBackfillAt > MEDIA_BACKFILL_INTERVAL_MS) {
         lastMediaBackfillAt = Date.now();
         await backfillRecentXMedia();
         // (Instagram S3 backfill removed — media is not archived to S3.)

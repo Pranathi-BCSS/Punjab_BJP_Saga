@@ -17,9 +17,9 @@
  * resolve). The previous period is the same length, immediately before.
  *
  * ── STANCE ───────────────────────────────────────────────────────────
- * The stored stance is relative to the GOVERNMENT. For a government-side
- * leader that is the stance toward them; for an opposition leader it is
- * inverted (an attack on them is pro-government but negative for them).
+ * The stored stance is relative to the CLIENT party. For one of its own
+ * leaders that is the stance toward them; for an opposing leader it is
+ * inverted (an attack on them is good for the client but negative for them).
  * Sentiment figures use PUBLIC voices only — our own, party, official,
  * opposition-party and media accounts publish; they are not opinion.
  *
@@ -38,6 +38,7 @@ const { POLITICAL_ENTITIES } = require('../config/politicalEntities');
 const AGENDA_THEMES = require('../config/agendaThemes');
 const { stateDistrictMap, districtAcMap } = require('../utils/geoPaths');
 const NEWS_WATCH = require('../config/newsWatch');
+const { inPower, ownerFor, districtOwner } = require('../config/actionOwners');
 
 /*
  * Extra names for matching HEADLINES only. Punjabi papers write "ਭਗਵੰਤ ਮਾਨ",
@@ -69,7 +70,7 @@ const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
 const PRO = new Set(['pro_target', 'pro_target_indirect']);
 const ANTI = new Set(['anti_target', 'anti_target_indirect']);
-/** Government-relative side of a post. */
+/** Client-relative side of a post. */
 const govSide = (d) => {
     const s = d.analysis?.political_stance;
     if (PRO.has(s)) return 'pro';
@@ -83,7 +84,7 @@ const net = (pro, anti) => (pro + anti ? Math.round(((pro - anti) / (pro + anti)
 const PLATFORM = { x: 'X', twitter: 'X', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', telegram: 'Telegram' };
 const platformName = (p) => PLATFORM[String(p || '').toLowerCase()] || (p ? String(p) : 'Other');
 
-/* The department that would answer criticism on each topic (suggested owner). */
+/* The department each topic belongs to; ownerFor() turns it into the client's own owner. */
 const TOPIC_OWNER = {
     Education: 'School Education department',
     'Pensions & Welfare': 'Finance and Social Welfare departments',
@@ -180,7 +181,9 @@ const voiceOf = (d, vProfile) => {
     let v = classifyVoice(handle, name);
     if (vProfile && v === 'organic') v = mhMatch.voiceOf(handle) || 'organic';
     if (v !== 'organic') return v;
-    const leader = rosterByKey(name) || rosterByKey(handle);
+    // "MLA Harpal Singh Cheema", "Dr. Balbir Singh": the page name carries a title.
+    const bare = name.replace(/^\s*((mla|mp|cm|dr|s|sardar|minister|adv|advocate|er|prof)\b\.?\s+)+/i, '');
+    const leader = rosterByKey(name) || rosterByKey(bare) || rosterByKey(handle);
     // Coalition partners (side 'ally' — the SAD) are neither the client's own
     // voice nor public opinion; they share the informational bucket.
     if (leader) return leader.side === 'opposition' ? 'opposition' : leader.side === 'ally' ? 'news' : 'owned';
@@ -415,6 +418,9 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         if (d._side === 'anti') return 'pro';
         return d._side;
     };
+
+    // A rival leader watched by an out-of-power client: criticism of them is ours to raise, not to answer.
+    const watchedRival = !inPower() && subject?.side === 'opposition';
 
     const cur = subject ? curAll.filter(subject.match) : curAll;
     const prev = subject ? prevAll.filter(subject.match) : prevAll;
@@ -682,7 +688,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
             spread: spreadOf(eng),
             action: critical ? 'Confirm each flagged post by hand (annex); report confirmed threats to the platform and, where credible, to police.'
                 : 'Confirm by hand; report the most-engaged confirmed posts to the platform.',
-            owner: critical ? 'Social media cell with police cyber cell' : 'Social media cell',
+            owner: critical && inPower() ? 'Social media cell with police cyber cell' : 'Social media cell',
             when: critical ? '24 hours' : 'This week',
             classifier: true,
             weight: (critical ? 3 : 2) * 1000 + list.length,
@@ -705,11 +711,13 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
                 + (concentrated ? `; ${top3} of the ${t.anti} came from 3 accounts (concentrated)` : '')
                 + (t.share_prev !== null && t.share_now !== null ? `; share of conversation ${t.share_prev}% → ${t.share_now}%` : ''),
             concentrated, accounts: critics.size,
-            owner: 'Media team with the concerned department',
+            owner: inPower() ? 'Media team with the concerned department' : ownerFor(TOPIC_OWNER[t.topic]),
             spread: t.growth === null ? 'Steady' : t.growth > 20 ? 'Rising' : t.growth < -20 ? 'Falling' : 'Steady',
-            action: concentrated
+            action: watchedRival
+                ? `Raise ${t.topic} with sourced facts, and meet the people affected; use only claims that are verified.`
+                : concentrated
                 ? `Answer the ${themeHit ? themeHit.label.toLowerCase() : t.topic.toLowerCase()} concern on record with facts, and review the accounts posting most of the criticism.`
-                : `Put ${subject ? `${subject.name}'s` : "the government's"} position on ${t.topic} on record, with facts and figures.`,
+                : `Put ${subject ? `${subject.name}'s` : inPower() ? "the government's" : `${OURS?.name || 'the party'}'s`} position on ${t.topic} on record, with facts and figures.`,
             when: sharp ? '48 hours' : 'This week',
             weight: (sharp ? 2.5 : 1.5) * 1000 + t.anti,
         });
@@ -730,7 +738,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
             evidence: `${h.neg_share}% critical (${h.anti} of ${h.sided} public posts that took a side)`,
             spread: h.prev_neg_share !== null && h.neg_share > h.prev_neg_share + 5 ? 'Rising' : 'Local',
             action: `Brief the ${h.name} district team and local representatives on the issues raised.`,
-            owner: 'District team',
+            owner: inPower() ? 'District team' : districtOwner(h.name),
             when: 'This week', weight: 1100 + h.neg_share,
         });
     }
@@ -755,7 +763,9 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         .map((o) => ({
             ...o, item: `${o.topic}: public support is strong`,
             evidence: `${o.pro} supportive vs ${o.anti} critical public posts; ${o.owned} posts from official and party accounts`,
-            response: `Amplify ${o.topic} from official accounts with on-ground results.`,
+            response: watchedRival
+                ? `${subject.name} is ahead here: prepare the party's own record and answer on ${o.topic}.`
+                : `Amplify ${o.topic} from official accounts with on-ground results.`,
         }));
 
     /* ── developments (top 5 stories of the period) ───────────────────── */
@@ -828,6 +838,8 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
     let sovCount = null; // the count behind the last share-of-voice figure
     const shareOfVoice = (list) => {
         if (sovGroups) {
+            // Nobody to compare with: a 100% share would only inflate the Goodwill Index.
+            if (sovGroups.length < 2) { sovCount = null; return null; }
             const counts = sovGroups.map((g) => leaderMentions(list, g));
             const total = counts.reduce((a, b) => a + b, 0);
             sovCount = { n: counts[0], total };
@@ -846,7 +858,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
     const sovCur = shareOfVoice(subject ? curAll : cur); const sovCurCount = sovCount;
     const sovPrev = shareOfVoice(subject ? prevAll : prev); const sovPrevCount = sovCount;
     const sov = { cur: sovCur, prev: sovPrev, count: sovCurCount, prev_count: sovPrevCount,
-        label: subject ? (peers.length ? `vs ${peers.map((p) => p.name).join(', ')}` : null) : 'government side vs opposition' };
+        label: subject ? (peers.length ? `vs ${peers.map((p) => p.name).join(', ')}` : null) : inPower() ? 'government side vs opposition' : `${OURS?.name || 'our'} side vs its opponents` };
 
     /*
      * ── Goodwill Index ──────────────────────────────────────────────
@@ -1031,7 +1043,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         voice: VOICE_LABEL[msg.top._voice], platforms: [...msg.platforms], engagement: msg.eng, posts: msg.posts,
         date: msg.top.post_date, url: msg.top.tweet_url || null,
         topic: msg.top.analysis?.topic && msg.top.analysis.topic !== 'None' ? msg.top.analysis.topic : null,
-        owner: TOPIC_OWNER[msg.top.analysis?.topic] || null,
+        owner: TOPIC_OWNER[msg.top.analysis?.topic] ? ownerFor(TOPIC_OWNER[msg.top.analysis.topic]) : null,
     });
     // Quotes from different accounts, so one voice is not quoted twice.
     const quotesFrom = (list, k, len) => {
@@ -1091,7 +1103,8 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         'Punjab Sikhya Kranti (government-school upgrade drive)': 'School Education department',
     };
     const SCHEME_FLOOR = 10; // public posts that took a side, before a scheme is rated
-    const schemes = !vProfile && subject && subject.side !== 'opposition' ? (() => {
+    // State schemes are the government's record: a client out of power has none to amplify or fix.
+    const schemes = inPower() && !vProfile && subject && subject.side !== 'opposition' ? (() => {
         const list = [
             // Beneficiary schemes and flagship programmes only: the umbrella
             // guarantee bundle and civic bodies are not schemes.
@@ -1131,9 +1144,9 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
     /** The issue a post is about: an agenda theme with an issue first, then the classifier topic. */
     const issueOfPost = (d) => {
         const th = AGENDA_THEMES.find((x) => x.issue && x.rx.test(textOf(d)));
-        if (th) return { label: th.issue, owner: th.owner, kind: 'demand' };
+        if (th) return { label: th.issue, owner: ownerFor(th.owner), kind: 'demand' };
         const tp = d.analysis?.topic;
-        return tp && tp !== 'None' ? { label: tp, owner: TOPIC_OWNER[tp] || 'Department concerned', kind: 'topic' } : null;
+        return tp && tp !== 'None' ? { label: tp, owner: ownerFor(TOPIC_OWNER[tp] || 'Department concerned'), kind: 'topic' } : null;
     };
     const story = (() => {
         /* Grievances: public criticism grouped by what it is about. */
@@ -1193,7 +1206,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         /* Rising topic: what is building, with what the other side says on it. */
         const risingT = topics.filter((t) => t.n >= 15 && t.growth !== null && t.growth >= 25).sort((a, b) => b.growth - a.growth)[0];
         const rising = risingT ? {
-            topic: risingT.topic, owner: TOPIC_OWNER[risingT.topic] || 'Department concerned',
+            topic: risingT.topic, owner: ownerFor(TOPIC_OWNER[risingT.topic] || 'Department concerned'),
             n: risingT.n, prev: risingT.prev, share_now: risingT.share_now, share_prev: risingT.share_prev,
             pro: risingT.pro, anti: risingT.anti, net: risingT.sided >= FLOOR.sided ? risingT.net : null,
             attack_lines: messages(attacks.filter((d) => d.analysis?.topic === risingT.topic)).slice(0, 2).map((m) => quoteOf(m, 200)),
@@ -1324,7 +1337,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
                 issue: [...r.issues.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null,
                 issue_n: [...r.issues.entries()].sort((a, b) => b[1] - a[1])[0]?.[1] || 0 }));
 
-        /* Districts: every monitored post (not only those naming the subject), side relative to the government. */
+        /* Districts: every monitored post (not only those naming the subject), side relative to the client. */
         const board = [...groupBy(curAll, (d) => d.detected_location?.district).entries()].map(([name, list]) => {
             const t = tally(pub(list), null);
             const crit = list.filter((d) => ['organic', 'opposition', 'news'].includes(d._voice) && govSide(d) === 'anti');
@@ -1406,7 +1419,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         const lt = headlineOf(list[0]);
         const status = /आदेश|अधिसूचना|ਹੁਕਮ|ਨੋਟੀਫਿਕੇਸ਼ਨ|\border\b|\bG\.?O\.?\b|notification/i.test(lt)
             ? (/विरोध|जला|आंदोलन|हड़ताल|ਵਿਰੋਧ|ਧਰਨਾ|ਹੜਤਾਲ|ਰੋਸ|protest|strike/i.test(lt) ? 'Order issued; still contested' : 'Order issued') : 'Open';
-        return { key: w.key, label: w.label, issue: w.issue || null, group: w.group, owner: w.owner || null, n: list.length, status,
+        return { key: w.key, label: w.label, issue: w.issue || null, group: w.group, owner: w.owner ? ownerFor(w.owner) : null, n: list.length, status,
             critical: list.filter((a) => ANTI.has(a.political_stance)).length,
             first: dates.length ? istDay(new Date(Math.min(...dates))) : null, last: dates.length ? istDay(new Date(Math.max(...dates))) : null,
             latest: list.slice(0, 2).map((a) => ({ title: clip(headlineOf(a), 150), source: a.source_name || null, date: a.published_date })) };
@@ -1560,6 +1573,7 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         type,
         state: stateName,
         party: OURS?.name || null,
+        in_power: inPower(),
         generated_at: new Date().toISOString(),
         data_as_of: asOf.toISOString(),
         window: { from: from.toISOString(), to: to.toISOString(), days, prev_from: prevFrom.toISOString() },
@@ -1612,4 +1626,4 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
     };
 };
 
-module.exports = { buildPoliticalReport };
+module.exports = { buildPoliticalReport, voiceOf };

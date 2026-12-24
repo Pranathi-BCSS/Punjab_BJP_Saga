@@ -355,10 +355,19 @@ const FB_DEFAULT_LIMIT = Math.max(1, Math.min(100, parseInt(process.env.FB_SEARC
 const searchPosts = async (query, limit = FB_DEFAULT_LIMIT, options = {}) => {
     if (!String(query || '').trim()) return [];
     try {
-        const response = await rapidGet('/search/posts', { query, limit });
+        const response = await rapidGet('/search/posts', {
+            query,
+            limit,
+            // YYYY-MM-DD; used by the two-month backfill
+            ...(options.startDate ? { start_date: options.startDate, end_date: options.endDate, recent_posts: true } : {}),
+        });
 
         const rawPosts = response.data?.results || response.data?.posts || response.data || [];
-        
+        // The date filter leaks an older post now and then, so check it here too.
+        const inRange = (p) => !options.startDate || (p.created_at
+            && p.created_at >= new Date(options.startDate)
+            && p.created_at < new Date(+new Date(options.endDate) + 24 * 60 * 60 * 1000));
+
         return rawPosts.slice(0, limit).map(post => {
             // Safe date parsing
             let createdAt = null;
@@ -419,7 +428,7 @@ const searchPosts = async (query, limit = FB_DEFAULT_LIMIT, options = {}) => {
                 },
                 platform: 'facebook'
             };
-        });
+        }).filter(inRange);
 
     } catch (error) {
         if (options?.throwOnCooldown && (error?.code === 'FB_RAPIDAPI_COOLDOWN' || error?.response?.status === 429)) {

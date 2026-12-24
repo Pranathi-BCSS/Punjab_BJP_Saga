@@ -524,6 +524,36 @@ t('attack on Congress (Bajwa) is still pro_target_indirect',
     tField('the Union government is a client entity, not a partner', isClientEntity('union_government'), true);
 }
 
+/* ─── who each account speaks for (voice_registry.json + sources_list.json) ─── */
+{
+    const { classifyVoice } = require('../src/controllers/cmDashboardController');
+    const { buildPoliticalContext } = require('../src/services/politicalContextService');
+    for (const [handle, name, voice] of [
+        ['BhagwantMann', 'Bhagwant Mann', 'opposition'], ['PbGovtIndia', 'Government of Punjab', 'opposition'],
+        ['AAPPunjab', 'AAP Punjab', 'opposition'], ['AroraAmanSunam', 'Aman Arora', 'opposition'],
+        ['INCPunjab', 'Punjab Congress', 'opposition'], ['BJP4Punjab', 'BJP Punjab', 'owned'],
+        ['sunilkjakhar', 'Sunil Jakhar', 'owned'], ['RavneetBittu', 'Ravneet Singh Bittu', 'owned'],
+        ['bsmajithia', 'Bikram Singh Majithia', 'news'], ['Akali_Dal_', 'Shiromani Akali Dal', 'news'],
+    ]) tField(`voice of @${handle}`, classifyVoice(handle, name), voice);
+    const VOICE_OF = { ours: 'owned', ally: 'news', opposition: 'opposition' };
+    const misheard = require('../src/config/politicalData').ALL_LEADERS.flatMap((l) => (l.handles || [])
+        .filter((h) => VOICE_OF[l.side] && classifyVoice(h, l.name) !== VOICE_OF[l.side]).map((h) => `${l.name} ${h}`));
+    tField('every rostered leader speaks for their own side', misheard.join(','), '');
+    // The dashboard and the PDF share this rule; Facebook pages come with a numeric id and a titled name.
+    const { voiceOf } = require('../src/services/politicalReportService');
+    for (const [handle, name, voice] of [
+        ['100044', 'MLA Harpal Singh Cheema', 'opposition'], ['KewalDhillonPB', 'Kewal Singh Dhillon', 'owned'],
+        ['100069090734735', 'BJP Punjab', 'owned'], ['100055', 'Gurpreet Singh', 'organic'],
+    ]) tField(`report voice of ${name}`, voiceOf({ posted_by: { handle, display_name: name } }), voice);
+    // No account may carry a side that contradicts its own roster entity.
+    const { accounts } = require('../src/data/voice_registry.json');
+    const wrong = accounts.filter((a) => a.side !== 'neutral' && a.platform === 'x').filter((a) => {
+        const al = buildPoliticalContext('identity check', { authorHandle: a.identifier.replace(/^@/, '') }).author_alignment;
+        return al && (al === 'ally') !== (a.side === 'ours');
+    }).map((a) => a.identifier);
+    tField('no registry side contradicts the roster', wrong.join(','), '');
+}
+
 /* ─── report ────────────────────────────────────────────────────────── */
 console.log(`\n================  ${pass} passed, ${fail} failed  ================\n`);
 process.exit(fail ? 1 : 0);

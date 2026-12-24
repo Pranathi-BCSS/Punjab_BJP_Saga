@@ -43,10 +43,11 @@ const SOURCES_LIST = [
 const HANDLE_REGISTRY = require('../data/state_leader_handles.json');
 const {
   OUR_PARTY, ALLY_PARTIES, OPPOSITION_PARTIES, CABINET_MINISTERS, OPPOSITION_LEADERS,
-  PARTY_ORG_LEADERS, PRESIDING_OFFICERS, NATIONAL_ALLY_LEADERS, ALLY_MLAS, ALLY_MPS, CLIENT_LEADERS,
+  PARTY_ORG_LEADERS, PRESIDING_OFFICERS, NATIONAL_ALLY_LEADERS, ALLY_MLAS, ALLY_MPS, CLIENT_LEADERS, ALL_LEADERS,
 } = require('../config/politicalData');
 const { adviseAll } = require('../services/recommendationAdviceService');
 const { ourPartyFor, profileFor } = require('../config/verticalProfiles');
+const { inPower, districtOwner } = require('../config/actionOwners');
 const mhMatch = require('../utils/mhLeaderMatch');
 
 /* ── voice classification ─────────────────────────────────────────────── */
@@ -92,8 +93,7 @@ const buildVoiceSets = () => {
   // and MPs — is opposition. Missing any of these counted their own posts as
   // public opinion.
   const voiceForSide = (side) => (side === 'ours' ? owned : side === 'ally' ? news : opposition);
-  for (const l of [...(CABINET_MINISTERS || []), ...(PARTY_ORG_LEADERS || []), ...(PRESIDING_OFFICERS || []),
-    ...(NATIONAL_ALLY_LEADERS || []), ...(ALLY_MLAS || []), ...(ALLY_MPS || [])]) addHandles(l.handles, voiceForSide(l.side));
+  for (const l of ALL_LEADERS || []) addHandles(l.handles, voiceForSide(l.side));
   for (const p of ALLY_PARTIES || []) addHandles(p.handles, news);
   for (const p of OPPOSITION_PARTIES || []) addHandles(p.handles, opposition);
   for (const l of OPPOSITION_LEADERS || []) addHandles(l.handles, opposition);
@@ -262,15 +262,16 @@ const getCMBrief = async (req, res) => {
       ).toArray(),
     ]);
 
+    // Required here: the report service requires this controller at load time.
+    const { voiceOf } = require('../services/politicalReportService');
     let curM = []; let prevM = [];
     for (const d of mentions) {
       // classifyVoice resolves against the HOST registry; a vertical with its
       // own profile falls back to its own handles, or everything there reads
       // as public opinion — including our own accounts.
-      d._voice = classifyVoice(d.posted_by?.handle, d.posted_by?.display_name);
-      if (vProfile && d._voice === 'organic') {
-        d._voice = mhMatch.voiceOf(d.posted_by?.handle) || 'organic';
-      }
+      // The report's rule (registry, then roster and page names), so a post is
+      // the same voice on the dashboard and in the PDF.
+      d._voice = voiceOf(d, vProfile);
       const t = new Date(d.post_date);
       // Upper bound matters for a custom range: without it every post after
       // `from` counts, and a one-day export silently becomes open-ended.
@@ -1555,7 +1556,9 @@ const getCMBrief = async (req, res) => {
           ? `Put our position on ${i.topic} on record — we are being out-posted ${i.opposition_posts} to ${i.our_posts}.`
           : worsening
             ? `Find what changed on ${i.topic} in the last two weeks before it sets.`
-            : `Brief the department holding ${i.topic} and answer the specific complaints.`,
+            : inPower()
+              ? `Brief the department holding ${i.topic} and answer the specific complaints.`
+              : `Brief the spokespersons on ${i.topic} and answer the specific complaints with facts.`,
         themes,
         evidence: {
           total: i.total, pro: i.pro, anti: i.anti, reach,
@@ -1592,7 +1595,7 @@ const getCMBrief = async (req, res) => {
           unit: 'opposing posts',
           detail: `${d.social_anti} opposing of ${d.social_scored} mentions that took a side`
             + (themes.length ? `, recurring on ${themes.map((t) => t.term).join(', ')}` : '') + '.',
-          action: `Send the collector a brief for ${d.district} and place a local response in the district press.`,
+          action: `${inPower() ? 'Send the collector' : `Send ${districtOwner(d.district)}`} a brief${inPower() ? ` for ${d.district}` : ''} and place a local response in the district press.`,
           themes,
           evidence: { social: d.social, adverse: d.social_anti },
           quotes: posts.slice().sort((a, b) => engagementOf(b.engagement) - engagementOf(a.engagement))
@@ -1615,7 +1618,7 @@ const getCMBrief = async (req, res) => {
         detail: `${d.news_negative} negative articles and ${d.social_anti} opposing posts`
           + (themes.length ? `, recurring on ${themes.map((t) => t.term).join(', ')}` : '')
           + '.',
-        action: `Send the collector a brief for ${d.district} and place a local response in the district press.`,
+        action: `${inPower() ? 'Send the collector' : `Send ${districtOwner(d.district)}`} a brief${inPower() ? ` for ${d.district}` : ''} and place a local response in the district press.`,
         themes,
         evidence: { news: d.news, social: d.social, adverse },
         quotes: posts
@@ -1629,7 +1632,7 @@ const getCMBrief = async (req, res) => {
       });
     }
 
-    /* 3 ── ministers drawing fire -------------------------------------- */
+    /* 3 ── our own leaders drawing fire (ministers, for a client in office) */
     // Not on the CM's brief: a minister named alongside the CM is not the
     // CM's issue, and no list can isolate "posts naming both".
     for (const m of (cmScoped ? [] : ministers)) {

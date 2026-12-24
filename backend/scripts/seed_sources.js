@@ -152,7 +152,7 @@ const leaderSources = () => {
 };
 
 (async () => {
-    // Rows marked "monitor": false (the client's own accounts) stay in the
+    // Rows marked "monitor": false (own, ally, media and official accounts) stay in the
     // list for voice/side resolution but are not monitored profiles; the
     // client's own leader handles are likewise left out of --with-leaders.
     const listed = SOURCES.filter((s) => s.monitor !== false);
@@ -167,7 +167,7 @@ const leaderSources = () => {
     const counts = { added: 0, existing: 0, duplicate: 0, failed: 0, poiCreated: 0, poiLinked: 0 };
     const unresolved = [];
     const esc = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (skippedOwn) console.log(`(${skippedOwn} of the client's own accounts in sources_list.json are not monitored and are skipped)`);
+    if (skippedOwn) console.log(`(${skippedOwn} accounts in sources_list.json are kept only to know whose side they are on (own, ally, media) and are not monitored)`);
 
     for (const s of wanted) {
         const norm = normalizeIdentifier(s.platform, s.identifier);

@@ -13,7 +13,7 @@ const RECENT_STORAGE_KEY = 'cg:searchAnalytics:recent';
 const PREFS_STORAGE_KEY = 'cg:searchAnalytics:prefs';
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
 const MAX_RECENT = 10;
-const DEFAULT_QUERY = 'Bhagwant Mann';
+const DEFAULT_QUERY = 'BJP Punjab';
 
 const loadJson = (key, fallback) => {
   try {

@@ -14,8 +14,9 @@
  * classifier files the same unpaid-relief complaint under Agriculture,
  * Disaster Relief and Governance, so the report groups criticism by what the
  * post says (theme first, then topic). `owner` is the department that would
- * answer it. AAP governs Punjab alone, so every state department is the
- * client government's; issues the Centre answers say so.
+ * answer it. AAP governs Punjab alone, so every state department belongs to the
+ * government the client opposes; reports print the party's own owner instead
+ * (config/actionOwners.js). Issues the Centre answers say so.
  *
  * Patterns are deliberately specific: a theme that matches everything says
  * nothing. \b does not work on Gurmukhi script, so short Punjabi words are

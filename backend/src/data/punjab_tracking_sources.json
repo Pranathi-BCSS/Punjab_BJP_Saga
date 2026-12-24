@@ -67,7 +67,7 @@
   },
   {
     "platform": "facebook",
-    "handle": "AAPPunjab",
+    "handle": "100044611801371",
     "display_name": "AAP Punjab",
     "designation": "Party (main opposition monitored) — AAP Punjab"
   },
@@ -88,6 +88,18 @@
     "handle": "BJP4Punjab",
     "display_name": "BJP Punjab",
     "designation": "Party (client) — Punjab unit of the Bharatiya Janata Party"
+  },
+  {
+    "platform": "x",
+    "handle": "KewalDhillonPB",
+    "display_name": "Kewal Singh Dhillon",
+    "designation": "BJP; State President, BJP Punjab"
+  },
+  {
+    "platform": "facebook",
+    "handle": "100069090734735",
+    "display_name": "BJP Punjab",
+    "designation": "Party (client) — BJP Punjab"
   },
   {
     "platform": "x",
@@ -214,5 +226,41 @@
     "handle": "PartapSBajwa",
     "display_name": "Partap Singh Bajwa",
     "designation": "INC; Leader of Opposition, Punjab Assembly"
+  },
+  {
+    "platform": "facebook",
+    "handle": "100044380995700",
+    "display_name": "Kewal Singh Dhillon",
+    "designation": "BJP; State President, BJP Punjab"
+  },
+  {
+    "platform": "facebook",
+    "handle": "100044390890747",
+    "display_name": "Sunil Jakhar",
+    "designation": "BJP; former Punjab BJP president; heads the BJP chargesheet committee"
+  },
+  {
+    "platform": "facebook",
+    "handle": "100043844273671",
+    "display_name": "Punjab Congress",
+    "designation": "Party (rival) — Punjab Pradesh Congress Committee"
+  },
+  {
+    "platform": "facebook",
+    "handle": "100047471860450",
+    "display_name": "Pargat Singh",
+    "designation": "INC; President, Punjab Pradesh Congress Committee; MLA, Jalandhar Cantt"
+  },
+  {
+    "platform": "facebook",
+    "handle": "100064260026432",
+    "display_name": "Shiromani Akali Dal",
+    "designation": "Party (NDA ally, re-allied with BJP 24 Nov 2026)"
+  },
+  {
+    "platform": "facebook",
+    "handle": "100044569200347",
+    "display_name": "Aman Arora",
+    "designation": "AAP Punjab President; Cabinet Minister; MLA, Sunam"
   }
 ]
