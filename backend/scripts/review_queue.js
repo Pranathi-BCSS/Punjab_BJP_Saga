@@ -6,6 +6,7 @@
  *
  *   node scripts/review_queue.js                 → goasaga/reports/punjab_review/queue_NN.json (100 per file)
  *   node scripts/review_queue.js --batch 150
+ *   node scripts/review_queue.js --news          → news articles only
  *
  * Read-only.
  */
@@ -18,6 +19,7 @@ const Source = require('../src/models/Source');
 
 const argv = process.argv.slice(2);
 const BATCH = Number((argv[argv.indexOf('--batch') + 1]) || 100) || 100;
+const NEWS = argv.includes('--news');
 const OUT = path.resolve(__dirname, '../../../reports/punjab_review');
 const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n)}…` : t; };
 
@@ -30,7 +32,15 @@ async function main() {
     // strict query would silently drop the filter.
     const items = [];
     const sources = new Map((await Source.find({}).lean()).map((s) => [s.id, s]));
-    for (const c of await mongoose.connection.db.collection('contents').find({ manual_review: { $exists: false } }).sort({ published_at: -1 }).toArray()) {
+    if (NEWS) {
+        for (const a of await mongoose.connection.db.collection('newsarticles').find({ manual_review: { $exists: false } }).sort({ published_date: -1 }).toArray()) {
+            items.push({
+                kind: 'article', id: String(a._id), platform: 'news', author: a.source_name || a.source_domain || '', date: a.published_date,
+                text: clip([a.title, a.summary === a.title ? '' : a.summary, a.content].filter(Boolean).join(' | '), 700),
+            });
+        }
+    }
+    if (!NEWS) for (const c of await mongoose.connection.db.collection('contents').find({ manual_review: { $exists: false } }).sort({ published_at: -1 }).toArray()) {
         const src = sources.get(c.source_id) || {};
         items.push({
             kind: 'content', id: c.id, platform: c.platform,
@@ -39,7 +49,7 @@ async function main() {
             quoted: c.quoted_content && c.quoted_content.text ? clip(c.quoted_content.text, 300) : undefined,
         });
     }
-    for (const g of await mongoose.connection.db.collection('grievances').find({ is_active: true, manual_review: { $exists: false } }).sort({ post_date: -1 }).toArray()) {
+    if (!NEWS) for (const g of await mongoose.connection.db.collection('grievances').find({ is_active: true, manual_review: { $exists: false } }).sort({ post_date: -1 }).toArray()) {
         const reply = g.context && g.context.in_reply_to;
         items.push({
             kind: 'grievance', id: g.id, platform: g.platform,
