@@ -4,6 +4,7 @@ const { topicFor } = require('../utils/mhTopicLexicon');
 const { interleaveByVertical } = require('../utils/tenantRotation');
 const { responseLooksDoubleEncoded } = require('../utils/textEncoding');
 const { adaptXPayload } = require('../utils/xLegacyAdapter');
+const { ownWords, MIN_OWN_WORDS } = require('../utils/ownWords');
 const PDFDocument = require('pdfkit');
 const fs = require('fs');
 const path = require('path');
@@ -1004,6 +1005,11 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
         const tweets = [];
         const processedIds = new Set();
         const parentTweetCache = new Map();
+        // Stored posts are skipped by the caller: do not spend calls on the posts they reply to.
+        const pageIds = timelineEntries.map((e) => String(e.entryId || '').replace(/^tweet-/, '')).filter((id) => /^\d+$/.test(id));
+        const storedIds = Grievance.db?.readyState === 1
+            ? new Set((await Grievance.find({ tweet_id: { $in: pageIds.flatMap(storedIdsOf) } }).select('tweet_id').lean()).map((g) => g.tweet_id.replace('x:keyword:', '')))
+            : new Set();
 
         for (const entry of timelineEntries) {
             // Skip cursor entries
@@ -1049,6 +1055,9 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
                 continue;
             }
 
+            // Drop unwanted posts before spending calls on their reply/quote context.
+            if (opts.keep && !opts.keep(legacy.full_text)) continue;
+
             let media = extractMediaFromLegacy(legacy);
 
             // Repost (retweet) context
@@ -1076,7 +1085,7 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
             }
             if (rawQuote) {
                 quoted = extractTweetSnapshot(rawQuote);
-            } else if (legacy.quoted_status_id_str) {
+            } else if (legacy.quoted_status_id_str && !storedIds.has(legacy.id_str)) {
                 quoted = await fetchTweetById(legacy.quoted_status_id_str, parentTweetCache);
             }
 
@@ -1086,7 +1095,7 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
 
             let inReplyTo = null;
             if (inReplyToId) {
-                inReplyTo = await fetchTweetById(inReplyToId, parentTweetCache);
+                inReplyTo = storedIds.has(legacy.id_str) ? null : await fetchTweetById(inReplyToId, parentTweetCache);
                 if (!inReplyTo) {
                     const fallbackUrl = inReplyToHandle
                         ? `https://x.com/${inReplyToHandle}/status/${inReplyToId}`
@@ -1316,6 +1325,38 @@ const monitoredAuthorCheck = async () => {
 const KEYWORD_POST_MAX_AGE_MS = 61 * 24 * 60 * 60 * 1000;
 const isTooOldForKeywordFetch = (createdAt) => !!createdAt && Date.now() - new Date(createdAt).getTime() > KEYWORD_POST_MAX_AGE_MS;
 
+/**
+ * Mentions of one tracked account. A search page holds about 20 posts, so a busy
+ * account needs more than one: keep going while a page still brings new posts.
+ */
+const MENTION_MAX_PAGES = 3;
+const searchMentionPages = async (searchFn, handle, startDate, endDate, GrievanceModel, keep) => {
+    const all = [];
+    let cursor = null;
+    for (let page = 0; page < MENTION_MAX_PAGES; page += 1) {
+        const found = await searchFn(handle, 100, startDate, endDate, { keep, ...(cursor ? { cursor } : {}) });
+        all.push(...found);
+        cursor = found.nextCursor;
+        if (!cursor || !found.length) break;
+        const stored = await GrievanceModel.countDocuments({ tweet_id: { $in: found.flatMap((m) => storedIdsOf(m.tweet_id)) } });
+        if (stored >= found.length) break;
+    }
+    return all;
+};
+
+/**
+ * National figures are tagged about everything (deliveries, cricket, other
+ * states): a post tagging them is kept only when it is about this state.
+ */
+const isNationalFigure = (source) => /Rajya Sabha|(?<!former )Union (MoS|Minister)/i.test(source?.designation || '');
+const isAboutState = (text, keywords, vertical) => {
+    // Without the @tags: tagging a politician of this state says nothing about the subject.
+    const own = String(text || '').replace(/@\w+/g, ' ');
+    return textMatchesAnyKeyword(own, keywords)
+        || keywordTokenMatches(own, '', 'BJP Punjab')
+        || hasStateSignal(own, [], vertical);
+};
+
 const upsertXGrievancesForSource = async (source, startDate = null, endDate = null, deps = {}) => {
     const searchMentionsFn = deps.searchMentionsFn || searchMentions;
     const GrievanceModel = deps.GrievanceModel || Grievance;
@@ -1336,7 +1377,10 @@ const upsertXGrievancesForSource = async (source, startDate = null, endDate = nu
     // it). The handle check costs nothing extra (the text is already
     // fetched), unlike widening the active keyword set.
     const sourceHandle = String(source.handle || '').trim().replace(/^@+/, '').toLowerCase();
-    const mentions = await searchMentionsFn(source.handle, 100, startDate, endDate);
+    const nationalFigure = isNationalFigure(source);
+    const keep = (text) => ownWords(text).length >= MIN_OWN_WORDS
+        && (!nationalFigure || isAboutState(text, keywords, source.vertical || DEFAULT_VERTICAL));
+    const mentions = await searchMentionPages(searchMentionsFn, source.handle, startDate, endDate, GrievanceModel, keep);
     let newCount = 0;
 
     for (const mention of mentions) {
@@ -1408,9 +1452,14 @@ const upsertXGrievancesForSource = async (source, startDate = null, endDate = nu
     return { newCount, totalFetched: mentions.length };
 };
 
-const upsertFacebookGrievancesForSource = async (source, startDate = null, endDate = null) => {
+const upsertFacebookGrievancesForSource = async (source, startDate = null, endDate = null, { maxPages } = {}) => {
     const keywords = await getActiveKeywordsCached();
-    const posts = await rapidApiFacebookService.fetchPagePosts(source.handle, 40, source.display_name);
+    const posts = await rapidApiFacebookService.fetchPagePosts(source.handle, 40, source.display_name, {
+        startDate,
+        endDate,
+        maxPages,
+        isStored: (id) => Grievance.exists({ tweet_id: { $in: storedIdsOf(`facebook:post:${id}`) } })
+    });
     let newCount = 0;
     let totalFetched = 0;
 
@@ -1479,7 +1528,7 @@ const upsertFacebookGrievancesForSource = async (source, startDate = null, endDa
             // Extract and persist location from text
             await extractAndSaveLocation(grievance.id, postText, { location: '', bio: '' }, { tagged_account: source.handle });
             // Stagger delay to reduce model load
-            await new Promise(r => setTimeout(r, 2000));
+            if (process.env.FETCH_ONLY !== 'true') await new Promise(r => setTimeout(r, 2000));
             newCount += 1;
         }
 
@@ -1569,7 +1618,7 @@ const upsertFacebookGrievancesForSource = async (source, startDate = null, endDa
             // Extract and persist location from comment text
             await extractAndSaveLocation(grievance.id, commentText, { location: '', bio: '' });
             // Stagger delay to reduce model load
-            await new Promise(r => setTimeout(r, 2000));
+            if (process.env.FETCH_ONLY !== 'true') await new Promise(r => setTimeout(r, 2000));
             newCount += 1;
         }
     }
@@ -2121,7 +2170,9 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
         throw err;
     }
     await analyzeGrievanceContent(grievance.id, post.text || '', platform);
-    
+    // "Mann government" also finds praise of the government: of no use to this client. Hidden, not deleted.
+    await Grievance.updateOne({ id: grievance.id, 'analysis.stance': 'anti_target_indirect' }, { $set: { is_active: false } });
+
     // Extract and persist location only if NOT forced
     if (!forceLocation) {
         await extractAndSaveLocation(grievance.id, post.text || '', post.author || {}, { tagged_account: grievance.tagged_account });
@@ -2516,6 +2567,9 @@ module.exports = {
     __private: {
         archiveMentionMediaForStorage,
         upsertXGrievancesForSource,
+        upsertFacebookGrievancesForSource,
+        isNationalFigure,
+        isAboutState,
         passesKeywordGate,
         monitoredAuthorCheck,
         storedIdsOf

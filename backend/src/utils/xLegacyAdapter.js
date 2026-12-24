@@ -6,6 +6,7 @@
  * silently came back empty (no mentions were saved). This rewrites a response
  * in place, as soon as it arrives, into the old layout:
  *
+ *   instruction.__typename             → instruction.type
  *   entry.entry_id                     → entry.entryId
  *   entry.content.content              → entry.content.itemContent
  *   tweet.details.full_text / created_at_ms, tweet.counts.*,
@@ -281,6 +282,9 @@ const adaptXPayload = (data) => {
             for (const x of node) if (x && typeof x === 'object') stack.push(x);
             continue;
         }
+
+        // Timeline instruction: only __typename is sent now; the parsers look for `type`
+        if (/^Timeline/.test(node.__typename || '') && (Array.isArray(node.entries) || node.entry)) fill(node, 'type', node.__typename);
 
         // Timeline entry: entry_id → entryId; content.content → content.itemContent
         if (node.entry_id !== undefined && node.entryId === undefined) node.entryId = node.entry_id;

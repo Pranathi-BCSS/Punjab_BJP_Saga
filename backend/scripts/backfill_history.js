@@ -2,8 +2,9 @@
 /**
  * backfill_history.js: past Mentions and Alerts for a report (default: the last 61 days).
  *
- * Four parts, run in this order:
+ * Five parts, run in this order:
  *   mentions  X posts that tag a tracked account (Mentions page accounts), week by week
+ *   pages     Facebook posts of the tracked official pages, and matching comments, three days at a time
  *   alerts    X posts by monitored accounts (Settings) that name the BJP, Modi or the ED
  *   keywords  X posts that match an active keyword, two weeks at a time
  *   facebook  Facebook posts that match an active keyword, two weeks at a time
@@ -13,27 +14,29 @@
  * relevance checks, analysis, location, alert). Safe to stop and run again.
  *
  *   npm run backfill:history -- --dry-run              show the plan, fetch nothing
- *   npm run backfill:history                           all four parts
+ *   npm run backfill:history                           all parts
  *   npm run backfill:history -- --only mentions,alerts
  *   npm run backfill:history -- --since 2026-12-20 --limit 2     small test: 2 accounts / keywords
  *   npm run backfill:history -- --fetch-only           save without the model; posts wait, hidden, for hand review
- *   --top 12 (mentions)  --top-alerts 12 (per account)  --top-keywords 3
+ *   --top 12 (mentions)  --top-alerts 12 (per account)  --top-keywords 3  --fb-pages 1 (3 posts each, per page and period)
  */
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const mongoose = require('mongoose');
+const { ownWords, MIN_OWN_WORDS } = require('../src/utils/ownWords');
 
 const arg = (name, def) => {
     const i = process.argv.indexOf(`--${name}`);
     return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def;
 };
 const DRY = process.argv.includes('--dry-run');
-const PARTS = ['mentions', 'alerts', 'keywords', 'facebook'];
+const PARTS = ['mentions', 'pages', 'alerts', 'keywords', 'facebook'];
 const ONLY = arg('only', 'all') === 'all' ? PARTS : arg('only').split(',').map((s) => s.trim());
 const TOP = Number(arg('top', 12));
 const TOP_ALERTS = Number(arg('top-alerts', 12));
 const TOP_KEYWORDS = Number(arg('top-keywords', 3));
 // Read by grievanceService and monitorService, so every save path skips the model.
 if (process.argv.includes('--fetch-only')) process.env.FETCH_ONLY = 'true';
+const FB_PAGES = Number(arg('fb-pages', 1));
 const LIMIT = Number(arg('limit', 0));
 const DAY = 24 * 60 * 60 * 1000;
 const SINCE = new Date(arg('since', new Date(Date.now() - 61 * DAY).toISOString().slice(0, 10)));
@@ -51,15 +54,13 @@ const windowsOf = (since, until, days = 14) => {
 
 // X search does not return view counts, so the public reactions decide.
 const engagement = (t) => ['like', 'retweet', 'reply', 'quote'].reduce((n, k) => n + (Number(t.metrics?.[k]) || 0), 0);
-/** What the author wrote, without tags and links: "@a @b https://…" says nothing. */
-const ownWords = (text) => String(text || '').replace(/https?:\S+|[@#]\S+/g, ' ').split(/\s+/).filter((w) => /\p{L}/u.test(w));
 
 /** Real posts (no reposts, not only tags and links) since `since`, most reactions first, no text twice, two per author. */
 const topPosts = (tweets, since, top, matches = () => true, perAuthor = 2) => {
     const texts = new Set();
     const authors = {};
     return tweets
-        .filter((t) => !t.is_repost && !/^RT @/.test(t.text || '') && new Date(t.created_at) >= since && ownWords(t.text).length >= 4 && matches(t.text, t))
+        .filter((t) => !t.is_repost && !/^RT @/.test(t.text || '') && new Date(t.created_at) >= since && ownWords(t.text).length >= MIN_OWN_WORDS && matches(t.text, t))
         .sort((a, b) => engagement(b) - engagement(a))
         .filter((t) => {
             const words = ownWords(t.text).join(' ').slice(0, 120);
@@ -127,20 +128,23 @@ async function main() {
     const grievanceService = require('../src/services/grievanceService');
     const { scanSourceOnce } = require('../src/services/monitorService');
     const xService = require('../src/services/rapidApiXService');
-    const { upsertXGrievancesForSource, passesKeywordGate, monitoredAuthorCheck } = grievanceService.__private;
+    const { upsertXGrievancesForSource, upsertFacebookGrievancesForSource, isNationalFigure, isAboutState, passesKeywordGate, monitoredAuthorCheck } = grievanceService.__private;
 
     await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.DB_NAME });
     const few = (list) => (LIMIT ? list.slice(0, LIMIT) : list);
     const now = new Date();
     const keywords = (await Keyword.find({ is_active: true }).lean()).filter((k) => !k.keyword.startsWith('@'));
     const tracked = few(await GrievanceSource.find({ is_active: true, platform: 'x' }).lean());
+    const pages = few(await GrievanceSource.find({ is_active: true, platform: 'facebook' }).lean());
     const monitored = few(await Source.find({ is_active: true, platform: 'x' }));
     const cross = (list, windows) => list.flatMap((item) => windows.map((w) => ({ item, w })));
     const weeks = windowsOf(SINCE, now, 7);
     const fortnights = windowsOf(SINCE, now, 14);
+    const threeDays = windowsOf(SINCE, now, 3); // the party page posts many times a day
 
     say(`Database "${mongoose.connection.name}", ${day(SINCE)} to ${day(now)}. Parts: ${ONLY.join(', ')}`);
     say(`mentions: ${tracked.length} accounts x ${weeks.length} weeks, up to ${TOP} posts each`);
+    say(`pages:    ${pages.length} Facebook pages x ${threeDays.length} periods, up to ${FB_PAGES * 3} posts each`);
     say(`alerts:   ${monitored.length} accounts x ${fortnights.length} searches, up to ${TOP_ALERTS} posts per account`);
     say(`keywords: ${few(keywords).length} keywords x ${fortnights.length} searches, up to ${TOP_KEYWORDS} posts each`);
     say(`facebook: ${few(keywords).length} keywords x ${fortnights.length} periods`);
@@ -150,9 +154,9 @@ async function main() {
     if (!process.argv.includes('--verbose')) { console.log = () => {}; console.warn = () => {}; }
 
     // until: is the first day NOT included
-    const search = async (query, w, pages) => {
+    const search = async (query, w, pages, type = 'Top') => {
         const full = `${query} -filter:retweets until:${day(+new Date(w.endDate) + DAY)}`;
-        const opts = { since: w.startDate, type: 'Top', pages };
+        const opts = { since: w.startDate, type, pages };
         const first = await xService.searchTweetsPaged(full, opts);
         if (first.length) return first;
         await new Promise((r) => setTimeout(r, 2000)); // the search sometimes answers 502/429; one more try
@@ -169,15 +173,22 @@ async function main() {
 
     if (ONLY.includes('mentions')) {
         // National figures are tagged about everything; keep only what is about Punjab.
-        const stateUnit = (a) => !/Rajya Sabha|Union MoS/i.test(a.designation || '');
         await inParallel(cross(tracked, weeks), async ({ item: a, w }) => {
             const h = bare(a.handle);
-            const found = await search(`@${h} -from:${h}`, w, 2);
-            const keep = topPosts(found, SINCE, TOP, (text) => stateUnit(a) || grievanceService.textMatchesAnyKeyword(text, keywords)
-                || passesKeywordGate(text, '', 'BJP'));
+            const query = `@${h} -from:${h}`;
+            // "Top" alone misses most ordinary people; "Latest" adds them.
+            const found = [...await search(query, w, 2), ...await search(query, w, 2, 'Latest')];
+            const keep = topPosts(found, SINCE, TOP, (text) => !isNationalFigure(a) || isAboutState(text, keywords, a.vertical));
             const r = await upsertXGrievancesForSource(a, null, null, { searchMentionsFn: async () => keep.map((t) => toPost(t)) });
             return `@${h} ${w.startDate}: found ${found.length}, saved ${r.newCount}`;
         }, 'mentions');
+    }
+
+    if (ONLY.includes('pages')) {
+        await inParallel(cross(pages, threeDays), async ({ item: p, w }) => {
+            const r = await upsertFacebookGrievancesForSource(p, w.startDate, w.endDate, { maxPages: FB_PAGES });
+            return `${p.display_name} ${w.startDate}: found ${r.totalFetched}, saved ${r.newCount}`;
+        }, 'pages');
     }
 
     if (ONLY.includes('alerts')) {

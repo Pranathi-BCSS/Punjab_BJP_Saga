@@ -219,6 +219,19 @@ const fetchPageDetails = async (pageIdOrUrl, options = {}) => {
     }
 };
 
+// The provider sends 3 posts per page whatever `limit` says, so more posts means more pages.
+const PAGE_POSTS_MAX_PAGES = 4;
+const dayOf = (value, addDays = 0) => {
+    const d = new Date(value);
+    return isNaN(d) ? undefined : new Date(d.getTime() + addDays * 86400000).toISOString().slice(0, 10);
+};
+
+/**
+ * Latest posts of a page, newest first.
+ * options.startDate / endDate: only posts of these days (both included)
+ * options.maxPages: provider pages to read (default 4)
+ * options.isStored(id): stop paging once a whole page is already stored
+ */
 const fetchPagePosts = async (pageIdOrUrl, limit = 10, pageName = null, options = {}) => {
     try {
         const input = String(pageIdOrUrl || '').trim();
@@ -226,7 +239,8 @@ const fetchPagePosts = async (pageIdOrUrl, limit = 10, pageName = null, options 
         const fetchRaw = async (params) => {
             // Provider requires `page_id` (numeric Facebook ID). `page_url` is not supported.
             const response = await rapidGet('/page/posts', { ...params, depth: 1, limit });
-            return response.data?.results || response.data?.posts || [];
+            const posts = response.data?.results || response.data?.posts || [];
+            return { posts: Array.isArray(posts) ? posts : [], cursor: response.data?.cursor || null };
         };
 
         // Always attempt with a numeric page_id.
@@ -235,9 +249,30 @@ const fetchPagePosts = async (pageIdOrUrl, limit = 10, pageName = null, options 
         const resolvedId = isNumericId(input) ? input : await resolveUsablePageId(input);
         if (!resolvedId) return [];
 
-        const rawPosts = await fetchRaw({ page_id: resolvedId });
-
-        const safeRawPosts = Array.isArray(rawPosts) ? rawPosts : [];
+        const range = {
+            ...(options.startDate ? { start_date: dayOf(options.startDate) } : {}),
+            ...(options.endDate ? { end_date: dayOf(options.endDate, 1) } : {}) // end_date itself is not included
+        };
+        const idOf = (post) => String(post?.post_id || post?.id || '');
+        const safeRawPosts = [];
+        const seen = new Set();
+        let cursor = null;
+        for (let page = 0; page < (options.maxPages || PAGE_POSTS_MAX_PAGES) && safeRawPosts.length < limit; page += 1) {
+            let batch;
+            try {
+                batch = await fetchRaw({ page_id: resolvedId, ...range, ...(cursor ? { cursor } : {}) });
+            } catch (error) {
+                if (page === 0) throw error;
+                console.warn(`[Facebook] Page ${page + 1} of ${pageIdOrUrl} failed, keeping ${safeRawPosts.length} posts: ${error.message}`);
+                break;
+            }
+            const fresh = batch.posts.filter((post) => idOf(post) && !seen.has(idOf(post)));
+            fresh.forEach((post) => seen.add(idOf(post)));
+            safeRawPosts.push(...fresh);
+            cursor = batch.cursor;
+            if (!cursor || !fresh.length) break;
+            if (options.isStored && (await Promise.all(fresh.map((post) => options.isStored(idOf(post))))).every(Boolean)) break;
+        }
 
         // Map to standard format
         return safeRawPosts.slice(0, limit).map(post => ({

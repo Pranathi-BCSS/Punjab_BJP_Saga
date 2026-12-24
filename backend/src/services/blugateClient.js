@@ -281,10 +281,16 @@ const viaDirect = (platform, { method, path, params, data, headers, timeout }) =
     });
 };
 
+const DIRECT_RETRY_MS = 1500;
 const direct = async (platform, opts, why) => {
     const s = statOf(platform);
     try {
-        const res = await viaDirect(platform, opts);
+        // The provider often answers one 502/503/504 and then works: read calls get one more try.
+        const res = await viaDirect(platform, opts).catch(async (error) => {
+            if (opts.method !== 'get' || ![502, 503, 504].includes(error.response?.status)) throw error;
+            await new Promise((r) => setTimeout(r, DIRECT_RETRY_MS));
+            return viaDirect(platform, opts);
+        });
         s.direct += 1;
         res.provider = 'direct';
         return res;

@@ -472,6 +472,8 @@ const monitorXSource = async (source, options = {}) => {
     const lookbackDays = options.days || 1;
     const cutoff = Date.now() - (lookbackDays * 24 * 60 * 60 * 1000);
     tweets = tweets.filter(t => {
+      // A plain repost is someone else's post, often about another state.
+      if (t.is_repost || /^RT @/.test(t.text || '')) return false;
       const created = t.created_at ? new Date(t.created_at).getTime() : NaN;
       return Number.isFinite(created) ? created >= cutoff : true;
     });
@@ -1359,10 +1361,14 @@ const monitorFacebookSource = async (source, accessToken, options = {}) => {
 
     // 2. Fetch Posts - prefer numeric id from details when available, else use the stored page URL
     const pageKey = details?.id || pageUrl;
-    let posts = await rapidApiFacebookService.fetchPagePosts(pageKey, 10, source.display_name, { throwOnCooldown: !!options.throwOnCooldown });
+    const pageOptions = {
+      throwOnCooldown: !!options.throwOnCooldown,
+      isStored: (id) => Content.exists({ content_id: id })
+    };
+    let posts = await rapidApiFacebookService.fetchPagePosts(pageKey, 10, source.display_name, pageOptions);
     if (!posts || posts.length === 0) {
       // fallback: try the URL form (covers cases where pageKey is numeric but API expects URL)
-      posts = await rapidApiFacebookService.fetchPagePosts(pageUrl, 10, source.display_name, { throwOnCooldown: !!options.throwOnCooldown });
+      posts = await rapidApiFacebookService.fetchPagePosts(pageUrl, 10, source.display_name, pageOptions);
     }
     const newContent = [];
 

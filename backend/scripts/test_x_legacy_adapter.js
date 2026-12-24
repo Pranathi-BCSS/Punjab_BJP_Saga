@@ -23,6 +23,7 @@ const newLayout = { result: { timeline: { instructions: [{ __typename: 'Timeline
 ] }] } } };
 
 adaptXPayload(newLayout);
+assert.strictEqual(newLayout.result.timeline.instructions[0].type, 'TimelineAddEntries'); // account timelines are found by `type`
 const entry = newLayout.result.timeline.instructions[0].entries[0];
 assert.strictEqual(entry.entryId, 'tweet-1');
 const t = entry.content.itemContent.tweet_results.result;
