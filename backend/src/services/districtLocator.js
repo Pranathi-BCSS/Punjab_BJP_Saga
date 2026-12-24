@@ -47,11 +47,11 @@ const lc = (s) => String(s || '').toLowerCase().normalize('NFC');
 
 const NEEDLES = (() => {
     const out = [];
-    const add = (token, district, city, ambiguous, town = false) => {
+    const add = (token, district, city, ambiguous, town = false, locality = false) => {
         const t = lc(token).trim();
         if (!t || (/^[a-z .'-]+$/.test(t) && t.replace(/[^a-z]/g, '').length < 4)) return;
         const amb = ambiguous || AMBIGUOUS.has(t) || AMBIGUOUS_TOKENS.has(t);
-        out.push({ token: t, district, city, ambiguous: amb, town });
+        out.push({ token: t, district, city, ambiguous: amb, town, locality });
         // Gurmukhi writes most postpositions as separate words (ਲੁਧਿਆਣਾ ਵਿੱਚ),
         // but the oblique form changes the final vowel sign and can take an
         // attached ending (ਲੁਧਿਆਣਾ → ਲੁਧਿਆਣੇ, ਲੁਧਿਆਣਿਓਂ; ਪਟਿਆਲਾ → ਪਟਿਆਲੇ). So a
@@ -61,7 +61,7 @@ const NEEDLES = (() => {
         // unrelated words.
         if (/^[\u0A00-\u0A7F\s]+$/.test(t)) {
           const stem = t.replace(/[\u0A3E-\u0A4C]$/, '');
-          if ([...stem].length >= 4) out.push({ token: stem, district, city, ambiguous: amb, town, suffixOk: true });
+          if ([...stem].length >= 4) out.push({ token: stem, district, city, ambiguous: amb, town, locality, suffixOk: true });
         }
     };
     for (const d of GEO.districts || []) {
@@ -77,7 +77,7 @@ const NEEDLES = (() => {
     for (const v of GEO.villages_and_localities || []) {
         if (!v.district) continue;
         const amb = AMBIGUOUS.has(lc(v.name));
-        for (const n of [v.name, ...(v.aliases || [])]) add(n, v.district, v.name, amb, true);
+        for (const n of [v.name, ...(v.aliases || [])]) add(n, v.district, v.name, amb, true, true);
     }
     return out.sort((a, b) => b.token.length - a.token.length);
 })();
@@ -112,4 +112,31 @@ const locateDistrict = (text) => {
     return null;
 };
 
-module.exports = { locateDistrict };
+// Towns whose name is nearly always something else in a post: a family (Badal, Cheema,
+// Gill), the congregation ("sangat"), the state of Haryana, a person (Raman, Ramdas).
+const NOT_A_PLACE = new Set(['badal', 'ਬਾਦਲ', 'बादल', 'cheema', 'ਚੀਮਾ', 'चीमा', 'gill', 'ਗਿੱਲ', 'sangat', 'ਸੰਗਤ', 'संगत', 'hariana', 'ਹਰਿਆਣਾ', 'हरिआना',
+    // word stems that also start Majithia, Haryana's other forms and "manas"; Chamkaur (the 1704 battle), Kartarpur (across the border)
+    'ਮਜੀਠ', 'ਹਰਿਆਣ', 'ਮਾਨਸ', 'ਚਮਕੌਰ', 'chamkaur', 'kartarpur', 'ਕਰਤਾਰਪੁਰ', 'करतारपुर',
+    'raman', 'ramdas', 'ramdass', 'ਰਾਮਦਾਸ', 'रामदास', 'banga', 'ਬੰਗਾ', 'guru ki nagri'].map(lc));
+
+/** Every district a post names (locateDistrict stops at the first): "Moga, Barnala and Mansa" counts for all three. */
+const locateDistricts = (text) => {
+    let hay = lc(text);
+    const found = new Set();
+    if (!hay.trim()) return [];
+    const namesState = STATE_RX.test(String(text));
+    for (const n of NEEDLES) {
+        // Villages are left out: many share a surname (Aulakh, Sidhu).
+        if (n.locality || (n.ambiguous && !namesState) || NOT_A_PLACE.has(n.token)) continue;
+        for (let i = hay.indexOf(n.token); i >= 0; i = hay.indexOf(n.token, i + n.token.length)) {
+            const before = hay[i - 1]; const after = hay[i + n.token.length];
+            if ((before !== undefined && WORD_CH.test(before)) || (!n.suffixOk && after !== undefined && WORD_CH.test(after))) continue;
+            found.add(n.district);
+            // A longer name is used up: "Fatehgarh Sahib" must not also match a shorter name inside it.
+            hay = hay.slice(0, i) + ' '.repeat(n.token.length) + hay.slice(i + n.token.length);
+        }
+    }
+    return [...found];
+};
+
+module.exports = { locateDistrict, locateDistricts };

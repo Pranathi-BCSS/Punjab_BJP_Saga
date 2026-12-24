@@ -1038,3 +1038,31 @@ export const downloadBriefPdf = async (data, opts) => {
         return 'html';
     }
 };
+
+/**
+ * The Narrative Brief: the server builds the whole PDF from the posts of the period
+ * (GET /cm-dashboard/narrative-brief), so there is no HTML here to fall back to.
+ * → how many of the posts it uses have not been checked by hand yet.
+ */
+export const exportNarrativeBrief = async ({ api, from, to, open }) => {
+    let res;
+    try {
+        res = await api.get('/cm-dashboard/narrative-brief', { params: { from, to }, responseType: 'blob', timeout: 180000 });
+    } catch (err) {
+        // The reason comes back as JSON inside the blob.
+        const text = await err?.response?.data?.text?.().catch(() => '');
+        let message = '';
+        try { message = JSON.parse(text).message; } catch { /* not JSON */ }
+        throw new Error(message || 'The report could not be made. Please try again.');
+    }
+    const blob = new Blob([res.data], { type: 'application/pdf' });
+    if (!blob.size) throw new Error('The report came back empty. Please try again.');
+    let win = null;
+    if (open) {
+        const url = URL.createObjectURL(blob);
+        try { win = window.open(url, '_blank'); } catch { win = null; }
+        setTimeout(() => URL.revokeObjectURL(url), 10 * 60 * 1000);
+    }
+    if (!win) saveBlob(blob, `Punjab-BJP-Narrative-Brief_${from}${from === to ? '' : `_to_${to}`}.pdf`);
+    return Number(res.headers?.['x-unchecked-items']) || 0;
+};

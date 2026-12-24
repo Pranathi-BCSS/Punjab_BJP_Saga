@@ -20,6 +20,7 @@ const { getCMBrief } = require('../controllers/cmDashboardController');
 const { renderBriefPdf } = require('../controllers/briefPdfController');
 const { getLeaderReport } = require('../controllers/leaderReportController');
 const { getPoliticalReport } = require('../controllers/politicalReportController');
+const { getNarrativeBrief } = require('../controllers/narrativeBriefController');
 const { protect } = require('../middleware/authMiddleware');
 
 router.use(protect);
@@ -53,5 +54,12 @@ router.get('/leader-report', getLeaderReport);
  * See controllers/politicalReportController.
  */
 router.get('/political-report', getPoliticalReport);
+
+/**
+ * GET /api/cm-dashboard/narrative-brief?from&to
+ * The Narrative Brief (positive and negative instances) as a PDF, built here from
+ * the posts of the period. See controllers/narrativeBriefController.
+ */
+router.get('/narrative-brief', getNarrativeBrief);
 
 module.exports = router;

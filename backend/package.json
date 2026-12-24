@@ -63,6 +63,7 @@
     "test:rotation": "node scripts/test_tenant_rotation.js",
     "verify:rotation": "node scripts/verify_rotation_live.js",
     "test:pdf": "node scripts/test_brief_pdf.js",
+    "test:narrative": "node scripts/test_narrative_brief.js",
     "test:events": "node scripts/test_event_collection.js",
     "backup:db": "node scripts/backup_db_export.js",
     "migrate:refresh:dry": "node scripts/migrate_platform_refresh.js --dry-run",

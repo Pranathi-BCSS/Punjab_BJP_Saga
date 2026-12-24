@@ -2,7 +2,9 @@
  * BriefExportDialog — choose a report, a window, a leader (and, for the full
  * brief, a handle scope), export.
  *
- * ── THREE REPORTS ────────────────────────────────────────────────────
+ * ── THE REPORTS ────────────────────────────────────────────────────
+ *   narrative   Narrative Brief: positive and negative instances with evidence, built
+ *               and rendered on the server from the posts of the period.
  *   executive   Executive Brief, 2–3 pages: verdict, scorecard, developments,
  *               risks and actions — statewide or for one leader.
  *   politician  Politician Sentiment Report, 4–6 pages, for one leader.
@@ -29,11 +31,13 @@
 import React, { useMemo, useState } from 'react';
 import { Download, X, CalendarDays, User, AtSign, Loader2, FileText } from 'lucide-react';
 import api from '../../lib/api';
-import { openBriefReport, downloadBriefReport, downloadBriefPdf } from '../../lib/briefReport';
+import { openBriefReport, downloadBriefPdf, exportNarrativeBrief } from '../../lib/briefReport';
 import { buildMonitoringReportHtml } from '../../lib/monitoringReport';
 import { buildExecutiveBriefHtml, buildCmBrief3Html, buildPoliticianReportHtml, reportChrome } from '../../lib/politicalReports';
 
 const REPORTS = {
+    narrative: { label: 'Narrative brief', file: null, build: null,
+        hint: 'Positive and negative instances for BJP Punjab, with evidence counts, examples, messages to use and a district page.' },
     executive: { label: 'Perception brief', file: 'Perception-Brief', build: buildExecutiveBriefHtml,
         hint: 'About 11 landscape pages: mood, who drives and who criticises, comparison, issues, home ground, district map, timeline, actions.' },
     cmbrief: { label: 'Executive brief', file: 'Executive-Brief', build: buildCmBrief3Html,
@@ -44,8 +48,9 @@ const REPORTS = {
         hint: 'The full monitoring brief in the previous format.' },
 };
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
-const daysAgoStr = (d) => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10);
+// Report days are India days: in UTC, "today" is still yesterday until 5:30 in the morning.
+const daysAgoStr = (d) => new Date(Date.now() + 5.5 * 3600000 - d * 86400000).toISOString().slice(0, 10);
+const todayStr = () => daysAgoStr(0);
 
 const eachDay = (from, to) => {
     const out = [];
@@ -102,14 +107,16 @@ export default function BriefExportDialog({
     /* monitoring = the public-discussion monitoring report (one per leader),
      * dormant 'mh' vertical only; template = the agreed template report, every vertical. */
     const [style, setStyle] = useState(monitoringAvailable ? 'monitoring' : 'template');
-    const [report, setReport] = useState('executive'); // executive | politician | template
+    const [report, setReport] = useState('narrative'); // a REPORTS key
     const [includeEvidence, setIncludeEvidence] = useState(true); // executive brief: full flagged-post log
     const isNew = report !== 'template';
+    const isNarrative = report === 'narrative'; // the whole party, so no leader or handle to pick
     const [busy, setBusy] = useState(false);
     const [err, setErr] = useState(null);
     const [progress, setProgress] = useState(null);
     /* Told plainly rather than leaving the user to wonder why they got .html */
     const [fellBack, setFellBack] = useState(false);
+    const [unchecked, setUnchecked] = useState(0);
 
     // Only handles that actually posted enough to make a report worth reading.
     const usableHandles = useMemo(
@@ -130,9 +137,9 @@ export default function BriefExportDialog({
         const days = mode === 'daily' && from && to && to >= from ? eachDay(from, to).length : 1;
         // The new reports have no handle scope: one report per window and leader.
         const hs = !isNew && handleMode === 'each' ? Math.max(1, usableHandles.length) : 1;
-        const ls = leaderMode === 'each' ? Math.max(1, exportLeaders.length) : 1;
+        const ls = !isNarrative && leaderMode === 'each' ? Math.max(1, exportLeaders.length) : 1;
         return days * hs * ls;
-    }, [mode, from, to, handleMode, usableHandles, leaderMode, exportLeaders, isNew]);
+    }, [mode, from, to, handleMode, usableHandles, leaderMode, exportLeaders, isNew, isNarrative]);
 
     if (!open) return null;
 
@@ -204,15 +211,28 @@ export default function BriefExportDialog({
     const run = async () => {
         setErr(null);
         setFellBack(false);
+        setUnchecked(0);
         if (!from || !to || to < from) { setErr('Pick an end date on or after the start date.'); return; }
         if (!isNew && handleMode === 'one' && !handle) { setErr('Pick a handle, or choose "All handles".'); return; }
         if (report === 'politician' && leaderMode === 'all') { setErr('The sentiment report is about one leader: pick "One leader" or "Each separately".'); return; }
-        if (leaderMode === 'one' && !leader) { setErr(report === 'politician' ? 'Pick a leader.' : 'Pick a leader, or choose "Statewide".'); return; }
-        if (leaderMode === 'each' && !exportLeaders.length) { setErr('No leaders to report on yet.'); return; }
+        if (!isNarrative && leaderMode === 'one' && !leader) { setErr(report === 'politician' ? 'Pick a leader.' : 'Pick a leader, or choose "Statewide".'); return; }
+        if (!isNarrative && leaderMode === 'each' && !exportLeaders.length) { setErr('No leaders to report on yet.'); return; }
 
         setBusy(true);
         try {
             const days = mode === 'daily' ? eachDay(from, to) : [[from, to]];
+            if (isNarrative) {
+                let left = 0;
+                for (const [k, d] of days.entries()) {
+                    const [f, t] = Array.isArray(d) ? d : [d, d];
+                    setProgress(days.length > 1 ? `${k + 1} of ${days.length}` : 'Building the PDF…');
+                    // eslint-disable-next-line no-await-in-loop
+                    left += await exportNarrativeBrief({ api, from: f, to: t, open: delivery === 'open' && days.length <= 3 });
+                }
+                // Stay open only when there is something to tell the user.
+                if (left) setUnchecked(left); else onClose();
+                return;
+            }
             const hs = isNew ? [null] : handleMode === 'each'
                 ? usableHandles.map((h) => h.handle)
                 : [handleMode === 'one' ? handle : null];
@@ -283,7 +303,7 @@ export default function BriefExportDialog({
                 <div className="px-5 pb-5 space-y-4">
 
                     <Field icon={FileText} label="Report" hint={REPORTS[report].hint}>
-                        <div className="flex bg-slate-100 rounded-lg p-0.5">
+                        <div className="grid grid-cols-3 gap-0.5 bg-slate-100 rounded-lg p-0.5">
                             {Object.entries(REPORTS).map(([key, r]) => seg(key, report, chooseReport, r.label))}
                         </div>
                     </Field>
@@ -342,6 +362,7 @@ export default function BriefExportDialog({
                     </Field>
                     )}
 
+                    {!isNarrative && (
                     <Field icon={User} label="Leader"
                         hint={leaders.length === 0 ? 'No leaders named in this window yet.'
                             : leaderMode === 'each'
@@ -366,6 +387,7 @@ export default function BriefExportDialog({
                             </select>
                         )}
                     </Field>
+                    )}
 
                     {monitoringAvailable && !isNew && (
                         <Field icon={FileText} label="Report style"
@@ -406,6 +428,13 @@ export default function BriefExportDialog({
                         </div>
                     )}
 
+                    {unchecked > 0 && !err && (
+                        <div className="text-[12px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                            The report is ready. {unchecked} {unchecked === 1 ? 'post' : 'posts'} in this period {unchecked === 1 ? 'has' : 'have'} only
+                            the automatic label so far, so read the report once before you send it.
+                        </div>
+                    )}
+
                     {err && (
                         <div className="text-[12px] text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-3 py-2">
                             {err}
@@ -415,7 +444,7 @@ export default function BriefExportDialog({
                     <div className="flex items-center justify-end gap-2 pt-1">
                         <button onClick={onClose} disabled={busy}
                             className="px-3.5 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40">
-                            Cancel
+                            {unchecked > 0 ? 'Close' : 'Cancel'}
                         </button>
                         <button onClick={run} disabled={busy || !from || !to || to < from}
                             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-[13px] font-medium hover:bg-indigo-700 disabled:opacity-50">
