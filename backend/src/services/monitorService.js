@@ -412,7 +412,10 @@ const monitorXSource = async (source, options = {}) => {
 
     let userData = null;
 
-    if (useRapidApi) {
+    if (options.tweets) {
+      // Posts already read by the caller (two-month history fetch).
+      tweets = options.tweets;
+    } else if (useRapidApi) {
       //console.log(`[Monitor] Using RapidAPI (Twttr) for ${source.display_name}`);
       const result = await rapidApiXService.fetchUserTweets(source.identifier, options.limit || 40);
 

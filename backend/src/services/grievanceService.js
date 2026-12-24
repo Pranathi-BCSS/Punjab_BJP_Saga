@@ -1280,6 +1280,35 @@ const archiveMentionMediaForStorage = async (mention, archiveMediaFn = archiveTw
     return prepared;
 };
 
+/**
+ * The ids one post can be stored under: tagged-account fetch and keyword fetch
+ * use different prefixes, and without this the same post was saved twice.
+ */
+const storedIdsOf = (id) => {
+    const s = String(id || '').trim();
+    const x = s.match(/^(?:x:keyword:)?(\d+)$/);
+    if (x) return [x[1], `x:keyword:${x[1]}`];
+    const fb = s.match(/^facebook:(?:post|keyword):(.+)$/);
+    if (fb) return [`facebook:post:${fb[1]}`, `facebook:keyword:${fb[1]}`];
+    return [id];
+};
+
+/**
+ * Posts written by accounts on the monitoring list belong in Alerts; a keyword
+ * search must not bring them into Mentions as well. Returns (platform, ...names) => boolean.
+ */
+const monitoredAuthorCheck = async () => {
+    const Source = require('../models/Source');
+    const clean = (v) => String(v || '').trim().replace(/^@+/, '').toLowerCase();
+    const rows = await Source.find({ is_active: true }).select('platform identifier display_name').lean();
+    const known = new Set(rows.flatMap((r) => [`${r.platform}:${clean(r.identifier)}`, `${r.platform}:${clean(r.display_name)}`]));
+    return (platform, ...names) => names.some((n) => clean(n) && known.has(`${platform}:${clean(n)}`));
+};
+
+// A keyword search with few recent hits answers with posts from past years.
+const KEYWORD_POST_MAX_AGE_MS = 61 * 24 * 60 * 60 * 1000;
+const isTooOldForKeywordFetch = (createdAt) => !!createdAt && Date.now() - new Date(createdAt).getTime() > KEYWORD_POST_MAX_AGE_MS;
+
 const upsertXGrievancesForSource = async (source, startDate = null, endDate = null, deps = {}) => {
     const searchMentionsFn = deps.searchMentionsFn || searchMentions;
     const GrievanceModel = deps.GrievanceModel || Grievance;
@@ -1307,7 +1336,7 @@ const upsertXGrievancesForSource = async (source, startDate = null, endDate = nu
         const postDate = toSafeDate(mention.created_at);
         if ((startDate || endDate) && !isWithinDateRange(postDate, startDate, endDate)) continue;
 
-        const existing = await GrievanceModel.findOne({ tweet_id: mention.tweet_id });
+        const existing = await GrievanceModel.findOne({ tweet_id: { $in: storedIdsOf(mention.tweet_id) } });
         if (existing) continue;
 
         const mentionsSourceHandle = sourceHandle && String(mention.text || '').toLowerCase().includes(sourceHandle);
@@ -1383,7 +1412,7 @@ const upsertFacebookGrievancesForSource = async (source, startDate = null, endDa
         totalFetched += 1;
 
         const canonicalPostId = `facebook:post:${postId}`;
-        const existingPost = await Grievance.findOne({ tweet_id: canonicalPostId });
+        const existingPost = await Grievance.findOne({ tweet_id: { $in: storedIdsOf(canonicalPostId) } });
         const postUrl = post.url || `https://facebook.com/${postId}`;
         const postMedia = normalizeFacebookMedia(post.media);
         const postAuthorHandle = toSafeHandle(post.author_id || post.author_name);
@@ -1958,7 +1987,7 @@ const searchXByKeyword = async (query, limit = 50) => {
  * Create a Grievance doc from a generic post object (platform-agnostic).
  */
 const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocation = null, options = {}) => {
-    const existing = await Grievance.findOne({ tweet_id: post.tweet_id });
+    const existing = await Grievance.findOne({ tweet_id: { $in: storedIdsOf(post.tweet_id) } });
     if (existing) return null;
 
     // Keyword searches must match a tracking keyword. `skipKeywordGate` is for
@@ -2188,6 +2217,7 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
         let totalNew = 0;
         let keywordsSearched = 0;
         const seenTweetIds = new Set();
+        const isMonitoredAuthor = await monitoredAuthorCheck();
 
         for (const kw of keywords) {
             const rawKeyword = (kw.keyword || '').trim();
@@ -2217,6 +2247,7 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
                                 if (seenTweetIds.has(canonicalId)) continue;
                                 seenTweetIds.add(canonicalId);
 
+                                if (isMonitoredAuthor('facebook', fbPost.author, fbPost.author_handle) || (!opts.dateRange && isTooOldForKeywordFetch(fbPost.created_at))) continue;
                                 if (!passesKeywordGate(fbPost.text, fbPost.author_handle || fbPost.author || '', rawKeyword, kw.vertical)) {
                                     console.log(`[KeywordFetch][FB] Skipping post ${postId}: returned by API but text does not contain "${rawKeyword}"`);
                                     continue;
@@ -2267,6 +2298,7 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
                                 if (seenTweetIds.has(canonicalId)) continue;
                                 seenTweetIds.add(canonicalId);
 
+                                if (isMonitoredAuthor('x', tweet.author_handle) || isTooOldForKeywordFetch(tweet.created_at)) continue;
                                 if (!passesKeywordGate(tweet.text, tweet.author_handle || tweet.author || '', rawKeyword, kw.vertical)) {
                                     console.log(`[KeywordFetch][X] Skipping tweet ${tweet.id}: returned by API but text does not contain "${rawKeyword}"`);
                                     continue;
@@ -2471,6 +2503,9 @@ module.exports = {
     getActiveKeywordsCached,
     __private: {
         archiveMentionMediaForStorage,
-        upsertXGrievancesForSource
+        upsertXGrievancesForSource,
+        passesKeywordGate,
+        monitoredAuthorCheck,
+        storedIdsOf
     }
 };
