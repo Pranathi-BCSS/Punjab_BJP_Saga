@@ -190,6 +190,35 @@ const blugateThen = (bgResp, directResp = { status: 200, body: { ok: 'direct' } 
     try { require(path.join(dir, 'src/services/grievanceService')); require(path.join(dir, 'src/services/mediaAnalyzerService')); } catch (e) { loadErr = e; }
     ok('grievanceService and mediaAnalyzerService load', !loadErr, loadErr && loadErr.message);
 
+    // 12e. BLUGATE_DIRECT_ENDPOINTS: only the refused endpoint goes direct, with the general switch off.
+    const refused = { status: 401, body: { error: 'This endpoint is disabled for your subscription' } };
+    const onlySearch = (rec) => (rec.kind === 'direct' ? { status: 200, body: { from: 'direct' } } : /search$/.test(rec.path) ? refused : { status: 200, body: { from: 'blugate' } });
+    reset({ BLUGATE_DIRECT_ENDPOINTS: 'twitter/search' }); script = onlySearch;
+    r = await attempt(() => bg.get('twitter', '/search', { type: 'Latest', count: 5, query: 'x' }));
+    ok('listed endpoint refused → that call goes direct', r.res && r.res.provider === 'direct' && calls.length === 2);
+    r = await attempt(() => bg.get('twitter', 'user', { username: 'nasa' }));
+    ok('other X calls stay on BluGate', r.res && r.res.provider === 'blugate');
+    r = await attempt(() => bg.get('facebook', 'search/pages', { query: 'nasa' }));
+    ok('Facebook stays on BluGate', r.res && r.res.provider === 'blugate');
+    calls.length = 0; r = await attempt(() => bg.get('twitter', 'search', { type: 'Latest', count: 5, query: 'y' }));
+    ok('next search does not ask BluGate again', r.res && r.res.provider === 'direct' && calls.length === 1 && bg.isEndpointDirect('twitter', 'search'));
+    const realNow = Date.now; Date.now = () => realNow() + 61 * 60 * 1000;
+    calls.length = 0; script = () => ({ status: 200, body: { from: 'blugate' } });
+    r = await attempt(() => bg.get('twitter', 'search', { type: 'Latest', count: 5, query: 'z' }));
+    ok('an hour later BluGate is tried first and used once it answers', r.res && r.res.provider === 'blugate' && calls.length === 1 && !bg.isEndpointDirect('twitter', 'search'));
+    Date.now = realNow;
+    for (const [name, resp] of [['429', R429(0.01)], ['401 wrong key', { status: 401, body: { error: 'invalid key' } }], ['500', { status: 500, body: {} }]]) {
+        reset({ BLUGATE_DIRECT_ENDPOINTS: 'twitter/search' }); script = blugateThen(resp);
+        r = await attempt(() => bg.get('twitter', 'search', { type: 'Latest', count: 5, query: 'x' }));
+        ok(`listed endpoint, BluGate ${name}: nothing goes direct`, !!r.err && calls.every((c) => c.kind === 'blugate'));
+    }
+    reset({ BLUGATE_DIRECT_ENDPOINTS: 'twitter/search', RAPIDAPI_KEY: null }); script = onlySearch;
+    r = await attempt(() => bg.get('twitter', 'search', { type: 'Latest', count: 5, query: 'x' }));
+    ok('no RapidAPI key: refused search stays refused', !!r.err && calls.length === 1);
+    reset({ BLUGATE_DIRECT_ENDPOINTS: null }); script = onlySearch;
+    r = await attempt(() => bg.get('twitter', 'search', { type: 'Latest', count: 5, query: 'x' }));
+    ok('not listed: BluGate only', !!r.err && calls.length === 1);
+
     // 12d. Negative control: an UNSCRUBBED error does contain the secret, so the scan below can see leaks.
     reset(); script = () => ({ status: 401, body: {} });
     let raw = null;

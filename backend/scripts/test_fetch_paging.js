@@ -28,8 +28,9 @@ const noKeywords = { select: () => noKeywords, sort: () => noKeywords, lean: asy
 Keyword.find = () => noKeywords; // no database
 
 const user = { __typename: 'User', rest_id: '9', core: { name: 'BJP Punjab', screen_name: 'BJP4Punjab' }, legacy: {} };
-const tweet = (id, text = 'Our rally in Ludhiana') => ({ entry_id: `tweet-${id}`, content: { __typename: 'TimelineTimelineItem', content: { __typename: 'TimelineTweet',
-    tweet_results: { result: { __typename: 'Tweet', rest_id: id, core: { user_results: { result: user } }, counts: {}, legacy: {}, details: { full_text: text, created_at_ms: Date.now() } } } } } });
+const person = { ...user, rest_id: '10', core: { name: 'A voter', screen_name: 'a_voter' } };
+const tweet = (id, text = 'Our rally in Ludhiana', author = user) => ({ entry_id: `tweet-${id}`, content: { __typename: 'TimelineTimelineItem', content: { __typename: 'TimelineTweet',
+    tweet_results: { result: { __typename: 'Tweet', rest_id: id, core: { user_results: { result: author } }, counts: {}, legacy: {}, details: { full_text: text, created_at_ms: Date.now() } } } } } });
 const timeline = (entries) => ({ result: { timeline: { instructions: [{ __typename: 'TimelineClearCache' }, { __typename: 'TimelinePinEntry', entry: tweet('1') }, { __typename: 'TimelineAddEntries', entries }] } } });
 
 (async () => {
@@ -41,12 +42,12 @@ const timeline = (entries) => ({ result: { timeline: { instructions: [{ __typena
     // 2. One 502 from the provider itself is tried again; a second one is an error.
     calls.length = 0;
     let bad = 1;
-    reply = ({ direct }) => (direct && bad-- <= 0 ? { body: timeline([tweet('4', '@BJP4Punjab hello')]) } : { status: 502 });
+    reply = ({ direct }) => (direct && bad-- <= 0 ? { body: timeline([tweet('4', '@BJP4Punjab hello', person)]) } : { status: 502 });
     assert.strictEqual((await searchMentions('@BJP4Punjab', 20)).length, 1);
     assert.strictEqual(calls.filter((c) => c.direct).length, 2);
 
     // 3. Unwanted posts are dropped before their context is looked up.
-    reply = () => ({ body: timeline([tweet('5', '@BJP4Punjab my parcel is late')]) });
+    reply = () => ({ body: timeline([tweet('5', '@BJP4Punjab my parcel is late', person)]) });
     assert.strictEqual((await searchMentions('@BJP4Punjab', 20, null, null, { keep: () => false })).length, 0);
 
     // 4. Facebook: 3 posts a page, so pages are followed up to the limit, and days are passed on.

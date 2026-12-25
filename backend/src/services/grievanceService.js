@@ -894,35 +894,23 @@ const formatDateForSearch = (dateStr) => {
 
 /**
  * X search can be switched off on the BluGate subscription (401 "endpoint is
- * disabled") while reading one account's posts still works. Tracked accounts
- * then fall back to their own latest posts, so they are not silently empty.
+ * disabled"). blugateClient then sends it direct when BLUGATE_DIRECT_ENDPOINTS
+ * allows it; without that there are no new X mentions. An account's own posts
+ * are never saved in their place: those are not mentions.
  */
-const isEndpointDisabled = (error) => [401, 403].includes(error?.response?.status)
-    && /disabled|not subscribed/i.test(JSON.stringify(error.response.data || ''));
-const OWN_POSTS_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-const xUserIds = new Map();
 // While X search is known to be off, do not spend a failing call per account; try again every hour.
 const SEARCH_RECHECK_MS = 60 * 60 * 1000;
 let searchDisabledUntil = 0;
 let searchDisabledLogged = false;
 const warnXSearch = (error) => {
-    if (isEndpointDisabled(error)) {
+    if (blugateClient.isEndpointDisabled(error)) {
         searchDisabledUntil = Date.now() + SEARCH_RECHECK_MS;
         if (searchDisabledLogged) return;
         searchDisabledLogged = true;
-        console.warn('[Grievance] X search is disabled for this BluGate subscription: keyword search on X returns nothing, tracked accounts use their own posts.');
+        console.warn('[Grievance] X search is disabled for this BluGate subscription: no new X mentions or keyword posts. Set BLUGATE_DIRECT_ENDPOINTS=twitter/search and RAPIDAPI_KEY to search directly.');
         return;
     }
     console.warn(`[Grievance] X search failed: ${error?.response?.status || error?.message}`);
-};
-const fetchOwnPosts = async (cleanHandle, count) => {
-    const key = cleanHandle.toLowerCase();
-    if (!xUserIds.has(key)) {
-        const profile = await fetchUserProfile(cleanHandle);
-        if (!profile?.id) return null;
-        xUserIds.set(key, String(profile.id));
-    }
-    return rapidApiGet('/user-tweets', { user: xUserIds.get(key), count: Math.min(40, count) });
 };
 
 /**
@@ -965,26 +953,13 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
             }
         }
 
-        let response;
-        let ownPosts = !exactQuery && Date.now() < searchDisabledUntil;
-        if (!ownPosts) try {
-            response = await rapidApiGet('/search', {
-                query: searchQuery,
-                type: 'Latest',
-                count: adjustedLimit,
-                ...(opts.cursor ? { cursor: opts.cursor } : {})
-            });
-        } catch (error) {
-            // An exact-window backfill must not be answered with other posts.
-            if (exactQuery || !isEndpointDisabled(error)) throw error;
-            warnXSearch(error);
-            ownPosts = true;
-        }
-        if (ownPosts) {
-            response = await fetchOwnPosts(cleanHandle, adjustedLimit);
-            if (!response) return [];
-        }
-
+        if (!exactQuery && Date.now() < searchDisabledUntil) return [];
+        const response = await rapidApiGet('/search', {
+            query: searchQuery,
+            type: 'Latest',
+            count: adjustedLimit,
+            ...(opts.cursor ? { cursor: opts.cursor } : {})
+        });
 
         // Log raw response structure for debugging
         if (response.data) {
@@ -1046,12 +1021,9 @@ const searchMentions = async (handle, limit = 50, startDate = null, endDate = nu
             );
             const textContainsMention = legacy.full_text?.toLowerCase().includes(`@${cleanHandle.toLowerCase()}`);
 
-            if (ownPosts) {
-                // Their own words only (no plain reposts), and nothing old.
-                const posted = new Date(legacy.created_at).getTime();
-                if (legacy.retweeted_status_result) continue;
-                if (!startDate && !(Date.now() - posted <= OWN_POSTS_MAX_AGE_MS)) continue;
-            } else if (!isMentioned && !textContainsMention) {
+            // The account's own posts are not mentions of it.
+            if (String(userLegacy.screen_name || userResult?.core?.screen_name || '').toLowerCase() === cleanHandle.toLowerCase()) continue;
+            if (!isMentioned && !textContainsMention) {
                 continue;
             }
 
@@ -2206,6 +2178,9 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
     return grievance;
 };
 
+const X_KEYWORD_DIRECT_EVERY_MS = (Number(process.env.X_KEYWORD_DIRECT_EVERY_HOURS) || 6) * 60 * 60 * 1000;
+let lastDirectXPassAt = 0;
+
 /**
  * Fetch content from Facebook, Instagram, and YouTube
  * matching keywords from the Keyword model.
@@ -2282,6 +2257,10 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
         let keywordsSearched = 0;
         const seenTweetIds = new Set();
         const isMonitoredAuthor = await monitoredAuthorCheck();
+        // One X pass is 200-600 searches. Sent direct they use the provider's own quota, so not on every run.
+        const xDue = !blugateClient.isEndpointDirect('twitter', 'search') || Date.now() - lastDirectXPassAt >= X_KEYWORD_DIRECT_EVERY_MS;
+        if (runX && xDue) lastDirectXPassAt = Date.now();
+        else if (runX) console.log('[KeywordFetch][X] Skipped this run: direct X keyword search runs every ' + X_KEYWORD_DIRECT_EVERY_MS / 3600000 + ' h');
 
         for (const kw of keywords) {
             const rawKeyword = (kw.keyword || '').trim();
@@ -2349,7 +2328,7 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
 
                 // ── X / Twitter (all 3 variants) ──
                 (async () => {
-                    if (!runX) return 0;
+                    if (!runX || !xDue) return 0;
                     let count = 0;
                     for (const variant of variants) {
                         try {

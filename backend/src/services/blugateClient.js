@@ -27,6 +27,12 @@ const zlib = require('zlib');
  * Per platform.
  *
  * BLUGATE_FALLBACK_ENABLED=false (default): BluGate only, as before.
+ *
+ * ── One refused endpoint (BLUGATE_DIRECT_ENDPOINTS) ──────────────────────
+ * BLUGATE_DIRECT_ENDPOINTS=twitter/search sends only that endpoint straight to
+ * the provider, and only while BluGate answers it with "disabled for your
+ * subscription". Everything else stays on BluGate, and BluGate is asked again
+ * every hour, so this stops by itself once the endpoint is switched on.
  * Secrets are never logged, and every error leaving this module has its
  * credentials removed.
  */
@@ -67,6 +73,19 @@ const fallbackEnabled = () => /^(true|1|on|yes)$/i.test(String(process.env.BLUGA
 
 /** Which route calls take, for logs. */
 const providerLabel = () => (fallbackEnabled() ? 'BluGate (+ direct fallback)' : 'BluGate');
+
+/** BluGate's answer for an endpoint that is not part of the subscription. */
+const isEndpointDisabled = (error) => [401, 403].includes(error?.response?.status)
+    && /disabled|not subscribed/i.test(JSON.stringify(error.response.data || ''));
+const REFUSED_RECHECK_MS = 60 * 60 * 1000;
+const refusedUntil = {};     // 'platform/path' → epoch ms until which the refused endpoint goes direct
+const directEndpointReady = (platform, path) => {
+    const key = `${norm(platform)}/${path}`;
+    const listed = String(process.env.BLUGATE_DIRECT_ENDPOINTS || '').toLowerCase().split(',').map((x) => x.trim().replace(/^\/+|\/+$/g, ''));
+    return listed.includes(key.toLowerCase()) && !!directOf(platform)?.key;
+};
+/** True while calls to this refused endpoint go to the provider directly (and use its quota). */
+const isEndpointDirect = (platform, path) => directEndpointReady(platform, path) && Date.now() < (refusedUntil[`${norm(platform)}/${path}`] || 0);
 
 const unquote = (v) => String(v || '').trim().replace(/^["']|["']$/g, '').trim();
 const firstKey = (...vals) => {
@@ -162,6 +181,7 @@ const getFallbackStats = () => JSON.parse(JSON.stringify({ enabled: fallbackEnab
 const resetFallbackState = () => {
     for (const k of Object.keys(stickyUntil)) delete stickyUntil[k];
     for (const k of Object.keys(stats)) delete stats[k];
+    for (const k of Object.keys(refusedUntil)) delete refusedUntil[k];
 };
 
 /**
@@ -316,6 +336,7 @@ const call = async (platform, { method = 'get', path = '', params, data, headers
     if (canFallBack && stickyUntil[p] && Date.now() < stickyUntil[p]) {
         return direct(p, opts, 'cooldown');
     }
+    if (isEndpointDirect(p, opts.path)) return direct(p, opts, 'refused endpoint');
 
     try {
         // With a fallback available, don't sleep through BluGate 429s: fall back at once.
@@ -326,6 +347,12 @@ const call = async (platform, { method = 'get', path = '', params, data, headers
         res.provider = 'blugate';
         return res;
     } catch (error) {
+        if (isEndpointDisabled(error) && directEndpointReady(p, opts.path)) {
+            const key = `${p}/${opts.path}`;
+            if (!refusedUntil[key]) console.warn(`[BluGate ${p}] /${opts.path} is not in the subscription → this endpoint only goes direct`);
+            refusedUntil[key] = Date.now() + REFUSED_RECHECK_MS;
+            return direct(p, opts, 'refused endpoint');
+        }
         const reason = canFallBack ? fallbackReason(error) : null;
         if (!reason) throw scrubError(error);
 
@@ -371,6 +398,8 @@ module.exports = {
     post,
     fallbackEnabled,
     directReady,
+    isEndpointDisabled,
+    isEndpointDirect,
     fallbackReason,
     scrubError,
     getFallbackStats,
